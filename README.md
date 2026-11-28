@@ -27,4 +27,8 @@ The setup is stored in the URL after `#`, so a link reproduces it. The "For agen
 
 ## License
 
-CC BY 4.0. See `LICENSE.md`.
+Copyright 2026 Eric Cheng. The page, its code, and its data are licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0). The full text is in `LICENSE`.
+
+You may copy, share, and adapt this work for any purpose if you credit Eric Cheng, link to https://echeng.com/f/splits.html and to the license, and say what you changed.
+
+Product names and specifications in `data/` belong to their makers and are listed with their sources. The web fonts that the page loads are not part of it and have their own licenses.
