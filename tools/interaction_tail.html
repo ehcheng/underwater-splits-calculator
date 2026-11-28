@@ -42,6 +42,9 @@ try {
   // A text box that has focus must still follow its slider (iOS Safari keeps focus in the box while the slider is dragged).
   { click('#resetB'); const tb=controls.querySelector('input[type=text][data-k="stop"]'), rg=controls.querySelector('input[type=range][data-k="stop"]'), before=tb.value;
     tb.focus(); rg.value=+rg.value-2; rg.dispatchEvent(new Event('input',{bubbles:true})); if (tb.value===before) throw new Error('focused box did not follow slider: '+tb.value); tb.blur(); click('#resetB'); }
+  // Each view card says whether diffraction is counted.
+  { const dn=()=>[...document.querySelectorAll('.dn')].map(e=>e.textContent); if (dn().length!==4||!dn().every(t=>t.includes('is counted'))) throw new Error('dn '+dn()[0]);
+    setKey('diffOn',false); if (!dn().every(t=>t.includes('is not counted'))) throw new Error('dn off'); setKey('diffOn',true); }
   out.push('labels '+[...controls.querySelectorAll('input:not([type=checkbox]),select')].every(el=>el.getAttribute('aria-label')));
 } catch(e){ out.push('EXC '+e.message+' '+(e.stack||'').split('\n')[1]); }
 document.title=out.join(' | ');

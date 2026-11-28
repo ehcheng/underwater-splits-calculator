@@ -15,6 +15,14 @@
 <meta property="og:description" content="Interactive depth of field for splits (over-under photographs): sensor, lens, dome size, aperture, focus, and diopters, above and below the waterline.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://echeng.com/f/splits.html">
+<!-- The preview image is Eric Cheng's photograph from https://echeng.com/p/3670. It is all rights reserved and not covered by the CC BY license of this page. -->
+<meta property="og:image" content="https://echeng.com/f/splits.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="799">
+<meta property="og:image:alt" content="An underwater split (over/under) image of a domestic pig (Sus scrofa domestica) swimming in the Bahamas. Photograph by Eric Cheng.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://echeng.com/f/splits.jpg">
 <link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
 <meta name="author" content="Eric Cheng">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -50,6 +58,8 @@
   .key { display:flex; flex-wrap:wrap; gap:5px 20px; padding:2px 12px 11px; font-size:12.5px; line-height:1.35; color:var(--dim); }
   .key span { display:inline-flex; align-items:center; gap:7px; }
   .key svg { width:26px; height:12px; padding:0; margin:0; flex:none; }
+  /* Under each view: whether its colors include diffraction. */
+  .dn { margin:0; padding:0 12px 9px; font:10.5px/1.4 var(--mono); color:var(--faint); } .dn.warn { font-weight:400; }
   #strip { display:flex; gap:10px; align-items:stretch; flex-wrap:wrap; }
   .tile { border:1.5px solid; border-left-width:6px; background:var(--panel); padding:5px 14px 6px 10px; display:flex; flex-direction:column; min-width:118px; }
   .tile span { font:10px var(--mono); letter-spacing:.16em; color:var(--dim); }
@@ -168,7 +178,7 @@
     #controls { overflow:visible; padding:0; }
     #metrics { max-height:none; border:1.5px solid var(--line); }
     #about { columns:1; font-size:16px; } #plain { font-size:17px; }
-    .figc { font-size:14px; }
+    .figc { font-size:14px; } .dn { font-size:12px; }
     input[type=text], select { font-size:16px; }          /* iOS zooms the page when a focused input is under 16px */
     input[type=range] { height:30px; }
     .chip { padding:9px 2px; font-size:12px; white-space:normal; }
@@ -181,7 +191,7 @@
 <body data-tab="views">
 <header>
   <div class="t"><span>Underwater splits</span><span class="dot"> · </span><span class="sub">Dome port depth of field</span></div>
-  <div class="s">V0.42 · NOV 28, 2026 · <a href="http://echeng.com" target="_blank" style="text-decoration:none">© ERIC CHENG</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" style="text-decoration:none" title="Creative Commons Attribution 4.0 International">CC BY 4.0</a></div>
+  <div class="s">V0.45 · NOV 28, 2026 · <a href="http://echeng.com" target="_blank" style="text-decoration:none">© ERIC CHENG</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" style="text-decoration:none" title="Creative Commons Attribution 4.0 International">CC BY 4.0</a></div>
 </header>
 <main>
   <div id="views">
@@ -192,23 +202,27 @@
       <p class="figc">Each row is one direction out from the camera (toward the center of the frame or toward a corner), and distances are measured from the front of the dome. Color shows blur, and the outlined box is the sharp zone. You can drag a dot to move a subject, or a focus mark to refocus.</p>
       <svg id="va" viewBox="0 0 900 356"></svg>
       <div class="key" id="ka"></div>
+      <p class="dn"></p>
     </section>
     <section class="fig">
       <div class="figh"><b>B</b> Sharpness across the frame</div>
       <p class="figc">This is the frame as the camera records it, with the waterline across the middle. Each half is colored for its own subject, as if that subject filled that half of the frame.</p>
       <svg id="vf" viewBox="0 0 360 330"></svg>
+      <p class="dn"></p>
     </section>
     <section class="fig">
       <div class="figh"><b>C</b> Side view at real distances</div>
       <p class="figc">Topside is above the waterline and underwater is below it, both at real distances. The distance scale is compressed in the same way as View A so that infinity fits on the page, at the outer edge.</p>
       <svg id="vs" viewBox="0 0 400 440"></svg>
       <div class="key" id="ks"></div>
+      <p class="dn"></p>
     </section>
     <section class="fig wide">
       <div class="figh"><b>D</b> Side view at the distances the lens sees</div>
       <p class="figc">This is the same side view, drawn to scale at the distances the lens sees through the dome. The whole underwater scene fits between the dome and the blue line (about 40 cm from the lens with an 8-inch dome), and the lens has to keep that and the topside subject sharp at the same time.</p>
       <svg id="vl" viewBox="0 0 900 330"></svg>
       <div class="key" id="kl"></div>
+      <p class="dn"></p>
     </section>
     <details class="fig wide" id="aboutcard">
       <summary class="figh">Shooting splits (education)</summary>
@@ -1238,7 +1252,11 @@ function writeHash() {
 addEventListener('hashchange', () => { Object.assign(S, DEFAULTS); readHash(); update(); });   // a different link pasted into the open page
 
 function render() {
-  const e = O.evaluate(toSetup());
+  const e = O.evaluate(toSetup()), df = e.diffraction, at = `${df.ratio.toFixed(2)}× CoC at f/${+e.N.toFixed(2)}`;
+  for (const el of document.querySelectorAll('.dn')) {
+    el.textContent = S.diffOn ? `Diffraction is counted in the blur shown here (alone it is ${at}).` : `Diffraction is not counted in the blur shown here (alone it is ${at}).`;
+    el.classList.toggle('warn', !S.diffOn && df.ratio >= 0.5);
+  }
   syncControls(); renderStatus(e); renderLegend(e); renderA(e); renderFrame(e); renderLens(e); renderSide(e); renderMetrics(e); writeHash();
 }
 function update() {
