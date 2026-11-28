@@ -35,6 +35,13 @@ try {
   const h=va.querySelector('circle[data-h="under"]'), r=h.getBoundingClientRect(), ev=(t,x,b)=>new PointerEvent(t,{bubbles:true,clientX:x,clientY:r.y+5,pointerId:1,button:0,buttons:b});
   h.dispatchEvent(ev('pointerdown',r.x+5,1)); va.dispatchEvent(ev('pointermove',r.x+105,1)); va.dispatchEvent(ev('pointerup',r.x+105,0)); out.push('drag '+S.underSubject.toFixed(2));
   va.dispatchEvent(ev('pointermove',r.x+205,0)); out.push('after '+S.underSubject.toFixed(2));
+  // Phones: one of three tabs shows at a time. On a wide page everything stays visible.
+  const vis=el=>el.offsetParent!==null, tab=(t,want)=>{ click('#tabs [data-tab='+t+']'); const got=[va.parentElement,controls,metrics].map(vis).join(); if (got!==(NARROW.matches?want:'true,true,true')) throw new Error('tab '+t+' '+got); };
+  tab('metrics','false,false,true'); tab('controls','false,true,false'); tab('views','true,false,false');
+  if (!setupbar.textContent.includes('SUBJECTS')) throw new Error('setupbar');
+  // A text box that has focus must still follow its slider (iOS Safari keeps focus in the box while the slider is dragged).
+  { click('#resetB'); const tb=controls.querySelector('input[type=text][data-k="stop"]'), rg=controls.querySelector('input[type=range][data-k="stop"]'), before=tb.value;
+    tb.focus(); rg.value=+rg.value-2; rg.dispatchEvent(new Event('input',{bubbles:true})); if (tb.value===before) throw new Error('focused box did not follow slider: '+tb.value); tb.blur(); click('#resetB'); }
   out.push('labels '+[...controls.querySelectorAll('input:not([type=checkbox]),select')].every(el=>el.getAttribute('aria-label')));
 } catch(e){ out.push('EXC '+e.message+' '+(e.stack||'').split('\n')[1]); }
 document.title=out.join(' | ');

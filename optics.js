@@ -31,8 +31,8 @@ const SENSORS = [
     fixed: { name: 'iPhone 17 Pro / 18 Pro, ultra wide (13 mm equivalent)', projection: 'rect', equiv: 13, N: 2.2, focus: 'af', mfd: 0.02,
              note: 'Apple does not publish the sensor size. It is calculated from the 0.7 µm pixel size reported by DXOMark. Megapixels is the default 12 MP output, so the two-pixel standard means two output pixels. Minimum focus is an estimate.' } },
   { key: 'gopro', name: 'GoPro (1/1.9-inch type)', w: 6.24, h: 5.46, mp: 27, pupilToSensor: 0.004,
-    fixed: { name: 'GoPro HERO13 Black', projection: 'fisheye', focal: 2.71, proj: 'stereographic', fovDiag: 156, N: 2.5, focus: 'fixed', fixedFocus: null,
-             note: 'The focal length is 2.71 mm, which is what HERO11, HERO12, and HERO13 Black files record, and it agrees to about 3% with the lens calibration that GoPro publishes. The lens is between a stereographic and an equidistant fisheye, and stereographic is used because it is closer (you can change it under Advanced, which changes the angle of view only). The sensor size is calculated from the 5568 × 4872 pixels of a photo and a pixel size of 1.12 µm, which is inferred from a teardown.' } },
+    fixed: { name: 'GoPro HERO13 Black', projection: 'fisheye', focal: 2.76, proj: 'gopro', fovDiag: 156, N: 2.5, focus: 'fixed', fixedFocus: null,
+             note: 'The focal length is 2.76 mm and the projection is the lens\'s own. Both are worked out from the lens data that a HERO12 Black file shot in Wide carries, and HERO13 Black files record the same focal length (as 2.7 mm) and aperture. Together they give a diagonal angle of view of 157°, and GoPro publishes 156°. The sensor size is calculated from the 5568 × 4872 pixels of a photo and a pixel size of 1.12 µm, which is inferred from a teardown.' } },
   { key: 'action', name: 'Action cam (1/1.3-inch type)', w: 9.85, h: 7.38, mp: 40, pupilToSensor: 0.005,
     fixed: { name: 'DJI Osmo Action 5 Pro', projection: 'fisheye', focal: 3.33, proj: 'stereographic', fovDiag: 155, N: 2.8, focus: 'fixed', fixedFocus: 0.7,
              focusNote: 'DJI publishes a focus range of 0.35 m to ∞, which implies that it is focused at about 0.7 m.',
@@ -99,6 +99,9 @@ const PROJECTIONS = {
   equisolid:     { r: t => 2 * Math.sin(t / 2), t: r => 2 * Math.asin(Math.min(r / 2, 1)) },   // most fisheyes
   equidistant:   { r: t => t,                   t: r => r },
   stereographic: { r: t => 2 * Math.tan(t / 2), t: r => 2 * Math.atan(r / 2) },
+  // GoPro's Wide lens (HERO11 to HERO13 Black): r = k·tan(θ/k) with k = 2.65, fitted to the lens polynomial in a HERO12 Black file.
+  // It lies between stereographic (k = 2) and equidistant (k → ∞).
+  gopro:         { r: t => 2.65 * Math.tan(t / 2.65), t: r => 2.65 * Math.atan(r / 2.65) },
 };
 
 /** Fisheye angle of view in degrees across `size` mm, limited to what the lens projects. */
@@ -178,7 +181,7 @@ const DEFAULTS = {
   equiv: 16,               // rect: 35 mm equivalent focal length
   focal: 15,               // fisheye: actual focal length in mm
   tc: false,               // 1.4x teleconverter (fisheye)
-  projection: 'equisolid', // fisheye mapping: 'equisolid' | 'equidistant' | 'stereographic'
+  projection: 'equisolid', // fisheye mapping: 'equisolid' | 'equidistant' | 'stereographic' | 'gopro'
   N: 8,
   domeIn: 10, radiusIn: null,   // radiusIn overrides the hemisphere assumption (radius = diameter / 2)
   wallMm: 0, material: 'acrylic',   // wall thickness 0 is the thin-dome model

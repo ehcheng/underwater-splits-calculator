@@ -100,20 +100,20 @@ ok(O.solve(base).Ndefocus > 1.5 * s.Ndefocus, 'rectilinear corners need far more
 
 // Built-in lenses.
 const gp = O.evaluate({ sensor: 'gopro', lens: 'fixed', underSubject: 1 });
-near(gp.N, 2.5, 1e-12, 'GoPro aperture'); near(gp.f, 2.71, 1e-12, 'GoPro focal length is the one its files record');
-// Stereographic, 2.71 mm, half diagonal 4.1458 mm: 4·atan(4.1458 / 5.42) = 149.7°, against the published 156°.
-near(gp.fov.d, 149.7, 0.1, 'GoPro diagonal angle, stereographic by default'); ok(gp.proj === 'stereographic', 'built-in fisheye brings its projection');
+near(gp.N, 2.5, 1e-12, 'GoPro aperture'); near(gp.f, 2.76, 1e-12, 'GoPro focal length from its lens data');
+// GoPro's own projection, r = 2.65·f·tan(θ/2.65), 2.76 mm, half diagonal 4.1458 mm: 2·2.65·atan(4.1458 / (2.76·2.65)) = 156.6°. The file says 156.5°.
+near(gp.fov.d, 156.6, 0.1, 'GoPro diagonal angle with its own projection'); ok(gp.proj === 'gopro', 'built-in fisheye brings its projection');
 ok(O.evaluate({ sensor: 'gopro', lens: 'fixed', diffOn: false }).zone.top.far === Infinity, 'fixed focus at hyperfocal reaches infinity (defocus only)');
 // The distance a fixed-focus camera is set to belongs to the camera: it must not move with the sharpness standard.
-// GoPro: f = 2.71 mm, f/2.5, c = 8.2916/1500 mm: f²/(N·c) + f + pupil offset = 0.5314 + 0.0027 + 0.004 = 0.538 m.
-near(gp.fixedFocus, 0.538, 1e-3, 'GoPro assumed focus distance');
+// GoPro: f = 2.76 mm, f/2.5, c = 8.2916/1500 mm: f²/(N·c) + f + pupil offset = 0.5512 + 0.0028 + 0.004 = 0.558 m.
+near(gp.fixedFocus, 0.558, 1e-3, 'GoPro assumed focus distance');
 for (const o of [{ cocMode: 'view' }, { cocMode: 'pixel' }, { diffOn: false }, { diffMode: 'airy' }, { projection: 'stereographic' }])
   near(O.resolve({ sensor: 'gopro', lens: 'fixed', ...o }).fixedFocus, gp.fixedFocus, 1e-12, 'fixed focus does not depend on ' + Object.keys(o)[0]);
 near(O.resolve({ sensor: 'action', lens: 'fixed' }).fixedFocus, 0.7, 1e-12, 'DJI focus from its published 0.35 m near limit');
 near(O.resolve({ sensor: 'gopro', lens: 'fixed', fixedFocus: 0.5 }).fixedFocus, 0.5, 1e-12, 'fixed focus can be overridden');
-// A projection named in the setup changes the angle of view and leaves the focal length alone: equidistant is 2·(4.1458 / 2.71) rad = 175.3°.
-near(O.resolve({ sensor: 'gopro', lens: 'fixed', projection: 'equidistant' }).f, 2.71, 1e-12, 'GoPro focal length does not move with projection');
-near(O.resolve({ sensor: 'gopro', lens: 'fixed', projection: 'equidistant' }).fov.d, 175.3, 0.1, 'GoPro diagonal angle, equidistant');
+// A projection named in the setup changes the angle of view and leaves the focal length alone: equidistant is 2·(4.1458 / 2.76) rad = 172.1°.
+near(O.resolve({ sensor: 'gopro', lens: 'fixed', projection: 'equidistant' }).f, 2.76, 1e-12, 'GoPro focal length does not move with projection');
+near(O.resolve({ sensor: 'gopro', lens: 'fixed', projection: 'equidistant' }).fov.d, 172.1, 0.1, 'GoPro diagonal angle, equidistant');
 const ph = O.evaluate({ sensor: 'phone', lens: 'fixed' });
 near(ph.fov.d, O.rectFov(24, O.diag(ff)), 1e-6, 'phone main matches 24 mm equivalent');
 ok(O.SENSORS.every(x => x.fixed || x.pupilToSensor >= 0.04), 'interchangeable-lens sensors carry a pupil offset');

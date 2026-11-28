@@ -12,7 +12,7 @@ It is live at https://echeng.com/f/splits.html.
 
 *The calculator with its default setup, which is a full-frame camera with a 15 mm fisheye behind an 8-inch dome at f/16.*
 
-Nothing on the page was measured. It is paraxial thin-lens optics applied to a dome port. The "About this page" and "For agents" sections at the bottom of the page give the model, the formulas, the assumptions, and the sources.
+Nothing on the page was measured. It is paraxial thin-lens optics applied to a dome port. The "Shooting splits (education)" and "For agents" sections at the bottom of the page give the model, the formulas, the assumptions, and the sources.
 
 ## Running it
 

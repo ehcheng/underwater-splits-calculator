@@ -56,12 +56,29 @@
   .tile b { font:700 17px var(--mono); letter-spacing:.06em; }
   .tile.ok { border-color:var(--scr); color:var(--scr); } .tile.mid { border-color:#a35a0f; color:#a35a0f; } .tile.bad { border-color:var(--warn); color:var(--warn); }
   #legend { border:1.5px solid var(--line); background:var(--panel); padding:2px 6px; }
-  #strip .setup { flex:1; align-self:center; text-align:right; font:11.5px/1.5 var(--mono); color:var(--dim); min-width:220px; }
+  /* The blur scale is closed until the reader opens it. Its summary line carries a small copy of the color ramp. */
+  #legend > summary { list-style:none; cursor:pointer; display:flex; align-items:center; gap:8px; padding:4px 4px; font:700 10px var(--mono); letter-spacing:.16em; text-transform:uppercase; color:var(--line); }
+  #legend > summary::-webkit-details-marker { display:none; }
+  #legend > summary::after { content:'+'; margin-left:auto; font-size:13px; } #legend[open] > summary::after { content:'−'; }
+  #legend > summary span { font-weight:400; letter-spacing:.08em; color:var(--dim); }
+  #lgmini { width:110px; height:10px; border:1px solid var(--line); }
+  /* The setup in short, beside the verdict tiles: a small label over each value. */
+  #topbar { display:flex; gap:10px 14px; align-items:center; flex-wrap:wrap; }
+  #setupbar { flex:1; min-width:280px; display:flex; flex-wrap:wrap; gap:6px 0; }
+  #setupbar div { display:flex; flex-direction:column; padding:0 10px; border-left:1px solid #b9c0c4; }
+  #setupbar span { font:10px var(--mono); letter-spacing:.14em; color:var(--faint); white-space:nowrap; }
+  #setupbar b { font:500 13.5px/1.35 var(--sans); }
+  .tile .q { vertical-align:1px; margin-left:4px; letter-spacing:0; }
+  #tabs { display:none; }
   svg { display:block; width:100%; height:auto; }
   #va { touch-action:pan-y; }
   #vs { max-height:540px; } #va [data-h] { cursor:ew-resize; }
   svg text { font-family:var(--mono); paint-order:stroke; stroke:var(--panel); stroke-width:3px; stroke-linejoin:round; }
   #about { padding:14px 16px 6px; font-size:14.5px; line-height:1.55; columns:2 34ch; column-gap:30px; }
+  /* The two parts of the education section: a yellow label over each, and a rule between them. */
+  .subh { display:inline-block; margin:14px 16px 0; padding:3px 9px; background:#f2c94c; color:var(--line); font:700 11px var(--mono); letter-spacing:.16em; text-transform:uppercase; }
+  .more { margin-top:8px; border-top:1.5px solid var(--line); }
+  #plain { padding:12px 16px 2px; font-size:16px; line-height:1.6; max-width:80ch; } #plain p { margin:0 0 12px; }
   details.fig { display:block; } details.fig > summary { list-style:none; cursor:pointer; }
   details.fig > summary::-webkit-details-marker { display:none; }
   details.fig > summary::after { content:' +'; } details.fig[open] > summary::after { content:' −'; }
@@ -126,7 +143,7 @@
     #controls { flex:0 0 412px; }
     #metrics { flex:1; min-width:0; max-height:none; border-top:0; border-left:2px solid var(--line); }
   }
-  /* Phones: views first with the verdict pinned to the top, then controls, then the verdict table, then the text. */
+  /* Phones: the verdict is pinned to the top and three tabs are pinned to the bottom (the charts with the text, the settings, the readout). One tab shows at a time. */
   @media (max-width:900px) {
     html, body { height:auto; }
     /* Title on two lines, broken at the dot, so no single word is left on a line of its own. Version line under it, left-aligned. */
@@ -138,13 +155,19 @@
     main { display:flex; flex-direction:column; gap:14px; padding:10px; }
     #views { display:contents; }
     #strip { position:sticky; top:0; z-index:5; background:var(--paper); padding:6px 0; margin:-6px 0; gap:6px; flex-wrap:nowrap; }
-    #strip .setup { display:none; }
+    #topbar { display:contents; } #setupbar { min-width:0; gap:8px 0; }
+    #legend > summary { padding:9px 4px; }
+    #tabs { display:flex; position:fixed; left:0; right:0; bottom:0; z-index:6; background:var(--paper); border-top:2px solid var(--line); padding-bottom:env(safe-area-inset-bottom); }
+    #tabs .btn { border:0; height:44px; padding:0 4px; font-size:14px; } #tabs .btn + .btn { border-left:1px solid var(--line); }
+    #tabs .btn.on { background:var(--line); color:var(--paper); }
+    main { padding-bottom:calc(60px + env(safe-area-inset-bottom)); }
+    body[data-tab=views] #rail, body[data-tab=controls] :is(#legend, .fig, #setupbar, #metrics), body[data-tab=metrics] :is(#legend, .fig, #controls) { display:none; }
     .tile { flex:1; min-width:0; padding:4px 8px 5px; }
     .tile span { font-size:9px; letter-spacing:.04em; white-space:nowrap; } .tile b { font-size:15px; }
     #rail { order:2; } #aboutcard { order:3; } #agentcard { order:4; }
     #controls { overflow:visible; padding:0; }
     #metrics { max-height:none; border:1.5px solid var(--line); }
-    #about { columns:1; font-size:16px; }
+    #about { columns:1; font-size:16px; } #plain { font-size:17px; }
     .figc { font-size:14px; }
     input[type=text], select { font-size:16px; }          /* iOS zooms the page when a focused input is under 16px */
     input[type=range] { height:30px; }
@@ -155,15 +178,15 @@
   }
 </style>
 </head>
-<body>
+<body data-tab="views">
 <header>
   <div class="t"><span>Underwater splits</span><span class="dot"> · </span><span class="sub">Dome port depth of field</span></div>
-  <div class="s">V0.36 · NOV 27, 2026 · <a href="http://echeng.com" target="_blank" style="text-decoration:none">© ERIC CHENG</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" style="text-decoration:none" title="Creative Commons Attribution 4.0 International">CC BY 4.0</a></div>
+  <div class="s">V0.42 · NOV 28, 2026 · <a href="http://echeng.com" target="_blank" style="text-decoration:none">© ERIC CHENG</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" style="text-decoration:none" title="Creative Commons Attribution 4.0 International">CC BY 4.0</a></div>
 </header>
 <main>
   <div id="views">
-    <div id="strip" class="wide"></div>
-    <div id="legend" class="wide"><svg id="lg" viewBox="0 0 900 58"></svg></div>
+    <div id="topbar" class="wide"><div id="strip"></div><div id="setupbar"></div></div>
+    <details id="legend" class="wide"><summary>Blur scale <span>sharper</span><i id="lgmini"></i><span>softer</span></summary><svg id="lg" viewBox="0 0 900 58"></svg></details>
     <section class="fig wide hero">
       <div class="figh"><b>A</b> Sharp zones along the center and corners <span class="tag">Start here</span></div>
       <p class="figc">Each row is one direction out from the camera (toward the center of the frame or toward a corner), and distances are measured from the front of the dome. Color shows blur, and the outlined box is the sharp zone. You can drag a dot to move a subject, or a focus mark to refocus.</p>
@@ -188,7 +211,14 @@
       <div class="key" id="kl"></div>
     </section>
     <details class="fig wide" id="aboutcard">
-      <summary class="figh">About this page (for humans)</summary>
+      <summary class="figh">Shooting splits (education)</summary>
+    <div class="subh">In plain English</div>
+    <div id="plain">
+      <p>Splits (photographs taken with the camera half in the water) are hard to get sharp both above and below the surface. The reason is the dome, which is the curved window in front of the lens. Underwater, a large dome bends light so that everything below the surface looks very close to the camera, within about half a meter (20 inches), even when it is far away. Above the surface the dome changes nothing, so a boat that is 10 m (33 ft) away looks 10 m away.</p>
+      <p>A lens can only be focused at one distance, so in a split it has to keep something very close and something far away sharp in the same picture. A bigger dome, a wider lens, and a smaller lens opening all help. A bigger dome makes the underwater half look farther away, which is closer to where the topside half is. A wider lens keeps a deeper range of distances sharp, and a fisheye lens also stays sharp into the corners of the picture behind a dome, where other wide lenses get soft. A smaller lens opening (a higher f-number, such as f/16) keeps a deeper range sharp too, but a very small opening makes the whole picture a little softer, so there is a limit to how far it helps.</p>
+      <p>To use this page, choose your camera, lens, and dome under Rig, and set how far away your underwater subject and your topside subject are under Subjects. The boxes at the top labeled Center and Corners say whether those parts of the picture will be sharp, OK, or soft, and View A shows which distances are sharp above and below the surface. The two Solve buttons find the largest lens opening and the focus distance that keep both halves sharp. Every number here is calculated and none of them come from test photographs, so check the results against your own pictures.</p>
+    </div>
+    <div class="more"><div class="subh">In more detail</div></div>
     <div id="about">
       <h2>Splits and dome ports</h2>
       <p>Splits (over-under photographs) are hard to get sharp on both sides of the waterline, and the usual advice is to use a big dome, a fisheye lens, and a small aperture. This page shows why that advice works, and what a specific combination of sensor, lens, dome, aperture, and focus distance should give you. It is a calculator built on textbook optics, and none of its numbers come from testing.</p>
@@ -205,7 +235,7 @@
       <p>Note that the gradients look more precise than they are. They come from an ideal lens, and a real lens won't match them, especially in the corners.</p>
       <h2>Assumptions</h2>
       <p>The dome is a section of a perfect sphere, and the lens's entrance pupil is at the center of that sphere. Domes are sold by diameter (measured across the opening), and many are shallower than a full hemisphere, which means that the radius of curvature is larger than half the diameter. Manufacturers don't always publish the radius. If you know it, uncheck "Dome is a full hemisphere" under Dome and enter it. A larger radius behaves like a bigger dome.</p>
-      <p>The Dome menu lists thirteen domes whose radius is published or can be calculated (four from Nauticam, four from Zen, and five from Gates). For the eleven whose opening is also known, the radius is between 0.99 and 1.34 times half the diameter of the opening. The 100 mm and 140 mm fisheye ports are hemispheres. Five wide-angle domes are 4% to 10% over (the two 230 mm domes, the Zen DP-200, and the Gates SP60-6 and SP80-8), and four are 22% to 34% over (the Nauticam 180 mm and 250 mm, the Zen DP-170, and the Gates SP80-10). That is too wide a spread to use one number for every dome, so the Dome menu has two typical domes for the ones it doesn't list by name. A typical fisheye dome is a hemisphere, and a typical wide-angle dome has a radius of 1.25 times half its diameter, which is an assumption. Action cameras and phones don't go behind ports from the underwater photography brands, so they get a typical dome of their own, which is a 6-inch hemisphere (the size these domes are sold as). A hemisphere is the worst case for a given diameter. With the default 15 mm fisheye, a radius that is 25% larger is worth about two-thirds of a stop.</p>
+      <p>The Dome menu lists thirteen domes whose radius is published or can be calculated (four from Nauticam, four from Zen, and five from Gates). For the eleven whose opening is also known, the radius is between 0.99 and 1.34 times half the diameter of the opening. The 100 mm and 140 mm fisheye ports are hemispheres. Five wide-angle domes are 4% to 10% over (the two 230 mm domes, the Zen DP-200, and the Gates SP60-6 and SP80-8), and four are 22% to 34% over (the Nauticam 180 mm and 250 mm, the Zen DP-170, and the Gates SP80-10). That is too wide a spread to use one number for every dome, so the Dome menu has two typical domes for the ones it doesn't list by name. A typical fisheye dome is a hemisphere, and a typical wide-angle dome has a radius of 1.2 times half its diameter, which is an assumption that sits between the two groups. Action cameras and phones don't go behind ports from the underwater photography brands, so they get a typical dome of their own, which is a 6-inch hemisphere (the size these domes are sold as). A hemisphere is the worst case for a given diameter. With the default 15 mm fisheye, a radius that is 20% larger is worth a little over half a stop.</p>
       <p>The lens is ideal: a rectilinear lens focuses on a flat plane, a fisheye focuses on a sphere, and neither has aberrations. Away from the center of the frame, each subject is assumed to be the same distance from the camera as it is in the center.</p>
       <p>Four things that affect real splits are not modeled. A fisheye's entrance pupil moves forward and off axis at wide angles, which matters most behind small domes (a pupil that is 20 mm forward of the center changes the focus needed for underwater infinity by about 0.1 D behind a 10-inch dome and about 0.25 D behind a 6-inch dome). The other three are the meniscus and water drops on the dome at the waterline, the contrast that water takes away with distance, and color fringing.</p>
       <p>Sharp means that the total blur is smaller than the CoC. There are three ways to set the CoC under Sharpness standard. Diagonal / 1500 (0.029 mm on full frame) is a widely used convention for depth of field tables, and it is the default. Two pixels is for pictures that will be examined at 100%.</p>
@@ -214,7 +244,7 @@
       <p>The solver normally looks for both halves sharp. Under Subjects you can tell it to favor the underwater half or the topside half, and it will then make the favored half sharp and accept OK for the other half. The topside subject defaults to 10 m (a boat or a nearby shoreline) and can be set to infinity.</p>
       <p>Total blur is defocus and diffraction combined as the square root of the sum of their squares, which is an approximation.</p>
       <p>How much of the Airy disk to count as diffraction blur has no agreed answer, because the Airy disk is brightest in the middle and a defocus blur is evenly lit. By default, 72% of the Airy disk's diameter is counted, which is the size of an evenly lit blur that drops to 50% contrast at the same level of detail. With that setting and diagonal / 1500, diffraction alone reaches the CoC at about f/30 on full frame, f/20 on APS-C, and f/15 on Micro Four Thirds. The stricter setting under Advanced counts the whole Airy disk, and moves those to about f/22, f/14, and f/11. The 72% setting is the default because the stricter one rules out rigs that are in common use for splits, which is a judgment and not a measurement.</p>
-      <p>Phones and action cameras are modeled from their manufacturers' published specs where those exist, and otherwise from reviews, teardowns, and what their own files record. None of them have been tested behind a dome for this page. Where a spec is missing, it is estimated, and the notes under the verdict say which numbers are estimates. GoPro doesn't publish a focus distance for the HERO13 Black, so it is assumed to be focused at its hyperfocal distance for diagonal / 1500 (0.54 m from the sensor), and this assumption has a large effect on its results. The focal lengths of the GoPro (2.71 mm) and the DJI (3.33 mm) are the ones that their files record. DJI publishes a focus range of 0.35 m to ∞ for the Osmo Action 5 Pro, which implies that it is focused at about 0.7 m.</p>
+      <p>Phones and action cameras are modeled from their manufacturers' published specs where those exist, and otherwise from reviews, teardowns, and what their own files record. None of them have been tested behind a dome for this page. Where a spec is missing, it is estimated, and the notes under the verdict say which numbers are estimates. GoPro doesn't publish a focus distance for the HERO13 Black, so it is assumed to be focused at its hyperfocal distance for diagonal / 1500 (0.56 m from the sensor), and this assumption has a large effect on its results. The GoPro's focal length (2.76 mm) and its projection are worked out from the lens data in a HERO12 Black file shot in Wide, and the DJI's focal length (3.33 mm) is the one that its files record. DJI publishes a focus range of 0.35 m to ∞ for the Osmo Action 5 Pro, which implies that it is focused at about 0.7 m.</p>
       <p>The Camera, Lens, and Dome menus under Rig fill in published specs for named products, and the notes under the verdict say which numbers are published and which are assumed. Only domes with a known radius of curvature are listed. No manufacturer publishes a dome's wall thickness, so a named dome is treated as a thin wall.</p>
       <p>Distances are measured from the front of the dome, except for lens focus distance and minimum focus distance, which are measured from the sensor (the same as the focus scale on a lens).</p>
       <h2>License</h2>
@@ -247,7 +277,7 @@
         <li><code>lens</code>: <code>fisheye</code> (default) or <code>rect</code>.</li>
         <li><code>equiv</code>: rectilinear focal length as a 35 mm equivalent, 10 to 60, default 16.</li>
         <li><code>focal</code>: fisheye focal length in mm on the chosen sensor, 3.5 to 17, default 15. <code>tc=1</code> adds a 1.4x teleconverter.</li>
-        <li><code>projection</code>: <code>equisolid</code> (default), <code>equidistant</code>, <code>stereographic</code>. For the GoPro and the DJI the default is <code>stereographic</code>.</li>
+        <li><code>projection</code>: <code>equisolid</code> (default), <code>equidistant</code>, <code>stereographic</code>. For the GoPro the default is <code>gopro</code>, which is that lens's own projection and is offered only for that camera. For the DJI the default is <code>stereographic</code>.</li>
         <li><code>stop</code>: an index, starting at 0, into this list of f-numbers: 1.4, 1.8, 2, 2.2, 2.5, 2.8, 3.2, 3.5, 4, 4.5, 5, 5.6, 6.3, 7.1, 8, 9, 10, 11, 13, 14, 16, 18, 20, 22, 25, 29, 32. The default is 20, which is f/16.</li>
         <li><code>diopter</code>: 0, 1, 2, or 4.</li>
         <li><code>mfd</code>: the lens's minimum focus distance from the sensor, 0.02 to 1, default 0.25.</li>
@@ -274,7 +304,7 @@
         <li>Diffraction. Diffraction blur is k · 0.55 µm · N · s/(s − f), divided by c to put it in CoC. k is 1.75 by default (<code>mtf</code>) or 2.44 (<code>airy</code>, the whole Airy disk). See <code>diffraction</code> and <code>bellows</code>.</li>
         <li>Total blur is the square root of (defocus² + diffraction²). A point is sharp up to 1 CoC, OK up to <code>okLevel</code>, and soft past that.</li>
         <li>Circle of confusion. <code>classic</code> is the sensor diagonal / 1500. <code>pixel</code> is 2 · √(width · height / pixels). <code>view</code> is the sensor diagonal times the larger of (acuity · viewing distance / screen diagonal) and (2 / the screen's diagonal in pixels). See <code>circleOfConfusion</code>.</li>
-        <li>Lens. A rectilinear focal length is the 35 mm equivalent times the sensor diagonal / 43.27 mm. A teleconverter multiplies both f and N by 1.4. Fisheye image radius at θ is 2f · sin(θ/2) (equisolid), f · θ (equidistant), or 2f · tan(θ/2) (stereographic). The corner is half the diagonal angle of view, limited to 89°.</li>
+        <li>Lens. A rectilinear focal length is the 35 mm equivalent times the sensor diagonal / 43.27 mm. A teleconverter multiplies both f and N by 1.4. Fisheye image radius at θ is 2f · sin(θ/2) (equisolid), f · θ (equidistant), 2f · tan(θ/2) (stereographic), or 2.65f · tan(θ/2.65) (<code>gopro</code>, fitted to the GoPro's lens data). The corner is half the diagonal angle of view, limited to 89°.</li>
         <li>Sharp zone. The lens holds F ± tol · √(L² − diffraction²) diopters within L CoC. Each end is taken back through the dome to a real distance, separately for water and for air. See <code>zone</code>.</li>
         <li>Solver. For each marked f-number, a search finds the focus that minimizes the largest value of blur / limit over the points, where the limit is 1, or <code>okLevel</code> for the half that is not favored. The answer is the widest f-number whose score is 1 or less. If none passes, it reports the f-number with the lowest score. With a named lens, only the f-numbers in its aperture range are tried, and with a built-in lens, only the settings that lens has (four for the iPhone 18 Pro main camera, and one for the others). See <code>solve</code>.</li>
       </ol>
@@ -285,15 +315,15 @@
         <li>Refraction at the dome is paraxial. The dome's own aberrations and color fringing are not modeled.</li>
         <li>The lens is an ideal thin lens with no aberrations. A rectilinear lens focuses on a plane and a fisheye focuses on a sphere about the pupil. A real lens's field curvature and corner performance at 0.3 to 0.5 m are not modeled.</li>
         <li>Off axis, each subject is at the same distance from the camera as it is on axis.</li>
-        <li>Corner blur for a fisheye ignores the projection's local magnification (for stereographic it is 1.6 at the GoPro's corner, 75° off axis, and 2.0 at 90°).</li>
-        <li>The default dome is a full hemisphere with a wall thickness of 0. Many real domes are shallower, and manufacturers often don't publish the radius of curvature. In <code>RIGS.domes</code>, the ratio of radius to half the diameter of the opening runs from 0.99 to 1.34 (11 of the 13 domes have a known opening, and all are glass or sold in glass): two fisheye ports at about 1.0, five wide-angle domes from 1.04 to 1.10, and four from 1.22 to 1.34. For other domes, <code>dome=typ-fisheye</code> (the default) is a hemisphere and <code>dome=typ-wide</code> sets the radius to 1.25 times half of <code>domeIn</code>, which is an assumption. Picking them, in the menu or in a link, sets the diameter to 8 inches and 9 inches unless the link gives <code>domeIn</code>, and sets the wall thickness to 0. <code>dome=typ-action</code> is a 6-inch hemisphere for cameras with a built-in lens, with the lens taken to be at the center of the dome. A hemisphere is the smallest radius a given diameter allows, so it is the pessimistic case. No acrylic dome and no action camera or phone dome has a published radius.</li>
+        <li>Corner blur for a fisheye ignores the projection's local magnification (for stereographic it is 2.0 at 90° off axis, and for the GoPro's projection it is 1.3 at the corner).</li>
+        <li>The default dome is a full hemisphere with a wall thickness of 0. Many real domes are shallower, and manufacturers often don't publish the radius of curvature. In <code>RIGS.domes</code>, the ratio of radius to half the diameter of the opening runs from 0.99 to 1.34 (11 of the 13 domes have a known opening, and all are glass or sold in glass): two fisheye ports at about 1.0, five wide-angle domes from 1.04 to 1.10, and four from 1.22 to 1.34. For other domes, <code>dome=typ-fisheye</code> (the default) is a hemisphere and <code>dome=typ-wide</code> sets the radius to 1.2 times half of <code>domeIn</code>, which is an assumption. Picking them, in the menu or in a link, sets the diameter to 8 inches and 9 inches unless the link gives <code>domeIn</code>, and sets the wall thickness to 0. <code>dome=typ-action</code> is a 6-inch hemisphere for cameras with a built-in lens, with the lens taken to be at the center of the dome. A hemisphere is the smallest radius a given diameter allows, so it is the pessimistic case. No acrylic dome and no action camera or phone dome has a published radius.</li>
         <li>The indexes are for 589 nm and 20 °C, and seawater is at 35 g/kg. Diffraction uses 0.55 µm.</li>
         <li>The default diffraction factor of 1.75 is the diameter of an evenly lit disk with the same MTF50 as the Airy pattern. It was derived for this page and has no published source. It was chosen over 2.44 because 2.44 rules out rigs that are in common use for splits.</li>
         <li>Combining defocus and diffraction as a root sum of squares is an approximation. Against the product of the two MTF curves it reads up to about 8% low.</li>
         <li>The OK limit of 1.5 CoC is a judgment.</li>
         <li>The Viewing standard assumes that the picture fills the screen's diagonal with no cropping or zooming, and that the viewer resolves 1 arcminute. The viewing presets are typical values and were not measured.</li>
         <li>The distances from pupil to sensor are estimates by sensor size, except for ten named lenses that carry their own. Nine of those are measurements by panorama photographers, and one is published by Hasselblad. The closest focus a lens can reach is its minimum focus distance minus this estimate, so the warning that a lens cannot focus close enough depends on it. The thin lens also puts the principal plane at the pupil, which makes the close-focus factor s/(s − f) approximate (it is about 3% at dome distances).</li>
-        <li>The GoPro HERO13 Black is assumed to be focused at its hyperfocal distance for diagonal / 1500 (0.54 m from the sensor), because GoPro doesn't publish it. The DJI Osmo Action 5 Pro is assumed to be focused at 0.7 m, which is twice its published near limit of 0.35 m. With that focus, both ends of its published range (0.35 m and ∞) are about 0.7 CoC of defocus at diagonal / 1500. Their focal lengths (2.71 mm and 3.33 mm) are read from files that they recorded. The GoPro's lens is between a stereographic and an equidistant fisheye and is modeled as stereographic, which gives a diagonal angle of view of 150° against the published 156°. The DJI's projection is not known and is also taken as stereographic, which gives 171° on the nominal sensor size against the published 155°. The GoPro's sensor size is calculated from 5568 × 4872 pixels at 1.12 µm, and the pixel size is inferred from a teardown. iPhone sensor sizes are calculated from pixel sizes reported by DXOMark, and the phones' minimum focus distances are estimates. The iPhone 18 Pro main camera is taken to have the same sensor as the iPhone 17 Pro (per DPReview), and its four aperture settings are from reviews and not from an Apple specification page.</li>
+        <li>The GoPro HERO13 Black is assumed to be focused at its hyperfocal distance for diagonal / 1500 (0.56 m from the sensor), because GoPro doesn't publish it. The DJI Osmo Action 5 Pro is assumed to be focused at 0.7 m, which is twice its published near limit of 0.35 m. With that focus, both ends of its published range (0.35 m and ∞) are about 0.7 CoC of defocus at diagonal / 1500. The GoPro's focal length (2.76 mm) and projection are worked out from the lens data in a HERO12 Black file shot in Wide: a polynomial that maps image radius to angle, and a diagonal angle of view of 156.5°. The projection is fitted as r = 2.65f · tan(θ/2.65), which lies between stereographic and equidistant and fits the polynomial to 0.005 mm. The model's diagonal angle of view comes to 156.6° against the published 156°. HERO13 Black files record the same focal length (as 2.7 mm) and aperture, so the HERO13 is taken to have the same lens. The DJI's focal length (3.33 mm) is the one that its files record. The DJI's projection is not known and is also taken as stereographic, which gives 171° on the nominal sensor size against the published 155°. The GoPro's sensor size is calculated from 5568 × 4872 pixels at 1.12 µm, and the pixel size is inferred from a teardown. iPhone sensor sizes are calculated from pixel sizes reported by DXOMark, and the phones' minimum focus distances are estimates. The iPhone 18 Pro main camera is taken to have the same sensor as the iPhone 17 Pro (per DPReview), and its four aperture settings are from reviews and not from an Apple specification page.</li>
         <li>For a named dome, the published radius of curvature is taken as the outer surface, and the wall is taken as thin, because no manufacturer publishes which surface the radius refers to or how thick the wall is. For a named lens, the aperture range and the minimum focus distance are those of the wide end of a zoom, and the projection is equisolid unless the manufacturer states it.</li>
         <li>Displayed distances stop at 30 m underwater, 100 m topside, and 30 m on the focus scale. The calculation itself has no such limit.</li>
         <li>Wet lenses (wide-angle conversion lenses on the outside of a flat port) are not covered, because they only focus underwater and do not work for splits.</li>
@@ -306,7 +336,7 @@
         <li>"How to select the f-stop." Large Format Photography. https://largeformatphotography.info/fstop.html (the rule N = √(375 × focus spread), which matches counting the whole Airy disk).</li>
         <li>"Depth of field." Wikipedia. https://en.wikipedia.org/wiki/Depth_of_field</li>
         <li>Camera specs are from the GoPro, DJI, and Apple product pages and a B&amp;H listing for the HERO13 Black. iPhone pixel sizes are from DXOMark. The iPhone 18 Pro's sensor and aperture settings are from DPReview (https://www.dpreview.com/news/battle-of-the-pros-how-the-new-iphone-18-pro-stacks-up-to-its-predecessors/) and other reviews. The GoPro's pixel size is inferred from a teardown.</li>
-        <li>The GoPro and DJI focal lengths are from the EXIF data of original files on Wikimedia Commons. The GoPro's was checked against the Gyroflow lens profile for the HERO11 Black (https://github.com/gyroflow/lens_profiles) and the lens polynomial in GoPro's GPMF documentation (https://github.com/gopro/gpmf-parser).</li>
+        <li>The GoPro's focal length and projection are from the lens data in one of my own HERO12 Black files, shot in Wide (the format of that data is described at https://github.com/gopro/gpmf-parser). They agree with the Gyroflow lens profile for the HERO11 Black (https://github.com/gyroflow/lens_profiles) and with the EXIF data of HERO13 Black files on Wikimedia Commons. The DJI's focal length is from the EXIF data of original files on Wikimedia Commons.</li>
         <li>The cameras, lenses, and domes in the Rig menus each carry their own source URLs in <code>RIGS</code>.</li>
         <li>The dome formulas are the standard paraxial equation for refraction at a spherical surface, applied twice. The refractive indexes are standard values, and no source was recorded for them.</li>
       </ul>
@@ -318,6 +348,7 @@
     <div id="metrics"></div>
   </div>
 </main>
+<div id="tabs" role="tablist"><button class="btn on" role="tab" data-tab="views" aria-selected="true">Charts</button><button class="btn" role="tab" data-tab="controls" aria-selected="false">Settings</button><button class="btn" role="tab" data-tab="metrics" aria-selected="false">Readout</button></div>
 <div id="tipbox" role="status" hidden></div>
 
 <script src="rigs.js"></script>
@@ -348,7 +379,7 @@ const defaultOf = k => k === 'mp' ? sensorOf(S.sensor).mp : k === 'focusScale' &
 const CAMS = [...O.SENSORS.filter(s => s.fixed).map(s => ({ id:s.key, name:s.fixed.name, maker:'Built-in lens', sensor:s.key, mp:s.mp })), ...RIGS.cameras];
 const camOf = () => CAMS.find(c => c.id === S.cam), lensOf = () => RIGS.lenses.find(l => l.id === S.lensId), domeOf = () => RIGS.domes.find(d => d.id === S.dome);
 // Two generic domes keep the diameter control and set the radius from it: radius = ratio × half the diameter.
-const TYPICAL = { 'typ-fisheye':1, 'typ-wide':1.25, 'typ-action':1 };
+const TYPICAL = { 'typ-fisheye':1, 'typ-wide':1.2, 'typ-action':1 };
 const TYPICAL_IN = { 'typ-fisheye':8, 'typ-wide':9, 'typ-action':6 };   // the diameter each starts at when it is picked: popular sizes
 // Cameras with a built-in lens (action cameras and phones) go behind their own kind of dome, not behind a port from an underwater photo brand.
 const domeOpts = () => sensorOf(S.sensor).fixed ? [['typ-action', 'Typical action cam / smartphone dome (6 in)'], ['custom', 'Custom (set it under Dome)']]
@@ -465,7 +496,7 @@ const SECTIONS = [
       opts:() => [['custom', hasFixed() ? 'Built-in lens' : 'Custom (set it under Lens)'], ...grouped(RIGS.lenses.filter(lensFits).sort(byFocal), L => L.name + (camOf()?.mount && !L.mounts.includes(camOf().mount) ? ' (adapted)' : ''), L => L.type === 'fisheye' ? 'Fisheye' : 'Rectilinear')],
       tip:'Only lenses that fit the camera are listed. Wet lenses are not listed, because they only focus underwater and do not work for splits. A named lens sets the lens type, the zoom range, the aperture range, and the minimum focus distance. The notes under the verdict say which of its numbers are published and which are assumed.' },
     { kind:'sel', key:'dome', label:'Dome', opts:domeOpts,
-      tip:'The radius of curvature is what sets the optics, and the diameter a dome is sold by does not give it. Named domes are the ones with a known radius. For any other dome, pick a typical one and set its diameter under Dome. A typical fisheye dome is a full hemisphere and starts at 8 inches. A typical wide-angle dome is a shallower section, with a radius of 1.25 times half its diameter, which is an assumption, and it starts at 9 inches. Action cameras and phones get a typical dome of their own, which is a 6-inch hemisphere. If you know the radius, choose Custom and enter it.' },
+      tip:'The radius of curvature is what sets the optics, and the diameter a dome is sold by does not give it. Named domes are the ones with a known radius. For any other dome, pick a typical one and set its diameter under Dome. A typical fisheye dome is a full hemisphere and starts at 8 inches. A typical wide-angle dome is a shallower section, with a radius of 1.2 times half its diameter, which is an assumption, and it starts at 9 inches. Action cameras and phones get a typical dome of their own, which is a 6-inch hemisphere. If you know the radius, choose Custom and enter it.' },
   ]},
   { title:'Camera', items:[
     { kind:'sel', key:'sensor', label:'Sensor', opts:() => O.SENSORS.map(s => [s.key, s.name]),
@@ -548,7 +579,7 @@ const SECTIONS = [
     { kind:'num', key:'pupilMm', label:'Entrance pupil to sensor', min:0, max:250, step:1, unit:'mm', get:() => S.pupilMm ?? sensorOf(S.sensor).pupilToSensor * 1000,
       tip:'The lens focus scale reads from the sensor, but the optics work from the entrance pupil, which is assumed to sit at the center of the dome. The default is an estimate for the sensor size, unless you have picked a named lens that has a measured or published position.' },
     { kind:'sel', key:'projection', label:'Fisheye projection', show:() => S.lens === 'fisheye' || builtIn()?.projection === 'fisheye',
-      opts:() => [['equisolid', 'Equisolid'], ['equidistant', 'Equidistant (f-theta)'], ['stereographic', 'Stereographic']],
+      opts:() => [['equisolid', 'Equisolid'], ['equidistant', 'Equidistant (f-theta)'], ['stereographic', 'Stereographic'], ...(sensorOf(S.sensor).fixed?.proj === 'gopro' ? [['gopro', 'GoPro Wide (from its lens data)']] : [])],
       tip:'The projection changes the angle of view for a given focal length. In the center of the frame it does not change depth of field. In the corners it does (a stereographic fisheye magnifies its corners, so blur there is larger), and that is not modeled. Most fisheyes are close to equisolid.' },
   ]},
 ];
@@ -564,8 +595,8 @@ const nearestStop = n => O.STOPS.reduce((b, x, i) => Math.abs(Math.log(x / n)) <
 const distToPos = (d, m) => d === Infinity ? 1000 : Math.round(999 * Math.log(Math.min(Math.max(d, m.min), m.max) / m.min) / Math.log(m.max / m.min));
 const posToDist = (p, m) => p >= 1000 && m.inf ? Infinity : m.min * Math.pow(m.max / m.min, Math.min(p, 999) / 999);
 
+const q = d => d.tip ? `<button type="button" class="q" aria-label="Help: ${esc(d.label)}" data-tip="${esc(d.tip)}">?</button>` : '';
 function buildControls() {
-  const q = d => d.tip ? `<button type="button" class="q" aria-label="Help: ${esc(d.label)}" data-tip="${esc(d.tip)}">?</button>` : '';
   const name = d => `aria-label="${esc(d.label + (d.alias ? ', ' + d.alias : ''))}"`;
   const lab = d => `<label>${esc(d.label)}</label>${d.alias ? ` <span class="alias">${esc(d.alias)}</span>` : ''}${q(d)}`;
   const item = d => {
@@ -603,7 +634,8 @@ function setKey(k, v) {
 
 controls.addEventListener('input', e => {
   const k = e.target.dataset.k, d = DEFS[k];
-  if (!d || e.target.type === 'text') return;
+  if (!d) return;
+  if (e.target.type === 'text') { e.target.dirty = true; return; }   // half-typed text: leave it alone until it is entered
   if (e.target.type === 'checkbox') setKey(k, e.target.checked);
   else if (e.target.tagName === 'SELECT') setKey(k, typeof DEFAULTS[k] === 'number' ? +e.target.value : e.target.value);
   else setKey(k, d.kind === 'dist' ? posToDist(+e.target.value, d) : +e.target.value);
@@ -612,6 +644,7 @@ controls.addEventListener('change', e => {
   const k = e.target.dataset.k, d = DEFS[k];
   if (!d || e.target.type !== 'text') return;
   const t = e.target.value;
+  e.target.dirty = false;
   setKey(k, d.kind === 'dist' ? parseDist(t) : d.parse ? d.parse(t) : parseFloat(t));
   const v = d.get ? d.get() : S[k];                    // show what was accepted, which also puts back text that was rejected
   e.target.value = d.fmt ? d.fmt(v) : d.kind === 'dist' ? fmtDist(v) : v + (d.unit ? ' ' + d.unit : '');
@@ -644,7 +677,8 @@ function syncControls() {
         el.innerHTML = os.filter(o => !o[2]).map(opt).join('') + [...new Set(os.map(o => o[2]).filter(Boolean))].map(g => `<optgroup label="${esc(g)}">${os.filter(o => o[2] === g).map(opt).join('')}</optgroup>`).join('');
         el.value = v; }
       else if (el.type === 'range') { if (d.kind === 'num') [el.min, el.max] = rng(d); el.value = d.kind === 'dist' ? distToPos(v, d) : v; }
-      else if (document.activeElement !== el) el.value = d.fmt ? d.fmt(v) : d.kind === 'dist' ? fmtDist(v) : v + (d.unit ? ' ' + d.unit : '');
+      else if (!(document.activeElement === el && el.dirty)) el.value =   // a box that still has focus after its slider was dragged (iOS) must follow the slider
+        d.fmt ? d.fmt(v) : d.kind === 'dist' ? fmtDist(v) : v + (d.unit ? ' ' + d.unit : '');
     }
   }
 }
@@ -723,7 +757,10 @@ function renderLegend(e) {
       + tri(x0 + w + 70, 31) + T(x0 + w + 85, 27, `DIFFRACTION ALONE AT f/${+e.N.toFixed(2)}:`, { size:9.5 }) + T(x0 + w + 85, 40, `${d.toFixed(2)}× CoC${off || ' (LEAST POSSIBLE)'}`, { size:9.5 });
   }
   lg.innerHTML = s;
+  lgmini.style.background = `linear-gradient(90deg, ${RAMP})`;
 }
+// Phones: the charts, the settings and the readout are three tabs.
+tabs.onclick = ev => { const t = ev.target.dataset.tab; if (!t) return; document.body.dataset.tab = t; scrollTo(0, 0); for (const b of tabs.children) { b.classList.toggle('on', b === ev.target); b.setAttribute('aria-selected', b === ev.target); } };
 
 // On phones the wide views are redrawn in a narrower coordinate space, so their text is larger on screen.
 const NARROW = matchMedia('(max-width:900px)');
@@ -1046,13 +1083,16 @@ function renderSide(e) {
     [`<svg viewBox="0 0 26 12">${hatch('<line x1="1" y1="4.5" x2="25" y2="4.5"/>')}<line x1="1" y1="8" x2="25" y2="8" stroke="${LIM.sharp.c}" stroke-width="2.6"/></svg>`, 'The sharp limit has short ticks on its sharp side.'], [SW.none, 'The numbers on the waterline are distances from the front of the dome.']]);
 }
 
-/** Verdict tiles and a one-line summary of the setup, above the figures. */
+/** Verdict tiles and the setup in short, above the figures. */
 function renderStatus(e) {
   const tile = (name, cls, word) => `<div class="tile ${cls}"><span>${name}</span><b>${word}</b></div>`, lvl = (name, l) => tile(name, LEVEL[l][1], LEVEL[l][0]);
   const lens = e.lensName ?? (lensOf() ? `${lensOf().name} at ${S.lens === 'rect' ? +e.f.toFixed(1) : S.focal} mm` : e.projection === 'rect' ? `${+S.equiv.toFixed(1)} mm equivalent rectilinear` : `${S.focal} mm fisheye`) + (S.tc && S.lens === 'fisheye' ? ' + 1.4x' : '');
   const dome = domeOf()?.name ?? +S.domeIn.toFixed(2) + ' in dome' + (S.hemi ? '' : `, ${+S.radiusIn.toFixed(2)} in radius`);
-  strip.innerHTML = lvl('CENTER', e.centerLevel) + lvl('CORNERS', e.cornerLevel) + tile(NARROW.matches ? 'DIFFRACTION' : 'DIFFRACTION ALONE', e.diffraction.soft ? 'bad' : 'ok', e.diffraction.ratio.toFixed(2) + '×')
-    + `<div class="setup">${esc(camOf()?.w ? camOf().name : e.sensor.name)} · ${esc(lens)} · f/${S.tc && S.lens === 'fisheye' ? O.STOPS[S.stop] + ` (f/${+e.N.toFixed(2)} in effect)` : +e.N.toFixed(2)}<br>${esc(dome)} · lens focused at ${fmtCap(e.zone.scaleDist, CAP.scale)}</div>`;
+  strip.innerHTML = lvl('CENTER', e.centerLevel) + lvl('CORNERS', e.cornerLevel) + tile((NARROW.matches ? 'DIFFRACTION' : 'DIFFRACTION ALONE') + q({ label:'Diffraction alone', tip:'Diffraction blurs the whole picture, including what is in perfect focus, and it gets stronger as the aperture gets smaller. This number is the blur from diffraction alone at this aperture, as a multiple of the circle of confusion. Nothing in the frame can be sharper than this, and at 1× or more nothing can be sharp.' }), e.diffraction.soft ? 'bad' : 'ok', e.diffraction.ratio.toFixed(2) + '×');
+  const it = (k, v) => `<div><span>${k}</span><b>${esc(v)}</b></div>`;
+  setupbar.innerHTML = it('CAMERA', camOf()?.w ? camOf().name : e.sensor.name) + it('LENS', lens)
+    + it('APERTURE', 'f/' + (S.tc && S.lens === 'fisheye' ? O.STOPS[S.stop] + ` (f/${+e.N.toFixed(2)} in effect)` : +e.N.toFixed(2))) + it('DOME', dome)
+    + it('FOCUS SCALE', fmtCap(e.zone.scaleDist, CAP.scale)) + it('SUBJECTS', `${fmtDist(S.underSubject)} underwater, ${fmtDist(S.topSubject)} topside`);
 }
 
 /** Half-angle of the dome as seen from its center: 90° for a hemisphere, less for a shallower section. */
@@ -1096,7 +1136,7 @@ function renderMetrics(e) {
   if (domeN) {}
   else if (S.dome === 'typ-fisheye') info.push('The dome is a typical fisheye dome, which is a full hemisphere, so its radius of curvature is half its diameter. The two fisheye ports with a published radius (Nauticam 140 mm and Zen DP-100) are hemispheres. The wall is taken as thin.');
   else if (S.dome === 'typ-action') info.push('The dome is a typical action camera or smartphone dome, which is taken as a full hemisphere, so its radius of curvature is half its diameter. These domes are sold as 6 inches across, and none of their makers publish a radius of curvature or a wall thickness, so the hemisphere is an assumption and the wall is taken as thin. The page also assumes that the camera\'s lens sits at the center of the dome. In product photos the camera is mounted against the flat back of the dome, which is where the center of a hemisphere is, so the assumption is close if the dome really is a hemisphere.');
-  else if (S.dome === 'typ-wide') info.push('The dome is a typical wide-angle dome, with a radius of curvature of 1.25 times half its diameter. That is an assumption. Wide-angle domes with a published radius run from 1.04 times (the Nauticam and Zen 230 mm domes) to 1.29 times (Zen DP-170), and 1.25 is typical of the 170 mm, 180 mm, and 250 mm domes. If your dome is in the Dome menu, choose it there. The wall is taken as thin.');
+  else if (S.dome === 'typ-wide') info.push('The dome is a typical wide-angle dome, with a radius of curvature of 1.2 times half its diameter. That is an assumption. Of the wide-angle domes with a known radius and opening, five are 1.04 to 1.10 times and four are 1.22 to 1.34 times, and 1.2 is a round number between the two groups. If your dome is in the Dome menu, choose it there. The wall is taken as thin.');
   else if (!S.hemi) info.push('The radius of curvature is the number you entered. Wall thickness and material are under Advanced.');
   else info.push('The dome is assumed to be a full hemisphere, which is the smallest radius of curvature a dome of this diameter can have, so a shallower dome will do better than this. For the eleven domes in the Dome menu whose radius and opening are both known (Nauticam, Zen, and Gates), the radius is between 0.99 and 1.34 times half the diameter. The two fisheye ports are hemispheres, five wide-angle domes are 4% to 10% over, and four are 22% to 34% over. If you know the radius, uncheck "Dome is a full hemisphere" under Dome and enter it.');
   // Solver: one answer for the center alone, one for center and corners.
