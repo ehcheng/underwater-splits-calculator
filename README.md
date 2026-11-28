@@ -1,5 +1,9 @@
 # Underwater splits calculator
 
+[![Domestic pig (Sus scrofa domestica) swimming in the Bahamas](hero.webp)](https://echeng.com/p/3670)
+
+*Domestic pig (Sus scrofa domestica) swimming in the Bahamas. [Photograph by Eric Cheng](https://echeng.com/p/3670).*
+
 An interactive page that shows what is sharp above and below the waterline in a split (over-under) photograph, for a given camera, lens, dome port, aperture, and focus setting.
 
 It is live at https://echeng.com/f/splits.html.
@@ -32,3 +36,5 @@ Copyright 2026 Eric Cheng. The page, its code, and its data are licensed under t
 You may copy, share, and adapt this work for any purpose if you credit Eric Cheng, link to https://echeng.com/f/splits.html and to the license, and say what you changed.
 
 Product names and specifications in `data/` belong to their makers and are listed with their sources. The web fonts that the page loads are not part of it and have their own licenses.
+
+The photograph at the top of this page (`hero.webp`) is not covered by that license. It is copyright Eric Cheng, all rights reserved. Its source is https://echeng.com/p/3670.
