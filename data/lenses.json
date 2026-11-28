@@ -1,0 +1,1257 @@
+[
+ {
+  "id": "canon-ef-8-15",
+  "name": "Canon EF 8-15mm f/4L Fisheye USM",
+  "maker": "Canon",
+  "type": "fisheye",
+  "format": "ff",
+  "mounts": [
+   "EF"
+  ],
+  "adapted": [
+   "RF",
+   "E"
+  ],
+  "fmin": 8,
+  "fmax": 15,
+  "nmax": 4,
+  "nmin": 22,
+  "mfd": 0.15,
+  "projection": null,
+  "pupilMm": 108,
+  "discontinued": true,
+  "status": {
+   "mfd": "published",
+   "nmin": "published",
+   "projection": null,
+   "pupilMm": "measured-by-users"
+  },
+  "src": {
+   "mfd": "https://global.canon/en/c-museum/product/ef415.html",
+   "nmin": "https://global.canon/en/c-museum/product/ef415.html",
+   "projection": "",
+   "pupilMm": "https://wiki.panotools.org/Entrance_Pupil_Database"
+  },
+  "note": "At 15 mm it covers 175.5° diagonally, not 180°. Canon USA lists the minimum focus distance as 0.16 m. The pupil measurement does not say at which focal length it was made."
+ },
+ {
+  "id": "canon-rf-7-14",
+  "name": "Canon RF 7-14mm f/2.8-3.5L Fisheye STM",
+  "maker": "Canon",
+  "type": "fisheye",
+  "format": "ff",
+  "mounts": [
+   "RF"
+  ],
+  "adapted": [],
+  "fmin": 7,
+  "fmax": 14,
+  "nmax": 2.8,
+  "nmin": 22,
+  "mfd": 0.15,
+  "projection": "equidistant",
+  "pupilMm": null,
+  "discontinued": false,
+  "status": {
+   "mfd": "published",
+   "nmin": "published",
+   "projection": "published",
+   "pupilMm": null
+  },
+  "src": {
+   "mfd": "https://asia.canon/en/consumer/rf7-14mm-f-2-8-3-5l-fisheye-stm/main/specification",
+   "nmin": "https://asia.canon/en/consumer/rf7-14mm-f-2-8-3-5l-fisheye-stm/main/specification",
+   "projection": "https://asia.canon/en/consumer/rf7-14mm-f-2-8-3-5l-fisheye-stm/main/specification",
+   "pupilMm": ""
+  },
+  "note": "It covers 190° at 7 mm. The smallest aperture is f/22 at 7 mm and f/29 at 14 mm."
+ },
+ {
+  "id": "canon-ef-15-fisheye",
+  "name": "Canon EF 15mm f/2.8 Fisheye",
+  "maker": "Canon",
+  "type": "fisheye",
+  "format": "ff",
+  "mounts": [
+   "EF"
+  ],
+  "adapted": [
+   "RF",
+   "E"
+  ],
+  "fmin": 15,
+  "fmax": 15,
+  "nmax": 2.8,
+  "nmin": 22,
+  "mfd": 0.2,
+  "projection": null,
+  "pupilMm": 89,
+  "discontinued": true,
+  "status": {
+   "mfd": "published",
+   "nmin": "published",
+   "projection": null,
+   "pupilMm": "measured-by-users"
+  },
+  "src": {
+   "mfd": "https://global.canon/en/c-museum/product/ef263.html",
+   "nmin": "https://global.canon/en/c-museum/product/ef263.html",
+   "projection": "",
+   "pupilMm": "https://wiki.panotools.org/Entrance_Pupil_Database"
+  },
+  "note": ""
+ },
+ {
+  "id": "nikon-afs-8-15",
+  "name": "Nikon AF-S Fisheye NIKKOR 8-15mm f/3.5-4.5E ED",
+  "maker": "Nikon",
+  "type": "fisheye",
+  "format": "ff",
+  "mounts": [
+   "F"
+  ],
+  "adapted": [
+   "Z"
+  ],
+  "fmin": 8,
+  "fmax": 15,
+  "nmax": 3.5,
+  "nmin": 22,
+  "mfd": 0.16,
+  "projection": null,
+  "pupilMm": 113.5,
+  "discontinued": true,
+  "status": {
+   "mfd": "published",
+   "nmin": "published",
+   "projection": null,
+   "pupilMm": "measured-by-users"
+  },
+  "src": {
+   "mfd": "https://www.nikonusa.com/p/af-s-fisheye-nikkor-8-15mm-f35-45e-ed/20066/overview",
+   "nmin": "https://imaging.nikon.com/lineup/lens/f-mount/specialpurpose/fisheye/af-s_fisheye8-15mmf35-45e_ed/index.htm",
+   "projection": "",
+   "pupilMm": "https://wiki.panotools.org/Entrance_Pupil_Database"
+  },
+  "note": "Nikon lists the smallest aperture as f/22 to f/29, which is read here as f/22 at 8 mm. The pupil measurement is on axis at 8 mm, and the measurement at 15 mm is 116.5 mm."
+ },
+ {
+  "id": "nikon-af-16-fisheye",
+  "name": "Nikon AF Fisheye-Nikkor 16mm f/2.8D",
+  "maker": "Nikon",
+  "type": "fisheye",
+  "format": "ff",
+  "mounts": [
+   "F"
+  ],
+  "adapted": [
+   "Z"
+  ],
+  "fmin": 16,
+  "fmax": 16,
+  "nmax": 2.8,
+  "nmin": 22,
+  "mfd": 0.25,
+  "projection": null,
+  "pupilMm": 83.5,
+  "discontinued": false,
+  "status": {
+   "mfd": "published",
+   "nmin": "published",
+   "projection": null,
+   "pupilMm": "measured-by-users"
+  },
+  "src": {
+   "mfd": "https://www.nikonusa.com/p/af-fisheye-nikkor-16mm-f28d/1910/overview",
+   "nmin": "https://www.nikonusa.com/p/af-fisheye-nikkor-16mm-f28d/1910/overview",
+   "projection": "",
+   "pupilMm": "https://wiki.panotools.org/Entrance_Pupil_Database"
+  },
+  "note": ""
+ },
+ {
+  "id": "sigma-15-f28-ex-dg",
+  "name": "Sigma 15mm f/2.8 EX DG Diagonal Fisheye",
+  "maker": "Sigma",
+  "type": "fisheye",
+  "format": "ff",
+  "mounts": [
+   "EF",
+   "F"
+  ],
+  "adapted": [
+   "RF",
+   "Z",
+   "E"
+  ],
+  "fmin": 15,
+  "fmax": 15,
+  "nmax": 2.8,
+  "nmin": 22,
+  "mfd": 0.15,
+  "projection": null,
+  "pupilMm": null,
+  "discontinued": true,
+  "status": {
+   "mfd": "published",
+   "nmin": "published",
+   "projection": null,
+   "pupilMm": null
+  },
+  "src": {
+   "mfd": "https://www.sigma-global.com/en/lenses/others/wide/15_28/",
+   "nmin": "https://www.sigma-global.com/en/lenses/others/wide/15_28/",
+   "projection": "",
+   "pupilMm": ""
+  },
+  "note": ""
+ },
+ {
+  "id": "sigma-15-f14-dg-dn",
+  "name": "Sigma 15mm f/1.4 DG DN Diagonal Fisheye Art",
+  "maker": "Sigma",
+  "type": "fisheye",
+  "format": "ff",
+  "mounts": [
+   "E",
+   "L"
+  ],
+  "adapted": [],
+  "fmin": 15,
+  "fmax": 15,
+  "nmax": 1.4,
+  "nmin": 16,
+  "mfd": 0.385,
+  "projection": null,
+  "pupilMm": null,
+  "discontinued": false,
+  "status": {
+   "mfd": "published",
+   "nmin": "published",
+   "projection": null,
+   "pupilMm": null
+  },
+  "src": {
+   "mfd": "https://www.sigma-global.com/en/lenses/a024_15_14/",
+   "nmin": "https://www.sigma-global.com/en/lenses/a024_15_14/",
+   "projection": "",
+   "pupilMm": ""
+  },
+  "note": "Its minimum focus distance is much longer than the other fisheyes'."
+ },
+ {
+  "id": "sony-fe-8-14",
+  "name": "Sony FE 8-14mm f/3.5 Fisheye G",
+  "maker": "Sony",
+  "type": "fisheye",
+  "format": "ff",
+  "mounts": [
+   "E"
+  ],
+  "adapted": [],
+  "fmin": 8,
+  "fmax": 14,
+  "nmax": 3.5,
+  "nmin": 22,
+  "mfd": 0.15,
+  "projection": null,
+  "pupilMm": null,
+  "discontinued": false,
+  "status": {
+   "mfd": "published",
+   "nmin": "published",
+   "projection": null,
+   "pupilMm": null
+  },
+  "src": {
+   "mfd": "https://www.sony.jp/ichigan/products/SEL814G/spec.html",
+   "nmin": "https://www.sony.jp/ichigan/products/SEL814G/spec.html",
+   "projection": "",
+   "pupilMm": ""
+  },
+  "note": "B&H lists a minimum focus distance of 8.7 in and names equisolid and equidistant projections, but Sony's own pages give 0.15 m and no projection."
+ },
+ {
+  "id": "tokina-10-17",
+  "name": "Tokina AT-X 107 10-17mm f/3.5-4.5 DX Fisheye",
+  "maker": "Tokina",
+  "type": "fisheye",
+  "format": "apsc",
+  "mounts": [
+   "EF",
+   "F"
+  ],
+  "adapted": [
+   "RF",
+   "Z",
+   "E"
+  ],
+  "fmin": 10,
+  "fmax": 17,
+  "nmax": 3.5,
+  "nmin": 22,
+  "mfd": 0.14,
+  "projection": null,
+  "pupilMm": null,
+  "discontinued": true,
+  "status": {
+   "mfd": "published",
+   "nmin": "published",
+   "projection": null,
+   "pupilMm": null
+  },
+  "src": {
+   "mfd": "https://tokinalens.com/product/at_x_107_dx_fisheye/",
+   "nmin": "https://tokinalens.com/product/at_x_107_dx_fisheye/",
+   "projection": "",
+   "pupilMm": ""
+  },
+  "note": "Panorama photographers have measured its entrance pupil, but the table does not say from which mount, so the measurement is not used."
+ },
+ {
+  "id": "om-8-f18-fisheye",
+  "name": "OM System / Olympus M.Zuiko ED 8mm f/1.8 Fisheye PRO",
+  "maker": "OM System",
+  "type": "fisheye",
+  "format": "mft",
+  "mounts": [
+   "MFT"
+  ],
+  "adapted": [],
+  "fmin": 8,
+  "fmax": 8,
+  "nmax": 1.8,
+  "nmin": 22,
+  "mfd": 0.12,
+  "projection": null,
+  "pupilMm": null,
+  "discontinued": false,
+  "status": {
+   "mfd": "published",
+   "nmin": "published",
+   "projection": null,
+   "pupilMm": null
+  },
+  "src": {
+   "mfd": "https://explore.omsystem.com/us/en/m-zuiko-ed-8mm-f1-8-fisheye-pro",
+   "nmin": "https://explore.omsystem.com/us/en/m-zuiko-ed-8mm-f1-8-fisheye-pro",
+   "projection": "",
+   "pupilMm": ""
+  },
+  "note": ""
+ },
+ {
+  "id": "panasonic-8-f35-fisheye",
+  "name": "Panasonic Lumix G Fisheye 8mm f/3.5",
+  "maker": "Panasonic",
+  "type": "fisheye",
+  "format": "mft",
+  "mounts": [
+   "MFT"
+  ],
+  "adapted": [],
+  "fmin": 8,
+  "fmax": 8,
+  "nmax": 3.5,
+  "nmin": 22,
+  "mfd": 0.1,
+  "projection": null,
+  "pupilMm": null,
+  "discontinued": true,
+  "status": {
+   "mfd": "published",
+   "nmin": "published",
+   "projection": null,
+   "pupilMm": null
+  },
+  "src": {
+   "mfd": "https://help.na.panasonic.com/answers/features-and-specifications-lumix-lens-model-h-f008/",
+   "nmin": "https://help.na.panasonic.com/answers/features-and-specifications-lumix-lens-model-h-f008/",
+   "projection": "",
+   "pupilMm": ""
+  },
+  "note": ""
+ },
+ {
+  "id": "canon-ef-16-35-f28-iii",
+  "name": "Canon EF 16-35mm f/2.8L III USM",
+  "maker": "Canon",
+  "type": "rect",
+  "format": "ff",
+  "mounts": [
+   "EF"
+  ],
+  "adapted": [
+   "RF"
+  ],
+  "fmin": 16,
+  "fmax": 35,
+  "nmax": 2.8,
+  "nmin": 22,
+  "mfd": 0.28,
+  "projection": null,
+  "pupilMm": null,
+  "discontinued": false,
+  "status": {
+   "mfd": "published",
+   "nmin": "published",
+   "projection": null,
+   "pupilMm": null
+  },
+  "src": {
+   "mfd": "https://global.canon/en/c-museum/product/ef458.html",
+   "nmin": "https://global.canon/en/c-museum/product/ef458.html",
+   "projection": "",
+   "pupilMm": ""
+  },
+  "note": "A pupil measurement exists for a Canon EF 16-35mm, but it does not say which version, so it is not used."
+ },
+ {
+  "id": "canon-ef-16-35-f4-is",
+  "name": "Canon EF 16-35mm f/4L IS USM",
+  "maker": "Canon",
+  "type": "rect",
+  "format": "ff",
+  "mounts": [
+   "EF"
+  ],
+  "adapted": [
+   "RF"
+  ],
+  "fmin": 16,
+  "fmax": 35,
+  "nmax": 4,
+  "nmin": 22,
+  "mfd": 0.28,
+  "projection": null,
+  "pupilMm": null,
+  "discontinued": false,
+  "status": {
+   "mfd": "published",
+   "nmin": "published",
+   "projection": null,
+   "pupilMm": null
+  },
+  "src": {
+   "mfd": "https://global.canon/en/c-museum/product/ef432.html",
+   "nmin": "https://global.canon/en/c-museum/product/ef432.html",
+   "projection": "",
+   "pupilMm": ""
+  },
+  "note": "A pupil measurement exists for a Canon EF 16-35mm, but it does not say which version, so it is not used."
+ },
+ {
+  "id": "canon-ef-11-24",
+  "name": "Canon EF 11-24mm f/4L USM",
+  "maker": "Canon",
+  "type": "rect",
+  "format": "ff",
+  "mounts": [
+   "EF"
+  ],
+  "adapted": [
+   "RF"
+  ],
+  "fmin": 11,
+  "fmax": 24,
+  "nmax": 4,
+  "nmin": 22,
+  "mfd": 0.32,
+  "projection": null,
+  "pupilMm": 130,
+  "discontinued": true,
+  "status": {
+   "mfd": "published",
+   "nmin": "published",
+   "projection": null,
+   "pupilMm": "measured-by-users"
+  },
+  "src": {
+   "mfd": "https://global.canon/en/c-museum/product/ef438.html",
+   "nmin": "https://global.canon/en/c-museum/product/ef438.html",
+   "projection": "",
+   "pupilMm": "https://wiki.panotools.org/Entrance_Pupil_Database"
+  },
+  "note": "The minimum focus distance is 0.32 m at 11 mm and 0.28 m at 24 mm."
+ },
+ {
+  "id": "canon-rf-15-35",
+  "name": "Canon RF 15-35mm f/2.8L IS USM",
+  "maker": "Canon",
+  "type": "rect",
+  "format": "ff",
+  "mounts": [
+   "RF"
+  ],
+  "adapted": [],
+  "fmin": 15,
+  "fmax": 35,
+  "nmax": 2.8,
+  "nmin": 22,
+  "mfd": 0.28,
+  "projection": null,
+  "pupilMm": null,
+  "discontinued": false,
+  "status": {
+   "mfd": "published",
+   "nmin": "published",
+   "projection": null,
+   "pupilMm": null
+  },
+  "src": {
+   "mfd": "https://global.canon/en/c-museum/product/rf484.html",
+   "nmin": "https://global.canon/en/c-museum/product/rf484.html",
+   "projection": "",
+   "pupilMm": ""
+  },
+  "note": ""
+ },
+ {
+  "id": "canon-rf-14-35",
+  "name": "Canon RF 14-35mm f/4L IS USM",
+  "maker": "Canon",
+  "type": "rect",
+  "format": "ff",
+  "mounts": [
+   "RF"
+  ],
+  "adapted": [],
+  "fmin": 14,
+  "fmax": 35,
+  "nmax": 4,
+  "nmin": 22,
+  "mfd": 0.2,
+  "projection": null,
+  "pupilMm": null,
+  "discontinued": false,
+  "status": {
+   "mfd": "published",
+   "nmin": "published",
+   "projection": null,
+   "pupilMm": null
+  },
+  "src": {
+   "mfd": "https://global.canon/en/c-museum/product/rf509.html",
+   "nmin": "https://global.canon/en/c-museum/product/rf509.html",
+   "projection": "",
+   "pupilMm": ""
+  },
+  "note": ""
+ },
+ {
+  "id": "nikon-afs-14-24",
+  "name": "Nikon AF-S NIKKOR 14-24mm f/2.8G ED",
+  "maker": "Nikon",
+  "type": "rect",
+  "format": "ff",
+  "mounts": [
+   "F"
+  ],
+  "adapted": [
+   "Z"
+  ],
+  "fmin": 14,
+  "fmax": 24,
+  "nmax": 2.8,
+  "nmin": 22,
+  "mfd": 0.28,
+  "projection": null,
+  "pupilMm": 141,
+  "discontinued": true,
+  "status": {
+   "mfd": "published",
+   "nmin": "published",
+   "projection": null,
+   "pupilMm": "measured-by-users"
+  },
+  "src": {
+   "mfd": "https://www.nikonusa.com/p/af-s-nikkor-14-24mm-f28g-ed/2163/overview",
+   "nmin": "https://www.nikonusa.com/p/af-s-nikkor-14-24mm-f28g-ed/2163/overview",
+   "projection": "",
+   "pupilMm": "https://wiki.panotools.org/Entrance_Pupil_Database"
+  },
+  "note": ""
+ },
+ {
+  "id": "nikon-afs-16-35",
+  "name": "Nikon AF-S NIKKOR 16-35mm f/4G ED VR",
+  "maker": "Nikon",
+  "type": "rect",
+  "format": "ff",
+  "mounts": [
+   "F"
+  ],
+  "adapted": [
+   "Z"
+  ],
+  "fmin": 16,
+  "fmax": 35,
+  "nmax": 4,
+  "nmin": 22,
+  "mfd": 0.29,
+  "projection": null,
+  "pupilMm": null,
+  "discontinued": true,
+  "status": {
+   "mfd": "published",
+   "nmin": "published",
+   "projection": null,
+   "pupilMm": null
+  },
+  "src": {
+   "mfd": "https://www.nikonusa.com/p/af-s-nikkor-16-35mm-f4g-ed-vr/2182/overview",
+   "nmin": "https://www.nikonusa.com/p/af-s-nikkor-16-35mm-f4g-ed-vr/2182/overview",
+   "projection": "",
+   "pupilMm": ""
+  },
+  "note": ""
+ },
+ {
+  "id": "nikon-z-14-24",
+  "name": "Nikon NIKKOR Z 14-24mm f/2.8 S",
+  "maker": "Nikon",
+  "type": "rect",
+  "format": "ff",
+  "mounts": [
+   "Z"
+  ],
+  "adapted": [],
+  "fmin": 14,
+  "fmax": 24,
+  "nmax": 2.8,
+  "nmin": 22,
+  "mfd": 0.28,
+  "projection": null,
+  "pupilMm": null,
+  "discontinued": false,
+  "status": {
+   "mfd": "published",
+   "nmin": "published",
+   "projection": null,
+   "pupilMm": null
+  },
+  "src": {
+   "mfd": "https://www.nikonusa.com/p/nikkor-z-14-24mm-f28-s/20097/overview",
+   "nmin": "https://www.nikonusa.com/p/nikkor-z-14-24mm-f28-s/20097/overview",
+   "projection": "",
+   "pupilMm": ""
+  },
+  "note": ""
+ },
+ {
+  "id": "nikon-z-14-30",
+  "name": "Nikon NIKKOR Z 14-30mm f/4 S",
+  "maker": "Nikon",
+  "type": "rect",
+  "format": "ff",
+  "mounts": [
+   "Z"
+  ],
+  "adapted": [],
+  "fmin": 14,
+  "fmax": 30,
+  "nmax": 4,
+  "nmin": 22,
+  "mfd": 0.28,
+  "projection": null,
+  "pupilMm": 110,
+  "discontinued": false,
+  "status": {
+   "mfd": "published",
+   "nmin": "published",
+   "projection": null,
+   "pupilMm": "measured-by-users"
+  },
+  "src": {
+   "mfd": "https://www.nikonusa.com/p/nikkor-z-14-30mm-f4-s/20070/overview",
+   "nmin": "https://www.nikonusa.com/p/nikkor-z-14-30mm-f4-s/20070/overview",
+   "projection": "",
+   "pupilMm": "https://wiki.panotools.org/Entrance_Pupil_Database"
+  },
+  "note": ""
+ },
+ {
+  "id": "sony-fe-16-35-gm2",
+  "name": "Sony FE 16-35mm f/2.8 GM II",
+  "maker": "Sony",
+  "type": "rect",
+  "format": "ff",
+  "mounts": [
+   "E"
+  ],
+  "adapted": [],
+  "fmin": 16,
+  "fmax": 35,
+  "nmax": 2.8,
+  "nmin": 22,
+  "mfd": 0.22,
+  "projection": null,
+  "pupilMm": null,
+  "discontinued": false,
+  "status": {
+   "mfd": "published",
+   "nmin": "published",
+   "projection": null,
+   "pupilMm": null
+  },
+  "src": {
+   "mfd": "https://www.sony.jp/ichigan/products/SEL1635GM2/spec.html",
+   "nmin": "https://www.sony.jp/ichigan/products/SEL1635GM2/spec.html",
+   "projection": "",
+   "pupilMm": ""
+  },
+  "note": ""
+ },
+ {
+  "id": "sony-fe-16-35-gm",
+  "name": "Sony FE 16-35mm f/2.8 GM",
+  "maker": "Sony",
+  "type": "rect",
+  "format": "ff",
+  "mounts": [
+   "E"
+  ],
+  "adapted": [],
+  "fmin": 16,
+  "fmax": 35,
+  "nmax": 2.8,
+  "nmin": 22,
+  "mfd": 0.28,
+  "projection": null,
+  "pupilMm": null,
+  "discontinued": false,
+  "status": {
+   "mfd": "published",
+   "nmin": "published",
+   "projection": null,
+   "pupilMm": null
+  },
+  "src": {
+   "mfd": "https://www.sony.jp/ichigan/products/SEL1635GM/spec.html",
+   "nmin": "https://www.sony.jp/ichigan/products/SEL1635GM/spec.html",
+   "projection": "",
+   "pupilMm": ""
+  },
+  "note": ""
+ },
+ {
+  "id": "sony-fe-pz-16-35-g",
+  "name": "Sony FE PZ 16-35mm f/4 G",
+  "maker": "Sony",
+  "type": "rect",
+  "format": "ff",
+  "mounts": [
+   "E"
+  ],
+  "adapted": [],
+  "fmin": 16,
+  "fmax": 35,
+  "nmax": 4,
+  "nmin": 22,
+  "mfd": 0.28,
+  "projection": null,
+  "pupilMm": null,
+  "discontinued": false,
+  "status": {
+   "mfd": "published",
+   "nmin": "published",
+   "projection": null,
+   "pupilMm": null
+  },
+  "src": {
+   "mfd": "https://www.sony.jp/ichigan/products/SELP1635G/spec.html",
+   "nmin": "https://www.sony.jp/ichigan/products/SELP1635G/spec.html",
+   "projection": "",
+   "pupilMm": ""
+  },
+  "note": "The minimum focus distance is 0.28 m at 16 mm and 0.24 m at 35 mm."
+ },
+ {
+  "id": "sony-fe-12-24-gm",
+  "name": "Sony FE 12-24mm f/2.8 GM",
+  "maker": "Sony",
+  "type": "rect",
+  "format": "ff",
+  "mounts": [
+   "E"
+  ],
+  "adapted": [],
+  "fmin": 12,
+  "fmax": 24,
+  "nmax": 2.8,
+  "nmin": 22,
+  "mfd": 0.28,
+  "projection": null,
+  "pupilMm": null,
+  "discontinued": false,
+  "status": {
+   "mfd": "published",
+   "nmin": "published",
+   "projection": null,
+   "pupilMm": null
+  },
+  "src": {
+   "mfd": "https://www.sony.jp/ichigan/products/SEL1224GM/spec.html",
+   "nmin": "https://www.sony.jp/ichigan/products/SEL1224GM/spec.html",
+   "projection": "",
+   "pupilMm": ""
+  },
+  "note": ""
+ },
+ {
+  "id": "sony-fe-12-24-g",
+  "name": "Sony FE 12-24mm f/4 G",
+  "maker": "Sony",
+  "type": "rect",
+  "format": "ff",
+  "mounts": [
+   "E"
+  ],
+  "adapted": [],
+  "fmin": 12,
+  "fmax": 24,
+  "nmax": 4,
+  "nmin": 22,
+  "mfd": 0.28,
+  "projection": null,
+  "pupilMm": null,
+  "discontinued": false,
+  "status": {
+   "mfd": "published",
+   "nmin": "published",
+   "projection": null,
+   "pupilMm": null
+  },
+  "src": {
+   "mfd": "https://www.sony.jp/ichigan/products/SEL1224G/spec.html",
+   "nmin": "https://www.sony.jp/ichigan/products/SEL1224G/spec.html",
+   "projection": "",
+   "pupilMm": ""
+  },
+  "note": ""
+ },
+ {
+  "id": "canon-efs-10-22",
+  "name": "Canon EF-S 10-22mm f/3.5-4.5 USM",
+  "maker": "Canon",
+  "type": "rect",
+  "format": "apsc",
+  "mounts": [
+   "EF"
+  ],
+  "adapted": [
+   "RF"
+  ],
+  "fmin": 10,
+  "fmax": 22,
+  "nmax": 3.5,
+  "nmin": 22,
+  "mfd": 0.24,
+  "projection": null,
+  "pupilMm": 110,
+  "discontinued": true,
+  "status": {
+   "mfd": "published",
+   "nmin": "published",
+   "projection": null,
+   "pupilMm": "measured-by-users"
+  },
+  "src": {
+   "mfd": "https://global.canon/en/c-museum/product/ef383.html",
+   "nmin": "https://global.canon/en/c-museum/product/ef383.html",
+   "projection": "",
+   "pupilMm": "https://wiki.panotools.org/Entrance_Pupil_Database"
+  },
+  "note": "It is an EF-S lens, which fits APS-C bodies only. The smallest aperture is f/22 at 10 mm and f/27 at 22 mm."
+ },
+ {
+  "id": "fujifilm-xf-10-24-wr",
+  "name": "Fujifilm XF 10-24mm f/4 R OIS WR",
+  "maker": "Fujifilm",
+  "type": "rect",
+  "format": "apsc",
+  "mounts": [
+   "X"
+  ],
+  "adapted": [],
+  "fmin": 10,
+  "fmax": 24,
+  "nmax": 4,
+  "nmin": 22,
+  "mfd": 0.24,
+  "projection": null,
+  "pupilMm": null,
+  "discontinued": false,
+  "status": {
+   "mfd": "published",
+   "nmin": "published",
+   "projection": null,
+   "pupilMm": null
+  },
+  "src": {
+   "mfd": "https://www.fujifilm-x.com/global/products/lenses/xf10-24mmf4-r-ois-wr/specifications/",
+   "nmin": "https://www.fujifilm-x.com/global/products/lenses/xf10-24mmf4-r-ois-wr/specifications/",
+   "projection": "",
+   "pupilMm": ""
+  },
+  "note": ""
+ },
+ {
+  "id": "fujifilm-xf-8-16",
+  "name": "Fujifilm XF 8-16mm f/2.8 R LM WR",
+  "maker": "Fujifilm",
+  "type": "rect",
+  "format": "apsc",
+  "mounts": [
+   "X"
+  ],
+  "adapted": [],
+  "fmin": 8,
+  "fmax": 16,
+  "nmax": 2.8,
+  "nmin": 22,
+  "mfd": 0.25,
+  "projection": null,
+  "pupilMm": null,
+  "discontinued": false,
+  "status": {
+   "mfd": "published",
+   "nmin": "published",
+   "projection": null,
+   "pupilMm": null
+  },
+  "src": {
+   "mfd": "https://www.fujifilm-x.com/global/products/lenses/xf8-16mmf28-r-lm-wr/specifications/",
+   "nmin": "https://www.fujifilm-x.com/global/products/lenses/xf8-16mmf28-r-lm-wr/specifications/",
+   "projection": "",
+   "pupilMm": ""
+  },
+  "note": ""
+ },
+ {
+  "id": "nikon-dx-10-24",
+  "name": "Nikon AF-S DX NIKKOR 10-24mm f/3.5-4.5G ED",
+  "maker": "Nikon",
+  "type": "rect",
+  "format": "apsc",
+  "mounts": [
+   "F"
+  ],
+  "adapted": [
+   "Z"
+  ],
+  "fmin": 10,
+  "fmax": 24,
+  "nmax": 3.5,
+  "nmin": 22,
+  "mfd": 0.24,
+  "projection": null,
+  "pupilMm": 116.5,
+  "discontinued": false,
+  "status": {
+   "mfd": "published",
+   "nmin": "published",
+   "projection": null,
+   "pupilMm": "measured-by-users"
+  },
+  "src": {
+   "mfd": "https://www.nikonusa.com/p/af-s-dx-nikkor-10-24mm-f35-45g-ed/2181/overview",
+   "nmin": "https://www.nikonusa.com/p/af-s-dx-nikkor-10-24mm-f35-45g-ed/2181/overview",
+   "projection": "",
+   "pupilMm": "https://wiki.panotools.org/Entrance_Pupil_Database"
+  },
+  "note": ""
+ },
+ {
+  "id": "sony-e-10-18",
+  "name": "Sony E 10-18mm f/4 OSS",
+  "maker": "Sony",
+  "type": "rect",
+  "format": "apsc",
+  "mounts": [
+   "E"
+  ],
+  "adapted": [],
+  "fmin": 10,
+  "fmax": 18,
+  "nmax": 4,
+  "nmin": 22,
+  "mfd": 0.25,
+  "projection": null,
+  "pupilMm": null,
+  "discontinued": true,
+  "status": {
+   "mfd": "published",
+   "nmin": "published",
+   "projection": null,
+   "pupilMm": null
+  },
+  "src": {
+   "mfd": "https://www.sony.jp/ichigan/products/SEL1018/spec.html",
+   "nmin": "https://www.sony.jp/ichigan/products/SEL1018/spec.html",
+   "projection": "",
+   "pupilMm": ""
+  },
+  "note": ""
+ },
+ {
+  "id": "sony-e-pz-10-20-g",
+  "name": "Sony E PZ 10-20mm f/4 G",
+  "maker": "Sony",
+  "type": "rect",
+  "format": "apsc",
+  "mounts": [
+   "E"
+  ],
+  "adapted": [],
+  "fmin": 10,
+  "fmax": 20,
+  "nmax": 4,
+  "nmin": 22,
+  "mfd": 0.2,
+  "projection": null,
+  "pupilMm": null,
+  "discontinued": false,
+  "status": {
+   "mfd": "published",
+   "nmin": "published",
+   "projection": null,
+   "pupilMm": null
+  },
+  "src": {
+   "mfd": "https://www.sony.jp/ichigan/products/SELP1020G/spec.html",
+   "nmin": "https://www.sony.jp/ichigan/products/SELP1020G/spec.html",
+   "projection": "",
+   "pupilMm": ""
+  },
+  "note": "The minimum focus distance is 0.20 m with autofocus, and 0.13 m at 10 mm with manual focus."
+ },
+ {
+  "id": "tokina-11-16",
+  "name": "Tokina atx-i 11-16mm f/2.8 CF PLUS",
+  "maker": "Tokina",
+  "type": "rect",
+  "format": "apsc",
+  "mounts": [
+   "EF",
+   "F"
+  ],
+  "adapted": [
+   "RF",
+   "Z"
+  ],
+  "fmin": 11,
+  "fmax": 16,
+  "nmax": 2.8,
+  "nmin": 22,
+  "mfd": 0.3,
+  "projection": null,
+  "pupilMm": null,
+  "discontinued": false,
+  "status": {
+   "mfd": "published",
+   "nmin": "published",
+   "projection": null,
+   "pupilMm": null
+  },
+  "src": {
+   "mfd": "https://tokinalens.com/product/atx_i_11_16mm_f2_8_cf/",
+   "nmin": "https://tokinalens.com/product/atx_i_11_16mm_f2_8_cf/",
+   "projection": "",
+   "pupilMm": ""
+  },
+  "note": "Panorama photographers have measured its entrance pupil, but the table does not say from which mount, so the measurement is not used."
+ },
+ {
+  "id": "om-7-14-f28",
+  "name": "OM System / Olympus M.Zuiko ED 7-14mm f/2.8 PRO",
+  "maker": "OM System",
+  "type": "rect",
+  "format": "mft",
+  "mounts": [
+   "MFT"
+  ],
+  "adapted": [],
+  "fmin": 7,
+  "fmax": 14,
+  "nmax": 2.8,
+  "nmin": 22,
+  "mfd": 0.2,
+  "projection": null,
+  "pupilMm": null,
+  "discontinued": false,
+  "status": {
+   "mfd": "published",
+   "nmin": "published",
+   "projection": null,
+   "pupilMm": null
+  },
+  "src": {
+   "mfd": "https://explore.omsystem.com/us/en/m-zuiko-ed-7-14mm-f2-8-pro",
+   "nmin": "https://explore.omsystem.com/us/en/m-zuiko-ed-7-14mm-f2-8-pro",
+   "projection": "",
+   "pupilMm": ""
+  },
+  "note": ""
+ },
+ {
+  "id": "om-9-18",
+  "name": "OM System / Olympus M.Zuiko ED 9-18mm f/4-5.6",
+  "maker": "OM System",
+  "type": "rect",
+  "format": "mft",
+  "mounts": [
+   "MFT"
+  ],
+  "adapted": [],
+  "fmin": 9,
+  "fmax": 18,
+  "nmax": 4,
+  "nmin": 22,
+  "mfd": 0.25,
+  "projection": null,
+  "pupilMm": null,
+  "discontinued": false,
+  "status": {
+   "mfd": "published",
+   "nmin": "published",
+   "projection": null,
+   "pupilMm": null
+  },
+  "src": {
+   "mfd": "https://explore.omsystem.com/us/en/m-zuiko-ed-9-18mm-f4-0-5-6-ii",
+   "nmin": "https://explore.omsystem.com/us/en/m-zuiko-ed-9-18mm-f4-0-5-6-ii",
+   "projection": "",
+   "pupilMm": ""
+  },
+  "note": "The numbers are for the current II version."
+ },
+ {
+  "id": "panasonic-7-14-f4",
+  "name": "Panasonic Lumix G Vario 7-14mm f/4 ASPH",
+  "maker": "Panasonic",
+  "type": "rect",
+  "format": "mft",
+  "mounts": [
+   "MFT"
+  ],
+  "adapted": [],
+  "fmin": 7,
+  "fmax": 14,
+  "nmax": 4,
+  "nmin": 22,
+  "mfd": 0.25,
+  "projection": null,
+  "pupilMm": null,
+  "discontinued": true,
+  "status": {
+   "mfd": "published",
+   "nmin": "published",
+   "projection": null,
+   "pupilMm": null
+  },
+  "src": {
+   "mfd": "https://help.na.panasonic.com/answers/features-and-specifications-lumix-lens-model-h-f007014/",
+   "nmin": "https://help.na.panasonic.com/answers/features-and-specifications-lumix-lens-model-h-f007014/",
+   "projection": "",
+   "pupilMm": ""
+  },
+  "note": ""
+ },
+ {
+  "id": "panasonic-leica-8-18",
+  "name": "Panasonic Leica DG Vario-Elmarit 8-18mm f/2.8-4 ASPH",
+  "maker": "Panasonic",
+  "type": "rect",
+  "format": "mft",
+  "mounts": [
+   "MFT"
+  ],
+  "adapted": [],
+  "fmin": 8,
+  "fmax": 18,
+  "nmax": 2.8,
+  "nmin": 22,
+  "mfd": 0.23,
+  "projection": null,
+  "pupilMm": null,
+  "discontinued": false,
+  "status": {
+   "mfd": "published",
+   "nmin": "published",
+   "projection": null,
+   "pupilMm": null
+  },
+  "src": {
+   "mfd": "https://help.na.panasonic.com/answers/features-and-specifications-lumix-lens-model-h-e08018/",
+   "nmin": "https://help.na.panasonic.com/answers/features-and-specifications-lumix-lens-model-h-e08018/",
+   "projection": "",
+   "pupilMm": ""
+  },
+  "note": ""
+ },
+ {
+  "id": "fujifilm-gf-20-35",
+  "name": "Fujifilm GF 20-35mm f/4 R WR",
+  "maker": "Fujifilm",
+  "type": "rect",
+  "format": "mf",
+  "mounts": [
+   "GFX"
+  ],
+  "adapted": [],
+  "fmin": 20,
+  "fmax": 35,
+  "nmax": 4,
+  "nmin": 22,
+  "mfd": 0.35,
+  "projection": null,
+  "pupilMm": null,
+  "discontinued": false,
+  "status": {
+   "mfd": "published",
+   "nmin": "published",
+   "projection": null,
+   "pupilMm": null
+  },
+  "src": {
+   "mfd": "https://www.fujifilm-x.com/global/products/lenses/gf20-35mmf4-r-wr/specifications/",
+   "nmin": "https://www.fujifilm-x.com/global/products/lenses/gf20-35mmf4-r-wr/specifications/",
+   "projection": "",
+   "pupilMm": ""
+  },
+  "note": ""
+ },
+ {
+  "id": "hasselblad-xcd-20-35",
+  "name": "Hasselblad XCD 20-35mm f/3.2-4.5 E",
+  "maker": "Hasselblad",
+  "type": "rect",
+  "format": "mf",
+  "mounts": [
+   "XCD"
+  ],
+  "adapted": [],
+  "fmin": 20,
+  "fmax": 35,
+  "nmax": 3.2,
+  "nmin": 32,
+  "mfd": 0.32,
+  "projection": null,
+  "pupilMm": 109,
+  "discontinued": false,
+  "status": {
+   "mfd": "published",
+   "nmin": "published",
+   "projection": null,
+   "pupilMm": "published"
+  },
+  "src": {
+   "mfd": "https://cdn.hasselblad.com/f/77891/x/269ab4adf9/xcd-20-35e-datasheet-en.pdf",
+   "nmin": "https://cdn.hasselblad.com/f/77891/x/269ab4adf9/xcd-20-35e-datasheet-en.pdf",
+   "projection": "",
+   "pupilMm": "https://cdn.hasselblad.com/f/77891/x/269ab4adf9/xcd-20-35e-datasheet-en.pdf"
+  },
+  "note": "Hasselblad gives 109 mm at 20 mm and 111 mm at 35 mm."
+ }
+]

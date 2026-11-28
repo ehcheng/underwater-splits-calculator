@@ -1,0 +1,722 @@
+[
+ {
+  "id": "canon-r8ii",
+  "name": "Canon EOS R8 Mark II",
+  "maker": "Canon",
+  "mount": "RF",
+  "sensor": "ff",
+  "w": 36.0,
+  "h": 24.0,
+  "mp": 24.2,
+  "px": [
+   6000,
+   4000
+  ],
+  "year": 2026,
+  "status": {
+   "w": "published",
+   "mp": "published"
+  },
+  "src": {
+   "w": "https://personal.canon.jp/product/camera/eos/r8mk2/spec",
+   "mp": "https://personal.canon.jp/product/camera/eos/r8mk2/spec"
+  },
+  "note": ""
+ },
+ {
+  "id": "canon-r6iii",
+  "name": "Canon EOS R6 Mark III",
+  "maker": "Canon",
+  "mount": "RF",
+  "sensor": "ff",
+  "w": 35.9,
+  "h": 23.9,
+  "mp": 32.5,
+  "px": [
+   6960,
+   4640
+  ],
+  "year": 2025,
+  "status": {
+   "w": "published",
+   "mp": "published"
+  },
+  "src": {
+   "w": "https://personal.canon.jp/product/camera/eos/r6mk3/spec",
+   "mp": "https://personal.canon.jp/product/camera/eos/r6mk3/spec"
+  },
+  "note": ""
+ },
+ {
+  "id": "canon-r5ii",
+  "name": "Canon EOS R5 Mark II",
+  "maker": "Canon",
+  "mount": "RF",
+  "sensor": "ff",
+  "w": 36.0,
+  "h": 24.0,
+  "mp": 45.0,
+  "px": [
+   8192,
+   5464
+  ],
+  "year": 2024,
+  "status": {
+   "w": "published",
+   "mp": "published"
+  },
+  "src": {
+   "w": "https://personal.canon.jp/product/camera/eos/r5mk2/spec",
+   "mp": "https://personal.canon.jp/product/camera/eos/r5mk2/spec"
+  },
+  "note": ""
+ },
+ {
+  "id": "canon-r6ii",
+  "name": "Canon EOS R6 Mark II",
+  "maker": "Canon",
+  "mount": "RF",
+  "sensor": "ff",
+  "w": 36.0,
+  "h": 24.0,
+  "mp": 24.2,
+  "px": [
+   6000,
+   4000
+  ],
+  "year": 2022,
+  "status": {
+   "w": "published",
+   "mp": "published"
+  },
+  "src": {
+   "w": "https://personal.canon.jp/product/camera/eos/r6mk2/spec",
+   "mp": "https://personal.canon.jp/product/camera/eos/r6mk2/spec"
+  },
+  "note": "Canon Japan prints 36.0 × 24.0 mm, and Canon Europe is reported to print 35.9 × 23.9 mm."
+ },
+ {
+  "id": "canon-r7",
+  "name": "Canon EOS R7",
+  "maker": "Canon",
+  "mount": "RF",
+  "sensor": "apsc",
+  "w": 22.3,
+  "h": 14.8,
+  "mp": 32.5,
+  "px": [
+   6960,
+   4640
+  ],
+  "year": 2022,
+  "status": {
+   "w": "published",
+   "mp": "published"
+  },
+  "src": {
+   "w": "https://personal.canon.jp/product/camera/eos/r7/spec",
+   "mp": "https://personal.canon.jp/product/camera/eos/r7/spec"
+  },
+  "note": ""
+ },
+ {
+  "id": "canon-r5",
+  "name": "Canon EOS R5",
+  "maker": "Canon",
+  "mount": "RF",
+  "sensor": "ff",
+  "w": 36.0,
+  "h": 24.0,
+  "mp": 45.0,
+  "px": [
+   8192,
+   5464
+  ],
+  "year": 2020,
+  "status": {
+   "w": "published",
+   "mp": "published"
+  },
+  "src": {
+   "w": "https://downloads.canon.com/nw/camera/products/eos/product-1/pdfs/EOSR5_specifications_8.11.2020.pdf",
+   "mp": "https://downloads.canon.com/nw/camera/products/eos/product-1/pdfs/EOSR5_specifications_8.11.2020.pdf"
+  },
+  "note": ""
+ },
+ {
+  "id": "nikon-z5ii",
+  "name": "Nikon Z5 II",
+  "maker": "Nikon",
+  "mount": "Z",
+  "sensor": "ff",
+  "w": 35.9,
+  "h": 23.9,
+  "mp": 24.5,
+  "px": [
+   6048,
+   4032
+  ],
+  "year": 2025,
+  "status": {
+   "w": "published",
+   "mp": "published"
+  },
+  "src": {
+   "w": "https://nij.nikon.com/products/lineup/mirrorless/z5_2/spec.html",
+   "mp": "https://nij.nikon.com/products/lineup/mirrorless/z5_2/spec.html"
+  },
+  "note": ""
+ },
+ {
+  "id": "nikon-z50ii",
+  "name": "Nikon Z50 II",
+  "maker": "Nikon",
+  "mount": "Z",
+  "sensor": "apsc",
+  "w": 23.5,
+  "h": 15.7,
+  "mp": 20.88,
+  "px": [
+   5568,
+   3712
+  ],
+  "year": 2024,
+  "status": {
+   "w": "published",
+   "mp": "published"
+  },
+  "src": {
+   "w": "https://nij.nikon.com/products/lineup/mirrorless/z50_2/spec.html",
+   "mp": "https://nij.nikon.com/products/lineup/mirrorless/z50_2/spec.html"
+  },
+  "note": ""
+ },
+ {
+  "id": "nikon-z6iii",
+  "name": "Nikon Z6 III",
+  "maker": "Nikon",
+  "mount": "Z",
+  "sensor": "ff",
+  "w": 35.9,
+  "h": 23.9,
+  "mp": 24.5,
+  "px": [
+   6048,
+   4032
+  ],
+  "year": 2024,
+  "status": {
+   "w": "published",
+   "mp": "published"
+  },
+  "src": {
+   "w": "https://nij.nikon.com/products/lineup/mirrorless/z6_3/spec.html",
+   "mp": "https://nij.nikon.com/products/lineup/mirrorless/z6_3/spec.html"
+  },
+  "note": ""
+ },
+ {
+  "id": "nikon-z8",
+  "name": "Nikon Z8",
+  "maker": "Nikon",
+  "mount": "Z",
+  "sensor": "ff",
+  "w": 35.9,
+  "h": 23.9,
+  "mp": 45.71,
+  "px": [
+   8256,
+   5504
+  ],
+  "year": 2023,
+  "status": {
+   "w": "published",
+   "mp": "published"
+  },
+  "src": {
+   "w": "https://nij.nikon.com/products/lineup/mirrorless/z8/spec.html",
+   "mp": "https://nij.nikon.com/products/lineup/mirrorless/z8/spec.html"
+  },
+  "note": ""
+ },
+ {
+  "id": "nikon-z9",
+  "name": "Nikon Z9",
+  "maker": "Nikon",
+  "mount": "Z",
+  "sensor": "ff",
+  "w": 35.9,
+  "h": 23.9,
+  "mp": 45.71,
+  "px": [
+   8256,
+   5504
+  ],
+  "year": 2021,
+  "status": {
+   "w": "published",
+   "mp": "published"
+  },
+  "src": {
+   "w": "https://nij.nikon.com/products/lineup/mirrorless/z9/spec.html",
+   "mp": "https://nij.nikon.com/products/lineup/mirrorless/z9/spec.html"
+  },
+  "note": ""
+ },
+ {
+  "id": "nikon-d850",
+  "name": "Nikon D850",
+  "maker": "Nikon",
+  "mount": "F",
+  "sensor": "ff",
+  "w": 35.9,
+  "h": 23.9,
+  "mp": 45.75,
+  "px": [
+   8256,
+   5504
+  ],
+  "year": 2017,
+  "status": {
+   "w": "published",
+   "mp": "published"
+  },
+  "src": {
+   "w": "https://nij.nikon.com/products/lineup/slr/d850/spec.html",
+   "mp": "https://nij.nikon.com/products/lineup/slr/d850/spec.html"
+  },
+  "note": ""
+ },
+ {
+  "id": "nikon-d500",
+  "name": "Nikon D500",
+  "maker": "Nikon",
+  "mount": "F",
+  "sensor": "apsc",
+  "w": 23.5,
+  "h": 15.7,
+  "mp": 20.88,
+  "px": [
+   5568,
+   3712
+  ],
+  "year": 2016,
+  "status": {
+   "w": "published",
+   "mp": "published"
+  },
+  "src": {
+   "w": "https://nij.nikon.com/products/lineup/slr/d500/spec.html",
+   "mp": "https://nij.nikon.com/products/lineup/slr/d500/spec.html"
+  },
+  "note": ""
+ },
+ {
+  "id": "sony-a7rvi",
+  "name": "Sony a7R VI",
+  "maker": "Sony",
+  "mount": "E",
+  "sensor": "ff",
+  "w": 35.9,
+  "h": 24.0,
+  "mp": 66.8,
+  "px": [
+   9984,
+   6656
+  ],
+  "year": 2026,
+  "status": {
+   "w": "published",
+   "mp": "published"
+  },
+  "src": {
+   "w": "https://www.sony.jp/ichigan/products/ILCE-7RM6/spec.html",
+   "mp": "https://www.sony.jp/ichigan/products/ILCE-7RM6/spec.html"
+  },
+  "note": ""
+ },
+ {
+  "id": "sony-a7v",
+  "name": "Sony a7 V",
+  "maker": "Sony",
+  "mount": "E",
+  "sensor": "ff",
+  "w": 35.9,
+  "h": 23.9,
+  "mp": 33.0,
+  "px": [
+   7008,
+   4672
+  ],
+  "year": 2025,
+  "status": {
+   "w": "published",
+   "mp": "published"
+  },
+  "src": {
+   "w": "https://www.sony.jp/ichigan/products/ILCE-7M5/spec.html",
+   "mp": "https://www.sony.jp/ichigan/products/ILCE-7M5/spec.html"
+  },
+  "note": ""
+ },
+ {
+  "id": "sony-a1ii",
+  "name": "Sony a1 II",
+  "maker": "Sony",
+  "mount": "E",
+  "sensor": "ff",
+  "w": 35.9,
+  "h": 24.0,
+  "mp": 50.1,
+  "px": [
+   8640,
+   5760
+  ],
+  "year": 2024,
+  "status": {
+   "w": "published",
+   "mp": "published"
+  },
+  "src": {
+   "w": "https://www.sony.jp/ichigan/products/ILCE-1M2/spec.html",
+   "mp": "https://www.sony.jp/ichigan/products/ILCE-1M2/spec.html"
+  },
+  "note": ""
+ },
+ {
+  "id": "sony-a1",
+  "name": "Sony a1",
+  "maker": "Sony",
+  "mount": "E",
+  "sensor": "ff",
+  "w": 35.9,
+  "h": 24.0,
+  "mp": 50.1,
+  "px": [
+   8640,
+   5760
+  ],
+  "year": 2021,
+  "status": {
+   "w": "published",
+   "mp": "published"
+  },
+  "src": {
+   "w": "https://www.sony.co.uk/interchangeable-lens-cameras/products/ilce-1/spec",
+   "mp": "https://www.sony.co.uk/interchangeable-lens-cameras/products/ilce-1/spec"
+  },
+  "note": ""
+ },
+ {
+  "id": "sony-a7cii",
+  "name": "Sony a7C II",
+  "maker": "Sony",
+  "mount": "E",
+  "sensor": "ff",
+  "w": 35.9,
+  "h": 23.9,
+  "mp": 33.0,
+  "px": [
+   7008,
+   4672
+  ],
+  "year": 2023,
+  "status": {
+   "w": "published",
+   "mp": "published"
+  },
+  "src": {
+   "w": "https://www.sony.jp/ichigan/products/ILCE-7CM2/spec.html",
+   "mp": "https://www.sony.jp/ichigan/products/ILCE-7CM2/spec.html"
+  },
+  "note": ""
+ },
+ {
+  "id": "sony-a7cr",
+  "name": "Sony a7CR",
+  "maker": "Sony",
+  "mount": "E",
+  "sensor": "ff",
+  "w": 35.7,
+  "h": 23.8,
+  "mp": 61.0,
+  "px": [
+   9504,
+   6336
+  ],
+  "year": 2023,
+  "status": {
+   "w": "published",
+   "mp": "published"
+  },
+  "src": {
+   "w": "https://www.sony.jp/ichigan/products/ILCE-7CR/spec.html",
+   "mp": "https://www.sony.jp/ichigan/products/ILCE-7CR/spec.html"
+  },
+  "note": ""
+ },
+ {
+  "id": "sony-a6700",
+  "name": "Sony a6700",
+  "maker": "Sony",
+  "mount": "E",
+  "sensor": "apsc",
+  "w": 23.3,
+  "h": 15.5,
+  "mp": 26.0,
+  "px": [
+   6192,
+   4128
+  ],
+  "year": 2023,
+  "status": {
+   "w": "published",
+   "mp": "published"
+  },
+  "src": {
+   "w": "https://www.sony.jp/ichigan/products/ILCE-6700/spec.html",
+   "mp": "https://www.sony.jp/ichigan/products/ILCE-6700/spec.html"
+  },
+  "note": ""
+ },
+ {
+  "id": "sony-a7rv",
+  "name": "Sony a7R V",
+  "maker": "Sony",
+  "mount": "E",
+  "sensor": "ff",
+  "w": 35.7,
+  "h": 23.8,
+  "mp": 61.0,
+  "px": [
+   9504,
+   6336
+  ],
+  "year": 2022,
+  "status": {
+   "w": "published",
+   "mp": "published"
+  },
+  "src": {
+   "w": "https://www.sony.jp/ichigan/products/ILCE-7RM5/spec.html",
+   "mp": "https://www.sony.jp/ichigan/products/ILCE-7RM5/spec.html"
+  },
+  "note": ""
+ },
+ {
+  "id": "sony-a7iv",
+  "name": "Sony a7 IV",
+  "maker": "Sony",
+  "mount": "E",
+  "sensor": "ff",
+  "w": 35.9,
+  "h": 23.9,
+  "mp": 33.0,
+  "px": [
+   7008,
+   4672
+  ],
+  "year": 2021,
+  "status": {
+   "w": "published",
+   "mp": "published"
+  },
+  "src": {
+   "w": "https://www.sony.jp/ichigan/products/ILCE-7M4/spec.html",
+   "mp": "https://www.sony.jp/ichigan/products/ILCE-7M4/spec.html"
+  },
+  "note": ""
+ },
+ {
+  "id": "sony-fx3",
+  "name": "Sony FX3",
+  "maker": "Sony",
+  "mount": "E",
+  "sensor": "ff",
+  "w": 35.6,
+  "h": 23.8,
+  "mp": 12.1,
+  "px": [
+   4240,
+   2832
+  ],
+  "year": 2021,
+  "status": {
+   "w": "published",
+   "mp": "published"
+  },
+  "src": {
+   "w": "https://www.sony.jp/pro-cam/products/ILME-FX3A/spec.html",
+   "mp": "https://www.sony.jp/pro-cam/products/ILME-FX3A/spec.html"
+  },
+  "note": ""
+ },
+ {
+  "id": "sony-a7siii",
+  "name": "Sony a7S III",
+  "maker": "Sony",
+  "mount": "E",
+  "sensor": "ff",
+  "w": 35.6,
+  "h": 23.8,
+  "mp": 12.1,
+  "px": [
+   4240,
+   2832
+  ],
+  "year": 2020,
+  "status": {
+   "w": "published",
+   "mp": "published"
+  },
+  "src": {
+   "w": "https://www.sony.jp/ichigan/products/ILCE-7SM3/spec.html",
+   "mp": "https://www.sony.jp/ichigan/products/ILCE-7SM3/spec.html"
+  },
+  "note": ""
+ },
+ {
+  "id": "panasonic-s1rii",
+  "name": "Panasonic Lumix S1R II",
+  "maker": "Panasonic",
+  "mount": "L",
+  "sensor": "ff",
+  "w": 35.8,
+  "h": 23.9,
+  "mp": 44.3,
+  "px": [
+   8144,
+   5424
+  ],
+  "year": 2025,
+  "status": {
+   "w": "published",
+   "mp": "published"
+  },
+  "src": {
+   "w": "https://panasonic.jp/dc/products/DC-S1RM2/spec.html",
+   "mp": "https://panasonic.jp/dc/products/DC-S1RM2/spec.html"
+  },
+  "note": ""
+ },
+ {
+  "id": "panasonic-gh7",
+  "name": "Panasonic Lumix GH7",
+  "maker": "Panasonic",
+  "mount": "MFT",
+  "sensor": "mft",
+  "w": 17.3,
+  "h": 13.0,
+  "mp": 25.2,
+  "px": [
+   5776,
+   4336
+  ],
+  "year": 2024,
+  "status": {
+   "w": "secondary",
+   "mp": "published"
+  },
+  "src": {
+   "w": "https://www.dpreview.com/products/panasonic/slrs/panasonic_dcgh7/specifications",
+   "mp": "https://panasonic.jp/dc/products/DC-GH7/spec.html"
+  },
+  "note": ""
+ },
+ {
+  "id": "omsystem-om1ii",
+  "name": "OM System OM-1 Mark II",
+  "maker": "OM System",
+  "mount": "MFT",
+  "sensor": "mft",
+  "w": 17.3,
+  "h": 13.0,
+  "mp": 20.4,
+  "px": [
+   5184,
+   3888
+  ],
+  "year": 2024,
+  "status": {
+   "w": "published",
+   "mp": "published"
+  },
+  "src": {
+   "w": "https://explore.omsystem.com/us/en/om-1-mark-ii",
+   "mp": "https://explore.omsystem.com/us/en/om-1-mark-ii"
+  },
+  "note": ""
+ },
+ {
+  "id": "fujifilm-gfx100sii",
+  "name": "Fujifilm GFX100S II",
+  "maker": "Fujifilm",
+  "mount": "GFX",
+  "sensor": "mf",
+  "w": 43.8,
+  "h": 32.9,
+  "mp": 102.0,
+  "px": [
+   11648,
+   8736
+  ],
+  "year": 2024,
+  "status": {
+   "w": "published",
+   "mp": "published"
+  },
+  "src": {
+   "w": "https://www.fujifilm-x.com/en-us/products/cameras/gfx100s-ii/specifications/",
+   "mp": "https://www.fujifilm-x.com/en-us/products/cameras/gfx100s-ii/specifications/"
+  },
+  "note": ""
+ },
+ {
+  "id": "fujifilm-xt5",
+  "name": "Fujifilm X-T5",
+  "maker": "Fujifilm",
+  "mount": "X",
+  "sensor": "apsc",
+  "w": 23.5,
+  "h": 15.7,
+  "mp": 40.2,
+  "px": [
+   7728,
+   5152
+  ],
+  "year": 2022,
+  "status": {
+   "w": "published",
+   "mp": "published"
+  },
+  "src": {
+   "w": "https://www.fujifilm-x.com/en-us/products/cameras/x-t5/specifications/",
+   "mp": "https://www.fujifilm-x.com/en-us/products/cameras/x-t5/specifications/"
+  },
+  "note": ""
+ },
+ {
+  "id": "hasselblad-x2dii",
+  "name": "Hasselblad X2D II 100C",
+  "maker": "Hasselblad",
+  "mount": "XCD",
+  "sensor": "mf",
+  "w": 43.8,
+  "h": 32.9,
+  "mp": 100.0,
+  "px": [
+   11656,
+   8742
+  ],
+  "year": 2025,
+  "status": {
+   "w": "published",
+   "mp": "published"
+  },
+  "src": {
+   "w": "https://cdn.hasselblad.com/f/77891/84af8a3484/x2d_ii_100c_datasheet_multi_202610.pdf",
+   "mp": "https://cdn.hasselblad.com/f/77891/84af8a3484/x2d_ii_100c_datasheet_multi_202610.pdf"
+  },
+  "note": ""
+ }
+]

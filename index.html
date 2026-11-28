@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<!--
+  Underwater splits: dome port depth of field. https://echeng.com/f/splits.html
+  Copyright 2026 Eric Cheng (echeng.com).
+  This file, including its text, code, and data, is licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+  https://creativecommons.org/licenses/by/4.0/
+  You may copy, share, and adapt it for any purpose if you credit Eric Cheng, link to the page above and to the license, and say what you changed.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Underwater splits: dome port depth of field</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:title" content="Underwater splits: dome port depth of field">
+<meta property="og:description" content="Interactive depth of field for splits (over-under photographs): sensor, lens, dome size, aperture, focus, and diopters, above and below the waterline.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://echeng.com/f/splits.html">
+<link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+<meta name="author" content="Eric Cheng">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+  :root {
+    --paper:#f4f4ee; --panel:#fdfdf9; --ink:#1c2530; --line:#1e3a5f; --dim:#3d4a58; --faint:#57626f;
+    --grid:#d8d8cd; --far:#2c5f9e; --near:#c06a14; --scr:#2f7d46; --warn:#b0442f; --focus:#0f766e; --water:#2c5f9e14;
+    --mono:'Space Mono',ui-monospace,monospace; --sans:'Space Grotesk',system-ui,sans-serif;
+  }
+  * { box-sizing:border-box; }
+  html, body { height:100%; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:14px/1.45 var(--sans); display:flex; flex-direction:column;
+    background-image:linear-gradient(#1e3a5f08 1px, transparent 1px), linear-gradient(90deg, #1e3a5f08 1px, transparent 1px);
+    background-size:24px 24px; }
+  a { color:var(--line); }
+  header { display:flex; align-items:center; gap:16px; padding:9px 20px; border-bottom:2px solid var(--line); flex:none; flex-wrap:wrap; }
+  header .t { font-size:14px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; }
+  header .s { font:11px var(--mono); color:var(--dim); margin-left:auto; }
+  main { display:grid; grid-template-columns:1fr 412px; grid-template-rows:100%; flex:1; min-height:0; }
+  #views { min-width:0; overflow-y:auto; border-right:2px solid var(--line); padding:14px 16px 28px; scrollbar-width:thin;
+    display:grid; grid-template-columns:36fr 64fr; gap:16px; align-content:start; }
+  .wide { grid-column:1 / -1; }
+  /* Figures are framed the same way as the control sections, so the page reads as panels. */
+  .fig { border:1.5px solid var(--line); background:var(--panel); min-width:0; display:flex; flex-direction:column; }
+  .figh { background:var(--line); color:var(--paper); font:700 10.5px var(--mono); letter-spacing:.18em; text-transform:uppercase; padding:5px 10px; }
+  .fig.hero { box-shadow:0 0 0 4px #f2c94c; }
+  .figh .tag { float:right; background:#f2c94c; color:var(--line); padding:1px 7px; margin:-1px -4px; letter-spacing:.12em; }
+  .figh b { display:inline-block; min-width:1.6em; color:#9fc0e6; }
+  .figc { margin:0; padding:9px 12px 0; font-size:12.5px; line-height:1.45; color:var(--dim); }
+  .fig svg { padding:4px 10px 10px; margin:auto 0; }
+  /* Key under a view: what each mark is, in ordinary text so it stays readable at any size. */
+  .key { display:flex; flex-wrap:wrap; gap:5px 20px; padding:2px 12px 11px; font-size:12.5px; line-height:1.35; color:var(--dim); }
+  .key span { display:inline-flex; align-items:center; gap:7px; }
+  .key svg { width:26px; height:12px; padding:0; margin:0; flex:none; }
+  #strip { display:flex; gap:10px; align-items:stretch; flex-wrap:wrap; }
+  .tile { border:1.5px solid; border-left-width:6px; background:var(--panel); padding:5px 14px 6px 10px; display:flex; flex-direction:column; min-width:118px; }
+  .tile span { font:10px var(--mono); letter-spacing:.16em; color:var(--dim); }
+  .tile b { font:700 17px var(--mono); letter-spacing:.06em; }
+  .tile.ok { border-color:var(--scr); color:var(--scr); } .tile.mid { border-color:#a35a0f; color:#a35a0f; } .tile.bad { border-color:var(--warn); color:var(--warn); }
+  #legend { border:1.5px solid var(--line); background:var(--panel); padding:2px 6px; }
+  #strip .setup { flex:1; align-self:center; text-align:right; font:11.5px/1.5 var(--mono); color:var(--dim); min-width:220px; }
+  svg { display:block; width:100%; height:auto; }
+  #va { touch-action:pan-y; }
+  #vs { max-height:540px; } #va [data-h] { cursor:ew-resize; }
+  svg text { font-family:var(--mono); paint-order:stroke; stroke:var(--panel); stroke-width:3px; stroke-linejoin:round; }
+  #about { padding:14px 16px 6px; font-size:14.5px; line-height:1.55; columns:2 34ch; column-gap:30px; }
+  details.fig { display:block; } details.fig > summary { list-style:none; cursor:pointer; }
+  details.fig > summary::-webkit-details-marker { display:none; }
+  details.fig > summary::after { content:' +'; } details.fig[open] > summary::after { content:' −'; }
+  #agents { padding:14px 16px 6px; font-size:13.5px; line-height:1.55; }
+  #agents h2 { font:700 11px var(--mono); letter-spacing:.16em; text-transform:uppercase; color:var(--line); margin:18px 0 8px; }
+  #agents p { margin:0 0 10px; } #agents ul, #agents ol { margin:0 0 10px; padding-left:20px; } #agents li { margin-bottom:5px; }
+  #agents code { font:12px var(--mono); background:#1e3a5f12; padding:0 3px; overflow-wrap:anywhere; }
+  #about h2 { font:700 11px var(--mono); letter-spacing:.16em; text-transform:uppercase; color:var(--line); margin:0 0 8px; break-after:avoid; }
+  #about h2:not(:first-child) { margin-top:20px; }
+  #about p { margin:0 0 12px; }
+  #rail { display:flex; flex-direction:column; min-height:0; }
+  #controls { flex:1; overflow-y:scroll; padding:14px; scrollbar-width:thin; scrollbar-color:#8d97a3 #e8e8df; }
+  .btn { width:100%; font:700 12px var(--mono); letter-spacing:.1em; color:var(--line); background:transparent; border:1px solid var(--line); padding:7px 10px; cursor:pointer; }
+  .btn:hover { background:#1e3a5f14; }
+  .btn:disabled { opacity:.4; cursor:default; }
+  .btnrow { display:flex; gap:8px; margin-bottom:14px; }
+  .btnrow .btn { letter-spacing:.03em; padding:7px 4px; white-space:nowrap; }
+  .sec { border:1.5px solid var(--line); background:var(--panel); margin-bottom:16px; }
+  .sech { background:var(--line); color:var(--paper); font:700 10.5px var(--mono); letter-spacing:.18em; text-transform:uppercase; padding:5px 10px; }
+  details.sec > summary { list-style:none; cursor:pointer; }
+  details.sec > summary::after { content:' +'; } details.sec[open] > summary::after { content:' −'; }
+  .secb { padding:11px 12px 6px; }
+  .ctl { margin-bottom:13px; }
+  .ctl[hidden] { display:none; }
+  .ctl label { font-size:13.5px; font-weight:500; }
+  .ctl .alias { color:var(--faint); font-size:11.5px; font-weight:400; }
+  .ctl .row { display:flex; gap:8px; align-items:center; margin-top:3px; }
+  input[type=range] { flex:1; accent-color:var(--line); height:18px; margin:0; min-width:0; }
+  input[type=text], select { background:var(--panel); color:var(--ink); border:1px solid var(--line); border-radius:0; padding:3px 6px; font:12.5px var(--mono); }
+  input[type=text] { width:86px; text-align:right; }
+  select { width:100%; }
+  input:focus, select:focus { outline:2px solid var(--line); outline-offset:-1px; }
+  input:disabled, select:disabled { opacity:.4; }
+  .chip { flex:1; font:11px var(--mono); color:var(--dim); background:var(--paper); border:1px solid var(--grid); padding:4px 0; cursor:pointer; white-space:nowrap; }
+  .chip:hover { color:var(--line); border-color:var(--line); background:#1e3a5f14; }
+  .chip.on { color:var(--paper); background:var(--line); border-color:var(--line); }
+  .chip:disabled { opacity:.4; cursor:default; }
+  .q { display:inline-flex; align-items:center; justify-content:center; width:15px; height:15px; border:1px solid var(--faint); border-radius:50%;
+    color:var(--dim); font:700 10px var(--mono); cursor:help; vertical-align:2px; margin-left:5px; }
+  button.q { padding:0; background:none; }
+  .q:hover, .q:focus-visible { border-color:var(--line); color:var(--line); background:#1e3a5f14; }
+  #tipbox { position:fixed; width:262px; background:var(--ink); color:var(--paper); font:400 11px/1.5 var(--sans); padding:8px 10px; z-index:99; pointer-events:none; }
+  #metrics { border-top:2px solid var(--line); background:var(--panel); padding:12px 14px 14px; max-height:46%; overflow-y:auto; scrollbar-width:thin; }
+  #metrics h3 { font:400 10.5px var(--mono); letter-spacing:.16em; color:var(--dim); margin:0 0 8px; text-transform:uppercase; }
+  table.mt { width:100%; border-collapse:collapse; font:11px var(--mono); border:1px solid var(--line); margin-bottom:8px; }
+  .mt th, .mt td { border:1px solid #c9cec8; padding:3px 5px; text-align:right; white-space:nowrap; }
+  .mt thead th { font:400 10px var(--mono); letter-spacing:.08em; color:var(--dim); }
+  .mt tbody th { font:500 12px var(--sans); text-align:left; }
+  .tblock { display:grid; grid-template-columns:1fr auto; font:11.5px var(--mono); border:1px solid var(--line); margin-bottom:8px; }
+  .tblock span { padding:3px 8px; border-bottom:1px solid var(--line); }
+  .tblock span:nth-child(odd) { color:var(--dim); font-family:var(--sans); font-size:12.5px; }
+  .tblock span:nth-child(even) { border-left:1px solid var(--line); text-align:right; }
+  .tblock span:nth-last-child(-n+2) { border-bottom:none; }
+  .warn { color:var(--warn); font-weight:700; } .good { color:var(--scr); font-weight:700; } .mid { color:#a35a0f; font-weight:700; }
+  .note { font:11px/1.5 var(--mono); color:var(--dim); margin:0 0 8px; }
+  .note.warn { color:var(--warn); }
+  @media (max-width:1280px) { #views { grid-template-columns:1fr; } }
+  /* Very wide screens: the verdict gets its own column on the right, so the controls have the full height. */
+  @media (min-width:1700px) {
+    main { grid-template-columns:1fr 824px; }
+    #rail { flex-direction:row; }
+    #controls { flex:0 0 412px; }
+    #metrics { flex:1; min-width:0; max-height:none; border-top:0; border-left:2px solid var(--line); }
+  }
+  /* Phones: views first with the verdict pinned to the top, then controls, then the verdict table, then the text. */
+  @media (max-width:900px) {
+    html, body { height:auto; }
+    /* Title on two lines, broken at the dot, so no single word is left on a line of its own. Version line under it, left-aligned. */
+    header { display:block; padding:10px 12px 9px; }
+    header .t { font-size:15px; letter-spacing:.12em; line-height:1.35; }
+    header .t span { display:block; } header .t .dot { display:none; }
+    header .t .sub { font-size:11.5px; font-weight:500; letter-spacing:.14em; color:var(--dim); }
+    header .s { margin:5px 0 0; font-size:10px; }
+    main { display:flex; flex-direction:column; gap:14px; padding:10px; }
+    #views { display:contents; }
+    #strip { position:sticky; top:0; z-index:5; background:var(--paper); padding:6px 0; margin:-6px 0; gap:6px; flex-wrap:nowrap; }
+    #strip .setup { display:none; }
+    .tile { flex:1; min-width:0; padding:4px 8px 5px; }
+    .tile span { font-size:9px; letter-spacing:.04em; white-space:nowrap; } .tile b { font-size:15px; }
+    #rail { order:2; } #aboutcard { order:3; } #agentcard { order:4; }
+    #controls { overflow:visible; padding:0; }
+    #metrics { max-height:none; border:1.5px solid var(--line); }
+    #about { columns:1; font-size:16px; }
+    .figc { font-size:14px; }
+    input[type=text], select { font-size:16px; }          /* iOS zooms the page when a focused input is under 16px */
+    input[type=range] { height:30px; }
+    .chip { padding:9px 2px; font-size:12px; white-space:normal; }
+    .btn { padding:11px 4px; }
+    .note { font-size:12.5px; } table.mt { font-size:12px; } .mt tbody th { white-space:normal; } .tblock { font-size:12.5px; }
+    #tipbox { font-size:13px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="t"><span>Underwater splits</span><span class="dot"> · </span><span class="sub">Dome port depth of field</span></div>
+  <div class="s">V0.36 · NOV 27, 2026 · <a href="http://echeng.com" target="_blank" style="text-decoration:none">© ERIC CHENG</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" style="text-decoration:none" title="Creative Commons Attribution 4.0 International">CC BY 4.0</a></div>
+</header>
+<main>
+  <div id="views">
+    <div id="strip" class="wide"></div>
+    <div id="legend" class="wide"><svg id="lg" viewBox="0 0 900 58"></svg></div>
+    <section class="fig wide hero">
+      <div class="figh"><b>A</b> Sharp zones along the center and corners <span class="tag">Start here</span></div>
+      <p class="figc">Each row is one direction out from the camera (toward the center of the frame or toward a corner), and distances are measured from the front of the dome. Color shows blur, and the outlined box is the sharp zone. You can drag a dot to move a subject, or a focus mark to refocus.</p>
+      <svg id="va" viewBox="0 0 900 356"></svg>
+      <div class="key" id="ka"></div>
+    </section>
+    <section class="fig">
+      <div class="figh"><b>B</b> Sharpness across the frame</div>
+      <p class="figc">This is the frame as the camera records it, with the waterline across the middle. Each half is colored for its own subject, as if that subject filled that half of the frame.</p>
+      <svg id="vf" viewBox="0 0 360 330"></svg>
+    </section>
+    <section class="fig">
+      <div class="figh"><b>C</b> Side view at real distances</div>
+      <p class="figc">Topside is above the waterline and underwater is below it, both at real distances. The distance scale is compressed in the same way as View A so that infinity fits on the page, at the outer edge.</p>
+      <svg id="vs" viewBox="0 0 400 440"></svg>
+      <div class="key" id="ks"></div>
+    </section>
+    <section class="fig wide">
+      <div class="figh"><b>D</b> Side view at the distances the lens sees</div>
+      <p class="figc">This is the same side view, drawn to scale at the distances the lens sees through the dome. The whole underwater scene fits between the dome and the blue line (about 40 cm from the lens with an 8-inch dome), and the lens has to keep that and the topside subject sharp at the same time.</p>
+      <svg id="vl" viewBox="0 0 900 330"></svg>
+      <div class="key" id="kl"></div>
+    </section>
+    <details class="fig wide" id="aboutcard">
+      <summary class="figh">About this page (for humans)</summary>
+    <div id="about">
+      <h2>Splits and dome ports</h2>
+      <p>Splits (over-under photographs) are hard to get sharp on both sides of the waterline, and the usual advice is to use a big dome, a fisheye lens, and a small aperture. This page shows why that advice works, and what a specific combination of sensor, lens, dome, aperture, and focus distance should give you. It is a calculator built on textbook optics, and none of its numbers come from testing.</p>
+      <p>Underwater, a dome port acts as a strong negative lens, and what the camera focuses on is a small virtual image of the scene that sits just in front of the dome. With a 10-inch dome, a reef that is 30 m away appears about 37 cm in front of the dome.</p>
+      <p>Above water, the dome has almost no effect, so a boat that is 10 m away needs focus at 10 m.</p>
+      <p>In a split behind a 10-inch dome, the bottom half of the picture needs focus at about half a meter from the lens and the top half needs focus much farther away, and the lens can only be focused at one distance. Depth of field has to cover both, which is why splits are shot at small apertures. A bigger dome helps because its virtual image is farther from the camera, so there is less to cover.</p>
+      <p>With a rectilinear lens, the corners are worse than the center. The virtual image is curved (it wraps around the dome) and a rectilinear lens focuses on a flat plane, so in the corners the underwater scene is closer to the camera than the plane of focus is. A fisheye focuses on a curved surface that roughly matches the virtual image, and this is why fisheyes work well behind domes. View B shows how far out from the center each half stays sharp, View C shows a side view at real distances, and View D shows the same view as the lens sees it.</p>
+      <p>Diopters (close-up lenses) shift the whole focus range closer. They're useful when a lens can't focus as close as the virtual image, which happens with small domes (underwater infinity appears 15 cm in front of a 4-inch dome). Note that they don't add depth of field.</p>
+      <p>Wet lenses (wide-angle conversion lenses that attach to the outside of a flat port) aren't covered here. They only focus with water against the front element, so they don't work for splits.</p>
+      <p>Stopping down adds diffraction blur, which softens the whole frame, including the parts that are in focus. The blur numbers and colors here include both defocus and diffraction. Past a certain aperture, stopping down makes the picture softer, and the solver doesn't go past it. With the default rig and subjects, that aperture is about f/18. Diffraction alone reaches the sharp limit at about f/30 on full frame with the default settings. Some setups can't be made sharp at any aperture, and the solver will tell you the aperture that gets closest.</p>
+      <p>If you want to see depth of field without diffraction, uncheck "Count diffraction in blur" under Lens. You'll then get a separate warning when diffraction is large. Sharpening recovers diffraction blur better than it recovers defocus blur (diffraction lowers contrast smoothly, and defocus removes some detail completely), so if you sharpen your pictures, expect a result somewhere between what you see with the box checked and unchecked.</p>
+      <h2>How to read the colors</h2>
+      <p>Color shows blur as a multiple of the circle of confusion (CoC), which is the largest blur that still counts as sharp. Pale is sharp and dark is soft. The solid black line is the sharp limit (1×), so everything inside it is sharp. In Views B and C it has short ticks on its sharp side. The dotted magenta line is the OK limit, which is 1.5× unless you change it. The dashed violet line is the sharp limit for a second standard, so you can see both without switching. The second standard is two pixels, or diagonal / 1500 if two pixels is the one you're using.</p>
+      <p>Note that the gradients look more precise than they are. They come from an ideal lens, and a real lens won't match them, especially in the corners.</p>
+      <h2>Assumptions</h2>
+      <p>The dome is a section of a perfect sphere, and the lens's entrance pupil is at the center of that sphere. Domes are sold by diameter (measured across the opening), and many are shallower than a full hemisphere, which means that the radius of curvature is larger than half the diameter. Manufacturers don't always publish the radius. If you know it, uncheck "Dome is a full hemisphere" under Dome and enter it. A larger radius behaves like a bigger dome.</p>
+      <p>The Dome menu lists thirteen domes whose radius is published or can be calculated (four from Nauticam, four from Zen, and five from Gates). For the eleven whose opening is also known, the radius is between 0.99 and 1.34 times half the diameter of the opening. The 100 mm and 140 mm fisheye ports are hemispheres. Five wide-angle domes are 4% to 10% over (the two 230 mm domes, the Zen DP-200, and the Gates SP60-6 and SP80-8), and four are 22% to 34% over (the Nauticam 180 mm and 250 mm, the Zen DP-170, and the Gates SP80-10). That is too wide a spread to use one number for every dome, so the Dome menu has two typical domes for the ones it doesn't list by name. A typical fisheye dome is a hemisphere, and a typical wide-angle dome has a radius of 1.25 times half its diameter, which is an assumption. Action cameras and phones don't go behind ports from the underwater photography brands, so they get a typical dome of their own, which is a 6-inch hemisphere (the size these domes are sold as). A hemisphere is the worst case for a given diameter. With the default 15 mm fisheye, a radius that is 25% larger is worth about two-thirds of a stop.</p>
+      <p>The lens is ideal: a rectilinear lens focuses on a flat plane, a fisheye focuses on a sphere, and neither has aberrations. Away from the center of the frame, each subject is assumed to be the same distance from the camera as it is in the center.</p>
+      <p>Four things that affect real splits are not modeled. A fisheye's entrance pupil moves forward and off axis at wide angles, which matters most behind small domes (a pupil that is 20 mm forward of the center changes the focus needed for underwater infinity by about 0.1 D behind a 10-inch dome and about 0.25 D behind a 6-inch dome). The other three are the meniscus and water drops on the dome at the waterline, the contrast that water takes away with distance, and color fringing.</p>
+      <p>Sharp means that the total blur is smaller than the CoC. There are three ways to set the CoC under Sharpness standard. Diagonal / 1500 (0.029 mm on full frame) is a widely used convention for depth of field tables, and it is the default. Two pixels is for pictures that will be examined at 100%.</p>
+      <p>Viewing sets the CoC from how the picture will be looked at, which is the screen's resolution and size and how far away the viewer is. The allowed blur is the larger of two things: the smallest detail a viewer with 20/20 vision can see from that distance (1 arcminute, which you can change under Advanced), and two pixels of the screen. It assumes that the picture fills the screen and isn't cropped or zoomed. For comparison, diagonal / 1500 is the same as 2.3 arcminutes when the viewing distance equals the picture's diagonal, and it's close to what a phone held at 30 cm needs.</p>
+      <p>The verdict has three levels. Sharp is blur up to the CoC, OK is blur up to 1.5 times the CoC, and soft is anything more. OK is a looser limit, for softness that you may be willing to accept. With diagonal / 1500, the OK limit comes to diagonal / 1000 (0.043 mm on full frame). You can change the 1.5 under Advanced.</p>
+      <p>The solver normally looks for both halves sharp. Under Subjects you can tell it to favor the underwater half or the topside half, and it will then make the favored half sharp and accept OK for the other half. The topside subject defaults to 10 m (a boat or a nearby shoreline) and can be set to infinity.</p>
+      <p>Total blur is defocus and diffraction combined as the square root of the sum of their squares, which is an approximation.</p>
+      <p>How much of the Airy disk to count as diffraction blur has no agreed answer, because the Airy disk is brightest in the middle and a defocus blur is evenly lit. By default, 72% of the Airy disk's diameter is counted, which is the size of an evenly lit blur that drops to 50% contrast at the same level of detail. With that setting and diagonal / 1500, diffraction alone reaches the CoC at about f/30 on full frame, f/20 on APS-C, and f/15 on Micro Four Thirds. The stricter setting under Advanced counts the whole Airy disk, and moves those to about f/22, f/14, and f/11. The 72% setting is the default because the stricter one rules out rigs that are in common use for splits, which is a judgment and not a measurement.</p>
+      <p>Phones and action cameras are modeled from their manufacturers' published specs where those exist, and otherwise from reviews, teardowns, and what their own files record. None of them have been tested behind a dome for this page. Where a spec is missing, it is estimated, and the notes under the verdict say which numbers are estimates. GoPro doesn't publish a focus distance for the HERO13 Black, so it is assumed to be focused at its hyperfocal distance for diagonal / 1500 (0.54 m from the sensor), and this assumption has a large effect on its results. The focal lengths of the GoPro (2.71 mm) and the DJI (3.33 mm) are the ones that their files record. DJI publishes a focus range of 0.35 m to ∞ for the Osmo Action 5 Pro, which implies that it is focused at about 0.7 m.</p>
+      <p>The Camera, Lens, and Dome menus under Rig fill in published specs for named products, and the notes under the verdict say which numbers are published and which are assumed. Only domes with a known radius of curvature are listed. No manufacturer publishes a dome's wall thickness, so a named dome is treated as a thin wall.</p>
+      <p>Distances are measured from the front of the dome, except for lens focus distance and minimum focus distance, which are measured from the sensor (the same as the focus scale on a lens).</p>
+      <h2>License</h2>
+      <p>This page is licensed under <a rel="license" href="https://creativecommons.org/licenses/by/4.0/" target="_blank">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>. You can copy, share, and adapt it for any purpose, including its code and data, if you credit Eric Cheng, link to this page and to the license, and say what you changed.</p>
+    </div>
+    </details>
+    <details class="fig wide" id="agentcard">
+      <summary class="figh">For agents</summary>
+    <div id="agents">
+      <p>This section is for AI agents and other programs that read this page. It describes how the page is built, how to set up a case with a link, how to run the calculation directly, the model and its formulas, the assumptions, and the sources. A person using the page doesn't need it.</p>
+      <p>Nothing on this page was measured. It is paraxial thin-lens optics applied to a dome port, written by Eric Cheng (echeng.com). If you quote a number from it, say that it is calculated and not tested.</p>
+      <p>The page, including its text, code, and data, is licensed under Creative Commons Attribution 4.0 International (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). You may copy, share, and adapt it if you credit Eric Cheng, link to https://echeng.com/f/splits.html and to the license, and say what you changed.</p>
+      <h2>What the page calculates</h2>
+      <p>For one camera, lens, dome, aperture, and focus distance, the page calculates the blur of any point above or below the waterline as a multiple of the circle of confusion (CoC). It gives a verdict of sharp, OK, or soft for four points: the underwater subject and the topside subject, each at the center of the frame and at the corner. A solver finds the widest marked aperture and the focus distance that pass.</p>
+      <h2>How the page is built</h2>
+      <ul>
+        <li>The page is one HTML file with inline CSS, inline SVG, and plain JavaScript. It has no libraries and makes no requests other than for two web fonts.</li>
+        <li>The first script block defines a global named <code>RIGS</code>, which is the data for the Camera, Lens, and Dome menus. Each camera, lens, and dome has its numbers, a <code>status</code> for the numbers that needed one (published, secondary, derived, or measured by users), and a <code>src</code> with the URL that each of those came from. A number that nobody publishes is null.</li>
+        <li>The second script block defines a global named <code>Optics</code>. It holds all of the maths as pure functions and never touches the page.</li>
+        <li>The third script block is the page. The state is an object named <code>S</code>. The controls are generated from a table named <code>SECTIONS</code>. <code>render()</code> calls <code>Optics.evaluate(toSetup())</code> and redraws four SVG views (<code>#va</code>, <code>#vf</code>, <code>#vs</code>, <code>#vl</code>), the verdict tiles, and the Derived panel.</li>
+        <li>On the page, distances are in meters from the front of the dome, except the lens focus distance and the minimum focus distance, which are from the sensor. Inside <code>Optics</code>, distances are in meters from the center of the dome. <code>toSetup()</code> converts by adding the dome's radius.</li>
+        <li>Feet are for display only. The state and the link are always in meters.</li>
+      </ul>
+      <h2>How to set up a case with a link</h2>
+      <p>The state is stored in the URL hash as <code>key=value</code> pairs joined by <code>&amp;</code>. Only values that differ from the defaults are written. A value that is out of range is clamped, and a value that is not one of the choices is replaced by the default. For example, <code>#sensor=apsc&amp;lens=rect&amp;equiv=16&amp;stop=14&amp;domeIn=8&amp;topSubject=inf</code> is APS-C with a 16 mm equivalent rectilinear lens at f/8 behind an 8-inch dome, with the topside subject at infinity.</p>
+      <ul>
+        <li><code>cam</code>, <code>lensId</code>, <code>dome</code>: the <code>id</code> of an entry in <code>RIGS.cameras</code>, <code>RIGS.lenses</code>, or <code>RIGS.domes</code>, or <code>custom</code> (the default for <code>cam</code> and <code>lensId</code>). <code>dome</code> can also be <code>typ-fisheye</code> (its default), <code>typ-wide</code>, or, for a camera with a built-in lens, <code>typ-action</code> (a 6-inch hemisphere, which is the only choice for those cameras other than <code>custom</code>). A link that sets <code>hemi</code> or <code>radiusIn</code> without <code>dome</code> is read as <code>dome=custom</code>. A named entry overrides the values it owns: a camera owns <code>sensor</code> and <code>mp</code> (and supplies its own sensor size in mm), a lens owns <code>lens</code>, <code>mfd</code>, <code>projection</code>, and <code>pupilMm</code> and limits <code>equiv</code> or <code>focal</code> and <code>stop</code> to its ranges, and a dome owns <code>domeIn</code>, <code>hemi</code>, <code>radiusIn</code>, <code>wallMm</code>, and <code>material</code>. A lens that doesn't fit the camera (the wrong mount, or an image circle smaller than the sensor) is set back to <code>custom</code>, and a camera with a built-in lens takes no lens. A camera with a built-in lens can also be chosen with <code>cam</code> set to its <code>sensor</code> value.</li>
+        <li><code>sensor</code>: <code>phoneUW</code>, <code>gopro</code>, <code>action</code>, <code>phone</code>, <code>phone18</code>, <code>one</code> (1-inch type), <code>mft</code>, <code>apsc</code>, <code>ff</code> (default), <code>mf</code>. The first five have a built-in lens, and <code>lens</code> is then forced to <code>fixed</code>. <code>phone18</code> (iPhone 18 Pro main camera) has four aperture settings, chosen with <code>fixedN</code>: 1.48 (default), 1.8, 2.8, or 4.</li>
+        <li><code>mp</code>: megapixels, 8 to 150. The default comes from the sensor.</li>
+        <li><code>lens</code>: <code>fisheye</code> (default) or <code>rect</code>.</li>
+        <li><code>equiv</code>: rectilinear focal length as a 35 mm equivalent, 10 to 60, default 16.</li>
+        <li><code>focal</code>: fisheye focal length in mm on the chosen sensor, 3.5 to 17, default 15. <code>tc=1</code> adds a 1.4x teleconverter.</li>
+        <li><code>projection</code>: <code>equisolid</code> (default), <code>equidistant</code>, <code>stereographic</code>. For the GoPro and the DJI the default is <code>stereographic</code>.</li>
+        <li><code>stop</code>: an index, starting at 0, into this list of f-numbers: 1.4, 1.8, 2, 2.2, 2.5, 2.8, 3.2, 3.5, 4, 4.5, 5, 5.6, 6.3, 7.1, 8, 9, 10, 11, 13, 14, 16, 18, 20, 22, 25, 29, 32. The default is 20, which is f/16.</li>
+        <li><code>diopter</code>: 0, 1, 2, or 4.</li>
+        <li><code>mfd</code>: the lens's minimum focus distance from the sensor, 0.02 to 1, default 0.25.</li>
+        <li><code>domeIn</code>: dome diameter in inches, 4 to 18, default 8. <code>hemi=0</code> with <code>radiusIn</code> (2 to 24) sets a radius of curvature that is larger than half the diameter.</li>
+        <li><code>wallMm</code>: dome wall thickness, 0 to 20, default 0. <code>material</code>: <code>acrylic</code> or <code>glass</code>. <code>water</code>: <code>ocean</code> or <code>fresh</code>.</li>
+        <li><code>focusScale</code>: the lens focus distance from the sensor (0.02 to 30, or <code>inf</code>, default 0.75, or the camera's own distance for a fixed-focus camera). It is the only focus value that is stored. The page also shows the same focus as a distance underwater and as a distance topside, and setting either of those changes <code>focusScale</code>. A link from an earlier version with <code>focusMode=under</code> or <code>focusMode=top</code> and <code>focusSubj</code> is converted to <code>focusScale</code> when it is read.</li>
+        <li><code>underSubject</code>: 0.05 to 30, or <code>inf</code>, default 2. <code>topSubject</code>: 0.3 to 30, or <code>inf</code>, default 10.</li>
+        <li><code>favor</code>: <code>none</code> (default), <code>under</code>, <code>top</code>. <code>okLevel</code>: 1.1 to 2.5, default 1.5.</li>
+        <li><code>cocMode</code>: <code>classic</code> (diagonal / 1500, default), <code>pixel</code> (two pixels), <code>view</code>. For <code>view</code>: <code>viewPx</code> is the screen's diagonal in pixels (2203, 2937, 4406, 4631, 5875, 6902, or 8812), <code>viewIn</code> is its diagonal in inches (one of the sizes in the Screen size menu), <code>viewDist</code> is the viewing distance (0.2 to 30), and <code>acuity</code> is in arcminutes (0.5 to 3, default 1).</li>
+        <li><code>diffOn</code>: 1 (default) or 0. <code>diffMode</code>: <code>mtf</code> (default) or <code>airy</code>.</li>
+        <li><code>pupilMm</code>: distance from the entrance pupil to the sensor in mm, 0 to 250. The default comes from the named lens if it has one, and otherwise from the sensor.</li>
+        <li><code>units</code>: <code>m</code> (default) or <code>ft</code>.</li>
+      </ul>
+      <h2>How to run the calculation directly</h2>
+      <p>In the browser console on this page, <code>Optics.evaluate(toSetup())</code> returns the result for what is on screen, and <code>Optics.solve(toSetup(), true)</code> returns the solver's answer for the center and corners (<code>false</code> is center only). You can also copy the <code>Optics</code> script block into any JavaScript runtime, because it has no dependencies. <code>Optics.DEFAULTS</code> lists the fields of a setup and their defaults, which are not the page's defaults. In a setup, <code>N</code> is the f-number and not an index, focus is <code>focusMode:'scale'</code> with <code>focusDist</code> as the focus scale reading from the sensor (or <code>'under'</code> or <code>'top'</code> with <code>focusDist</code> as a subject's distance), and subject distances are from the center of the dome, so add the dome's radius to a distance from its front. <code>sensorW</code> and <code>sensorH</code> give a named camera's sensor size, <code>stopMin</code> and <code>stopMax</code> limit the solver to a lens's aperture range, and <code>fixedFocus</code> sets the distance of a fixed-focus camera.</p>
+      <p><code>evaluate()</code> returns, among other things: <code>points</code> (four objects with <code>label</code>, <code>D</code>, <code>defocus</code>, <code>blur</code>, <code>level</code>), <code>zone</code> (<code>F</code>, <code>tol</code>, <code>diff</code>, and <code>under</code> and <code>top</code>, each with <code>near</code>, <code>far</code>, <code>focus</code>), <code>coc</code> and <code>f</code> in mm, <code>N</code>, <code>fov</code> (an object with <code>d</code>, <code>h</code>, and <code>v</code> in degrees), <code>corner</code> in radians, and <code>vInf</code> in meters from the center of the dome. <code>solve()</code> returns <code>N</code> (null when no aperture passes), <code>best</code>, <code>F</code>, <code>scaleDist</code>, <code>under</code>, <code>top</code>, and <code>possible</code>.</p>
+      <p>These values are for checking a copy of the code. The page defaults are <code>Optics.evaluate({ sensor:'ff', mp:45, lens:'fisheye', focal:15, N:16, domeIn:8, focusMode:'scale', focusDist:0.75, underSubject:0.1016 + 2, topSubject:0.1016 + 10 })</code>. With the page defaults (full frame, 15 mm fisheye, f/16, 8-inch thin hemisphere, ocean, focus scale at 0.75 m, underwater subject 2 m and topside subject 10 m from the dome): the CoC is 0.02884 mm, the lens sees underwater infinity 0.2997 m in front of the dome and the underwater subject 0.2496 m in front of it, the lens is focused at 1.5385 D, the tolerance is 2.0038 D per CoC, diffraction is 0.5465 CoC, and the total blur is 0.85 CoC for the underwater subject and 0.90 CoC for the topside subject. The solver returns f/13 with the focus scale at 0.779 m.</p>
+      <h2>The model, step by step</h2>
+      <ol>
+        <li>Dome. The dome is a section of a sphere with outer radius R (half the diameter for a hemisphere), wall thickness t, and wall index 1.491 (acrylic) or 1.517 (glass). The water index n is 1.339 (ocean) or 1.333 (fresh). Each surface refracts paraxially: n1/u + n2/s = (n2 − n1)/r. With t = 0 and an object u meters in front of the dome underwater, the virtual image is s meters in front of the dome, where 1/s = (n − 1)/R + n/u. Underwater infinity is at R/(n − 1). In air, a dome with t = 0 does nothing. See <code>domeImage</code> and its inverse <code>domeObject</code>.</li>
+        <li>Demand. The lens's entrance pupil is at the center of the dome. A point whose virtual image is x meters from the center needs focus at D = 1/x diopters with a fisheye, and at D = 1/(x · cos θ) with a rectilinear lens, where θ is the angle off axis. See <code>demand</code>.</li>
+        <li>Focus. A lens whose focus scale reads d is focused at F = 1/(d − p) + P diopters, where p is the distance from the pupil to the sensor and P is the power of the close-up diopter. F is limited to what the lens can reach, from P to P + 1/(minimum focus − p), and never closer than two focal lengths. See <code>focusRange</code>.</li>
+        <li>Defocus. For focal length f, f-number N, CoC c, and lens focus distance s = 1/(F − P) (lengths in meters), one CoC of defocus blur is tol = N · c · (s − f)/(f² · s) diopters. Defocus blur in CoC is |D − F|/tol. See <code>dofTolerance</code>.</li>
+        <li>Diffraction. Diffraction blur is k · 0.55 µm · N · s/(s − f), divided by c to put it in CoC. k is 1.75 by default (<code>mtf</code>) or 2.44 (<code>airy</code>, the whole Airy disk). See <code>diffraction</code> and <code>bellows</code>.</li>
+        <li>Total blur is the square root of (defocus² + diffraction²). A point is sharp up to 1 CoC, OK up to <code>okLevel</code>, and soft past that.</li>
+        <li>Circle of confusion. <code>classic</code> is the sensor diagonal / 1500. <code>pixel</code> is 2 · √(width · height / pixels). <code>view</code> is the sensor diagonal times the larger of (acuity · viewing distance / screen diagonal) and (2 / the screen's diagonal in pixels). See <code>circleOfConfusion</code>.</li>
+        <li>Lens. A rectilinear focal length is the 35 mm equivalent times the sensor diagonal / 43.27 mm. A teleconverter multiplies both f and N by 1.4. Fisheye image radius at θ is 2f · sin(θ/2) (equisolid), f · θ (equidistant), or 2f · tan(θ/2) (stereographic). The corner is half the diagonal angle of view, limited to 89°.</li>
+        <li>Sharp zone. The lens holds F ± tol · √(L² − diffraction²) diopters within L CoC. Each end is taken back through the dome to a real distance, separately for water and for air. See <code>zone</code>.</li>
+        <li>Solver. For each marked f-number, a search finds the focus that minimizes the largest value of blur / limit over the points, where the limit is 1, or <code>okLevel</code> for the half that is not favored. The answer is the widest f-number whose score is 1 or less. If none passes, it reports the f-number with the lowest score. With a named lens, only the f-numbers in its aperture range are tried, and with a built-in lens, only the settings that lens has (four for the iPhone 18 Pro main camera, and one for the others). See <code>solve</code>.</li>
+      </ol>
+      <p>Sensor sizes in mm, with the default megapixels and the assumed distance from pupil to sensor: phone ultra wide 5.64 × 4.23 (12 MP, 3 mm), GoPro 6.24 × 5.46 (27 MP, 4 mm), action cam 9.85 × 7.38 (40 MP, 5 mm), phone main 9.84 × 7.38 (24 MP, 5 mm; the iPhone 17 Pro and the iPhone 18 Pro share it), 1-inch type 13.2 × 8.8 (20 MP, 40 mm), Micro Four Thirds 17.3 × 13.0 (20 MP, 80 mm), APS-C 23.5 × 15.6 (26 MP, 90 mm), full frame 36 × 24 (45 MP, 100 mm), medium format 43.8 × 32.9 (100 MP, 130 mm).</p>
+      <h2>Assumptions</h2>
+      <ul>
+        <li>The dome is a perfect section of a sphere, and the lens's entrance pupil is at its center at every angle. A real fisheye's pupil moves forward and off axis at wide angles, and that is not modeled. A pupil that is 20 mm forward of the center changes the focus needed for underwater infinity by about 0.1 D behind a 10-inch dome and about 0.25 D behind a 6-inch dome.</li>
+        <li>Refraction at the dome is paraxial. The dome's own aberrations and color fringing are not modeled.</li>
+        <li>The lens is an ideal thin lens with no aberrations. A rectilinear lens focuses on a plane and a fisheye focuses on a sphere about the pupil. A real lens's field curvature and corner performance at 0.3 to 0.5 m are not modeled.</li>
+        <li>Off axis, each subject is at the same distance from the camera as it is on axis.</li>
+        <li>Corner blur for a fisheye ignores the projection's local magnification (for stereographic it is 1.6 at the GoPro's corner, 75° off axis, and 2.0 at 90°).</li>
+        <li>The default dome is a full hemisphere with a wall thickness of 0. Many real domes are shallower, and manufacturers often don't publish the radius of curvature. In <code>RIGS.domes</code>, the ratio of radius to half the diameter of the opening runs from 0.99 to 1.34 (11 of the 13 domes have a known opening, and all are glass or sold in glass): two fisheye ports at about 1.0, five wide-angle domes from 1.04 to 1.10, and four from 1.22 to 1.34. For other domes, <code>dome=typ-fisheye</code> (the default) is a hemisphere and <code>dome=typ-wide</code> sets the radius to 1.25 times half of <code>domeIn</code>, which is an assumption. Picking them, in the menu or in a link, sets the diameter to 8 inches and 9 inches unless the link gives <code>domeIn</code>, and sets the wall thickness to 0. <code>dome=typ-action</code> is a 6-inch hemisphere for cameras with a built-in lens, with the lens taken to be at the center of the dome. A hemisphere is the smallest radius a given diameter allows, so it is the pessimistic case. No acrylic dome and no action camera or phone dome has a published radius.</li>
+        <li>The indexes are for 589 nm and 20 °C, and seawater is at 35 g/kg. Diffraction uses 0.55 µm.</li>
+        <li>The default diffraction factor of 1.75 is the diameter of an evenly lit disk with the same MTF50 as the Airy pattern. It was derived for this page and has no published source. It was chosen over 2.44 because 2.44 rules out rigs that are in common use for splits.</li>
+        <li>Combining defocus and diffraction as a root sum of squares is an approximation. Against the product of the two MTF curves it reads up to about 8% low.</li>
+        <li>The OK limit of 1.5 CoC is a judgment.</li>
+        <li>The Viewing standard assumes that the picture fills the screen's diagonal with no cropping or zooming, and that the viewer resolves 1 arcminute. The viewing presets are typical values and were not measured.</li>
+        <li>The distances from pupil to sensor are estimates by sensor size, except for ten named lenses that carry their own. Nine of those are measurements by panorama photographers, and one is published by Hasselblad. The closest focus a lens can reach is its minimum focus distance minus this estimate, so the warning that a lens cannot focus close enough depends on it. The thin lens also puts the principal plane at the pupil, which makes the close-focus factor s/(s − f) approximate (it is about 3% at dome distances).</li>
+        <li>The GoPro HERO13 Black is assumed to be focused at its hyperfocal distance for diagonal / 1500 (0.54 m from the sensor), because GoPro doesn't publish it. The DJI Osmo Action 5 Pro is assumed to be focused at 0.7 m, which is twice its published near limit of 0.35 m. With that focus, both ends of its published range (0.35 m and ∞) are about 0.7 CoC of defocus at diagonal / 1500. Their focal lengths (2.71 mm and 3.33 mm) are read from files that they recorded. The GoPro's lens is between a stereographic and an equidistant fisheye and is modeled as stereographic, which gives a diagonal angle of view of 150° against the published 156°. The DJI's projection is not known and is also taken as stereographic, which gives 171° on the nominal sensor size against the published 155°. The GoPro's sensor size is calculated from 5568 × 4872 pixels at 1.12 µm, and the pixel size is inferred from a teardown. iPhone sensor sizes are calculated from pixel sizes reported by DXOMark, and the phones' minimum focus distances are estimates. The iPhone 18 Pro main camera is taken to have the same sensor as the iPhone 17 Pro (per DPReview), and its four aperture settings are from reviews and not from an Apple specification page.</li>
+        <li>For a named dome, the published radius of curvature is taken as the outer surface, and the wall is taken as thin, because no manufacturer publishes which surface the radius refers to or how thick the wall is. For a named lens, the aperture range and the minimum focus distance are those of the wide end of a zoom, and the projection is equisolid unless the manufacturer states it.</li>
+        <li>Displayed distances stop at 30 m underwater, 100 m topside, and 30 m on the focus scale. The calculation itself has no such limit.</li>
+        <li>Wet lenses (wide-angle conversion lenses on the outside of a flat port) are not covered, because they only focus underwater and do not work for splits.</li>
+        <li>Not modeled: the meniscus and water drops on the dome at the waterline, contrast lost to the water with distance, and a sensor with fewer pixels than the screen.</li>
+      </ul>
+      <h2>Sources</h2>
+      <ul>
+        <li>Conrad, Jeff. "Depth of Field in Depth." Large Format Photography. https://www.largeformatphotography.info/articles/DoFinDepth.pdf (the root-sum-of-squares combination of defocus and diffraction, which it attributes to Hansma).</li>
+        <li>Hansma, Paul K. 1996. "View Camera Focusing in Practice." Photo Techniques, March/April 1996. The original was not read for this page.</li>
+        <li>"How to select the f-stop." Large Format Photography. https://largeformatphotography.info/fstop.html (the rule N = √(375 × focus spread), which matches counting the whole Airy disk).</li>
+        <li>"Depth of field." Wikipedia. https://en.wikipedia.org/wiki/Depth_of_field</li>
+        <li>Camera specs are from the GoPro, DJI, and Apple product pages and a B&amp;H listing for the HERO13 Black. iPhone pixel sizes are from DXOMark. The iPhone 18 Pro's sensor and aperture settings are from DPReview (https://www.dpreview.com/news/battle-of-the-pros-how-the-new-iphone-18-pro-stacks-up-to-its-predecessors/) and other reviews. The GoPro's pixel size is inferred from a teardown.</li>
+        <li>The GoPro and DJI focal lengths are from the EXIF data of original files on Wikimedia Commons. The GoPro's was checked against the Gyroflow lens profile for the HERO11 Black (https://github.com/gyroflow/lens_profiles) and the lens polynomial in GoPro's GPMF documentation (https://github.com/gopro/gpmf-parser).</li>
+        <li>The cameras, lenses, and domes in the Rig menus each carry their own source URLs in <code>RIGS</code>.</li>
+        <li>The dome formulas are the standard paraxial equation for refraction at a spherical surface, applied twice. The refractive indexes are standard values, and no source was recorded for them.</li>
+      </ul>
+    </div>
+    </details>
+  </div>
+  <div id="rail">
+    <div id="controls"></div>
+    <div id="metrics"></div>
+  </div>
+</main>
+<div id="tipbox" role="status" hidden></div>
+
+<script src="rigs.js"></script>
+<script src="optics.js"></script>
+<script>
+const O = Optics;
+const FT = 0.3048;
+const sensorOf = k => O.SENSORS.find(s => s.key === k);
+
+// UI state. Distances are meters: focusScale from the sensor, everything else from the front of the dome.
+const DEFAULTS = { cam:'custom', lensId:'custom', dome:'typ-fisheye', sensor:'ff', mp:45, lens:'fisheye', equiv:16, focal:15, tc:false, projection:'equisolid', stop:O.STOPS.indexOf(16),
+  diopter:0, mfd:0.25, domeIn:8, hemi:true, radiusIn:5, wallMm:0, material:'acrylic', water:'ocean',
+  focusScale:0.75, underSubject:2, topSubject:10, favor:'none', okLevel:1.5, cocMode:'classic', viewPx:4406, viewIn:27, viewDist:0.6, acuity:1, diffOn:true, diffMode:'mtf', pupilMm:null, fixedN:null, units:'m' };
+const S = { ...DEFAULTS };
+
+const radiusM = () => (S.hemi ? S.domeIn / 2 : S.radiusIn) * O.IN;
+const builtIn = () => S.lens === 'fixed' ? sensorOf(S.sensor).fixed : null;
+let lastLens = DEFAULTS.lens;                                  // the lens type to go back to after visiting a camera with a built-in lens
+// Fixed-focus cameras: the distance the camera is assumed to be set to, and putting it into the focus control.
+const camFocus = () => O.resolve({ sensor:S.sensor, lens:'fixed' }).fixedFocus;
+function fixedDefaults() { S.focusScale = camFocus(); }
+// What a value is when the link does not give it: megapixels and a fixed-focus distance come from the camera.
+const defaultOf = k => k === 'mp' ? sensorOf(S.sensor).mp : k === 'focusScale' && fixedFocus() ? camFocus() : k === 'projection' ? sensorOf(S.sensor).fixed?.proj ?? DEFAULTS[k] : DEFAULTS[k];
+
+// --- Rig menus: named cameras, lenses and domes from rigs.js ------------------------------------
+// A named entry fills in the controls it owns. Changing one of those controls by hand sets its menu back to Custom.
+// Cameras with a built-in lens are sensors in optics.js, and are listed in the Camera menu as well.
+const CAMS = [...O.SENSORS.filter(s => s.fixed).map(s => ({ id:s.key, name:s.fixed.name, maker:'Built-in lens', sensor:s.key, mp:s.mp })), ...RIGS.cameras];
+const camOf = () => CAMS.find(c => c.id === S.cam), lensOf = () => RIGS.lenses.find(l => l.id === S.lensId), domeOf = () => RIGS.domes.find(d => d.id === S.dome);
+// Two generic domes keep the diameter control and set the radius from it: radius = ratio × half the diameter.
+const TYPICAL = { 'typ-fisheye':1, 'typ-wide':1.25, 'typ-action':1 };
+const TYPICAL_IN = { 'typ-fisheye':8, 'typ-wide':9, 'typ-action':6 };   // the diameter each starts at when it is picked: popular sizes
+// Cameras with a built-in lens (action cameras and phones) go behind their own kind of dome, not behind a port from an underwater photo brand.
+const domeOpts = () => sensorOf(S.sensor).fixed ? [['typ-action', 'Typical action cam / smartphone dome (6 in)'], ['custom', 'Custom (set it under Dome)']]
+  : [['typ-fisheye', 'Typical fisheye dome (8 in)'], ['typ-wide', 'Typical wide-angle dome (9 in)'], ['custom', 'Custom (set it under Dome)'], ...grouped([...RIGS.domes].sort((a, b) => a.maker.localeCompare(b.maker) || a.radiusMm - b.radiusMm))];
+/** Keep the dome one that this camera can have. `setSize` also gives the replacement its usual diameter. */
+function fitDome(setSize) {
+  if (domeOpts().some(o => o[0] === S.dome)) return;
+  S.dome = sensorOf(S.sensor).fixed ? 'typ-action' : 'typ-fisheye';
+  if (setSize) S.domeIn = TYPICAL_IN[S.dome];
+}
+const OWNS = { cam:['sensor', 'mp'], lensId:['lens', 'mfd', 'projection', 'pupilMm'], dome:['domeIn', 'hemi', 'radiusIn', 'wallMm', 'material'] };
+const sensorDims = () => { const c = camOf(); return c?.w ? c : sensorOf(S.sensor); };
+const FORMAT_RANK = { one:0, mft:1, apsc:2, ff:3, mf:4 };
+/** Lenses that fit the camera: by mount (native, or with a common adapter) for a named camera, and by image circle in every case. */
+const lensFits = L => {
+  if (sensorOf(S.sensor).fixed || !(FORMAT_RANK[L.format] >= FORMAT_RANK[S.sensor])) return false;
+  const c = camOf();
+  return !c?.mount || L.mounts.includes(c.mount) || L.adapted.includes(c.mount);
+};
+/** The range a named lens allows for a control: zoom range (as a 35 mm equivalent for a rectilinear lens) and aperture range. */
+const lim = k => {
+  const L = lensOf();
+  if (!L) return null;
+  if (k === 'equiv' && L.type === 'rect') { const crop = O.cropFactor(sensorDims()); return [L.fmin * crop, L.fmax * crop]; }
+  if (k === 'focal' && L.type === 'fisheye') return [L.fmin, L.fmax];
+  if (k === 'stop') return [O.STOPS.findIndex(x => x >= L.nmax - 0.01), O.STOPS.findLastIndex(x => x <= L.nmin + 0.01)];
+  return null;
+};
+const rng = d => lim(d.key) ?? [d.min, d.max];
+const clampTo = (v, [lo, hi]) => Math.min(Math.max(v, lo), hi);
+/** Copy the named camera, lens and dome into the controls they own. Safe to call at any time. */
+function applyRig() {
+  const c = camOf();
+  if (c) { if (S.sensor !== c.sensor) { S.sensor = c.sensor; sensorChanged(); } S.mp = c.mp; }
+  if (S.lensId !== 'custom' && !(lensOf() && lensFits(lensOf()))) S.lensId = 'custom';   // the lens does not fit this camera
+  const L = lensOf();
+  if (L) {
+    S.lens = L.type; S.mfd = L.mfd; S.pupilMm = L.pupilMm ?? null;
+    if (L.type === 'fisheye') S.projection = L.projection ?? 'equisolid';
+    for (const k of ['equiv', 'focal', 'stop']) if (lim(k)) S[k] = clampTo(S[k], lim(k));
+  }
+  const d = domeOf(), typ = TYPICAL[S.dome];
+  if (typ) S.wallMm = 0;                                // a typical dome has a thin wall, as its note says
+  if (typ === 1) S.hemi = true;   // typ-fisheye and typ-action
+  else if (typ) { S.hemi = false; S.radiusIn = typ * S.domeIn / 2; }
+  if (d) { S.hemi = false; S.radiusIn = d.radiusMm / 25.4; S.domeIn = Math.min(d.diaMm, 2 * d.radiusMm) / 25.4; S.wallMm = d.wallMm ?? 0; S.material = d.material; }
+}
+/** A new sensor brings its own megapixels, pupil position and lens options. */
+function sensorChanged() {
+  const s = sensorOf(S.sensor);
+  S.mp = s.mp; S.pupilMm = null; S.fixedN = null; S.projection = defaultOf('projection');
+  if (s.fixed) { if (S.lens !== 'fixed') lastLens = S.lens; S.lens = 'fixed'; } else if (S.lens === 'fixed') S.lens = lastLens;
+  if (fixedFocus()) fixedDefaults();
+  fitDome(true);
+}
+
+// Focus is one number, the lens's focus scale. It is also shown as the distance it is focused at underwater and topside (from the dome).
+const fitDist = (m, d) => m > d.max ? Infinity : Math.max(m, d.min);
+/** Where the lens is focused in a medium, from the front of the dome. Underwater it is ∞ when the lens is focused at or past underwater ∞. */
+const focusRead = medium => { const m = O.evaluate(toSetup()).zone[medium].focus; return m === Infinity ? Infinity : Math.max(m - radiusM(), 0); };
+const pastUnderInf = () => { const e = O.evaluate(toSetup()); return e.zone.F < 1 / e.vInf - 1e-6; };
+/** The focus scale reading that focuses the lens on a subject `d` from the dome in a medium, within what the lens can reach. */
+const focusFor = (medium, d) => fitDist(O.evaluate({ ...toSetup(), focusMode:medium, focusDist:d === Infinity ? Infinity : d + radiusM() }).zone.scaleDist, DEFS.focusScale);
+
+/** UI state to an Optics setup (which measures from the dome center). */
+function toSetup() {
+  const R = radiusM(), c = d => d + R;
+  const cam = camOf(), stops = lim('stop');
+  return { sensor:S.sensor, sensorW:cam?.w ?? null, sensorH:cam?.h ?? null, stopMin:stops ? O.STOPS[stops[0]] : null, stopMax:stops ? O.STOPS[stops[1]] : null, mp:S.mp, lens:S.lens, equiv:S.equiv, focal:S.focal, tc:S.tc, projection:S.projection, N:S.lens === 'fixed' && S.fixedN ? S.fixedN : O.STOPS[S.stop],
+    domeIn:S.domeIn, radiusIn:S.hemi ? null : S.radiusIn, wallMm:S.wallMm, material:S.material, water:S.water, diopter:S.diopter,
+    focusMode:'scale', focusDist:S.focusScale, favor:S.favor, okLevel:S.okLevel, cocMode:S.cocMode, viewPx:S.viewPx, viewIn:S.viewIn, viewDist:S.viewDist, acuity:S.acuity, diffOn:S.diffOn, diffMode:S.diffMode, mfd:S.mfd,
+    fixedFocus:fixedFocus() ? S.focusScale : null, pupilToSensor:S.pupilMm == null ? null : S.pupilMm / 1000, underSubject:c(S.underSubject), topSubject:c(S.topSubject) };
+}
+
+// --- Formatting -------------------------------------------------------------------------------
+const fmtDist = m => m === Infinity ? '∞' : S.units === 'ft'
+  ? (m / FT).toFixed(m / FT < 10 ? 2 : 1) + ' ft' : m.toFixed(m < 10 ? 2 : 1) + ' m';
+// A typed distance: a number, with a decimal point or comma, and optionally its own unit ("5 ft" works while the page is in meters).
+const parseDist = t => {
+  if (/^\s*(inf(inity)?|∞)\s*$/i.test(t)) return Infinity;
+  const m = /^\s*(\d+(?:[.,]\d*)?|[.,]\d+)\s*(m|ft|')?\s*$/i.exec(t);
+  if (!m) return NaN;
+  const unit = m[2] ? (m[2].toLowerCase() === 'm' ? 'm' : 'ft') : S.units;
+  return parseFloat(m[1].replace(',', '.')) * (unit === 'ft' ? FT : 1);
+};
+const bx = b => b > 99 ? '>99' : b.toFixed(1);          // blur for display
+// Practical limits on the distances shown. Past these a number means nothing to a photographer, so it is shown as "30+ m".
+//   under: 30 m is about as far as anything can be seen in very clear water.
+//   top:   100 m. Past that the lens treats a subject almost as it treats infinity (under 0.01 diopter apart).
+//   scale: 30 m. Lens focus scales stop marking distances well short of that and go to ∞.
+const CAP = { under:30, top:100, scale:30 };
+const capText = cap => S.units === 'ft' ? Math.round(cap / FT / 10) * 10 + '+ ft' : cap + '+ m';
+const capM = cap => S.units === 'ft' ? Math.round(cap / FT / 10) * 10 * FT : cap;   // in feet the cap is the rounded number that is shown (100 ft, 330 ft)
+const fmtCap = (m, cap) => m !== Infinity && m > capM(cap) ? capText(cap) : fmtDist(m);
+const fmtRange = (a, b, cap) => a === Infinity || a >= b ? 'nothing' : a > capM(cap) ? 'nothing within ' + capText(cap).replace('+', '') : fmtDist(a) + ' to ' + fmtCap(b, cap);
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]));
+
+// --- Controls ---------------------------------------------------------------------------------
+// kind: num (linear slider), dist (log slider, meters, optional ∞ at the top), chips, sel, chk.
+const hasFixed = () => !!sensorOf(S.sensor).fixed;
+const fixedFocus = () => builtIn()?.focus === 'fixed';
+// Menu order. Cameras: by maker A to Z, then smaller sensors first (APS-C before full frame), then by name with numbers in numeric order,
+// which keeps a series together (a7 IV, a7 V, a7C II, a7R V). Each maker and format is its own group in the menu.
+// Lenses: fisheyes and rectilinear lenses in separate groups, each by maker and then from the widest focal length up.
+const byName = (a, b) => a.maker.localeCompare(b.maker) || FORMAT_RANK[a.sensor] - FORMAT_RANK[b.sensor] || a.name.localeCompare(b.name, 'en', { numeric:true });
+const FORMAT_NAME = { mft:'Micro Four Thirds', apsc:'APS-C', ff:'full frame', mf:'medium format' };
+const byFocal = (a, b) => a.maker.localeCompare(b.maker) || a.fmin - b.fmin || a.fmax - b.fmax || a.name.localeCompare(b.name);
+const grouped = (list, label = x => x.name, group = x => x.maker) => list.map(x => [x.id, label(x), group(x)]);
+const SECTIONS = [
+  { title:'Rig', items:[
+    { kind:'sel', key:'cam', label:'Camera', opts:() => [['custom', 'Custom (set it under Camera)'], ...grouped(CAMS.filter(c => !c.mount).sort((a, b) => a.name.localeCompare(b.name, 'en', { numeric:true }))), ...grouped(CAMS.filter(c => c.mount).sort(byName), c => c.name, c => `${c.maker}, ${FORMAT_NAME[c.sensor]}`)],
+      tip:'A named camera sets the sensor size and megapixels. If you change either of those under Camera, this goes back to Custom.' },
+    { kind:'sel', key:'lensId', label:'Lens', dis:() => hasFixed(),
+      opts:() => [['custom', hasFixed() ? 'Built-in lens' : 'Custom (set it under Lens)'], ...grouped(RIGS.lenses.filter(lensFits).sort(byFocal), L => L.name + (camOf()?.mount && !L.mounts.includes(camOf().mount) ? ' (adapted)' : ''), L => L.type === 'fisheye' ? 'Fisheye' : 'Rectilinear')],
+      tip:'Only lenses that fit the camera are listed. Wet lenses are not listed, because they only focus underwater and do not work for splits. A named lens sets the lens type, the zoom range, the aperture range, and the minimum focus distance. The notes under the verdict say which of its numbers are published and which are assumed.' },
+    { kind:'sel', key:'dome', label:'Dome', opts:domeOpts,
+      tip:'The radius of curvature is what sets the optics, and the diameter a dome is sold by does not give it. Named domes are the ones with a known radius. For any other dome, pick a typical one and set its diameter under Dome. A typical fisheye dome is a full hemisphere and starts at 8 inches. A typical wide-angle dome is a shallower section, with a radius of 1.25 times half its diameter, which is an assumption, and it starts at 9 inches. Action cameras and phones get a typical dome of their own, which is a 6-inch hemisphere. If you know the radius, choose Custom and enter it.' },
+  ]},
+  { title:'Camera', items:[
+    { kind:'sel', key:'sensor', label:'Sensor', opts:() => O.SENSORS.map(s => [s.key, s.name]),
+      tip:'Sensor size sets the actual focal length for a given angle of view, and the circle of confusion. "Type" sizes such as 1-inch type are a naming convention (a 1-inch type sensor has a 16 mm diagonal).' },
+    { kind:'num', key:'mp', label:'Megapixels', min:8, max:150, step:1,
+      tip:'Megapixels set the two-pixel standard. It is drawn as the dashed line when another standard is in use.' },
+  ]},
+  { title:'Lens', items:[
+    { kind:'chips', key:'lens', label:'Type', opts:() => hasFixed() ? [['fixed', 'Built-in']] : [['rect', 'Rectilinear'], ['fisheye', 'Fisheye']],
+      tip:'Rectilinear lenses keep straight lines straight and focus on a flat plane. Fisheyes focus on a curved surface. Phones and action cameras have a built-in lens, which is modeled from published specs and from what their files record.' },
+    { kind:'num', key:'equiv', label:'Focal length', alias:'35 mm equivalent', min:10, max:60, step:0.5, unit:'mm', show:() => S.lens === 'rect',
+      tip:'The focal length is matched on diagonal angle of view, so 16 mm here frames like a 16 mm lens on full frame, whichever sensor you pick. The actual focal length is listed under Derived.' },
+    { kind:'num', key:'focal', label:'Focal length', alias:'actual, on this sensor', min:3.5, max:17, step:0.5, unit:'mm', show:() => S.lens === 'fisheye',
+      tip:'This is the focal length engraved on the lens. Coverage (circular or diagonal) depends on the sensor and is shown under Derived.' },
+    { kind:'chk', key:'tc', label:'1.4x teleconverter', show:() => S.lens === 'fisheye',
+      tip:'A 1.4x teleconverter multiplies the focal length by 1.4 and loses one stop, so f/8 on the lens is f/11 in effect.' },
+    { kind:'num', key:'stop', label:'Aperture', min:0, max:O.STOPS.length - 1, step:1, show:() => S.lens !== 'fixed',
+      fmt:i => 'f/' + O.STOPS[i], parse:t => { const n = parseFloat(t.trim().replace(/^[fƒ]\s*\/?/i, '').replace(',', '.')); return n > 0 ? nearestStop(n) : NaN; },
+      tip:'This is the aperture set on the lens.' },
+    { kind:'chips', key:'fixedN', label:'Aperture', show:() => !!builtIn()?.stops, opts:() => (builtIn()?.stops ?? []).map(n => [n, 'f/' + n]), get:() => S.fixedN ?? builtIn()?.N,
+      tip:'These are the aperture settings that this camera\'s lens has.' },
+    { kind:'chk', key:'diffOn', label:'Count diffraction in blur',
+      tip:'When this is on, the blur numbers, colors, verdict, and solver include diffraction as well as defocus. When it is off they show defocus only, and a separate warning appears when diffraction is large. A sharpened picture should fall somewhere between the two. How much of the Airy disk counts is set under Advanced.' },
+    { kind:'chips', key:'diopter', label:'Diopter', opts:() => [[0, 'None'], [1, '+1'], [2, '+2'], [4, '+4']],
+      tip:'A diopter is a close-up lens on the front of the camera lens, behind the dome. With a +2, a lens set to infinity is focused 0.5 m in front of the lens, and a lens set to 1 m is focused at about 0.32 m.' },
+    { kind:'dist', key:'mfd', label:'Minimum focus distance', alias:'from sensor', min:0.02, max:1, show:() => S.lens !== 'fixed',
+      tip:'This is the closest the lens can focus without a diopter, from its specs. If the dome\'s virtual image is closer than this, the lens cannot focus on it. The page compares the two from the entrance pupil, so the answer also depends on the pupil position under Advanced, which is an estimate.' },
+  ]},
+  { title:'Dome', items:[
+    { kind:'num', key:'domeIn', label:'Dome diameter', min:4, max:18, step:0.5, unit:'in', fmt:v => +v.toFixed(2) + ' in',
+      tip:'This is the diameter measured across the opening, which is how domes are sold. The optics depend on the radius of curvature, and the diameter is only used to calculate it.' },
+    { kind:'chk', key:'hemi', label:'Dome is a full hemisphere',
+      tip:'A full hemisphere has a radius of curvature of half its diameter. Many domes, large ones especially, are a shallower section of a bigger sphere, and manufacturers do not always publish the radius. Uncheck this to enter the radius yourself.' },
+    { kind:'num', key:'radiusIn', label:'Radius of curvature', min:2, max:24, step:0.25, unit:'in', show:() => !S.hemi, fmt:v => +v.toFixed(2) + ' in',
+      tip:'The radius cannot be less than half the diameter. A larger radius moves the virtual image farther away, the same as a bigger dome does.' },
+    { kind:'chips', key:'water', label:'Water', opts:() => [['ocean', 'Ocean'], ['fresh', 'Fresh']],
+      tip:'The refractive index is 1.339 for seawater and 1.333 for fresh water, which moves underwater infinity from 37.5 cm to 38.1 cm in front of a 10-inch dome.' },
+  ]},
+  { title:'Focus', items:[
+    { kind:'dist', key:'focusScale', label:'Lens focus scale', alias:'from sensor', min:0.02, max:30, inf:true,
+      tip:'This is what the focus scale on the lens reads. The two controls below show the same focus as a distance underwater and as a distance topside, and moving any one of the three moves the other two. A fixed-focus camera cannot be refocused, so for those this is the distance the camera is assumed to be set to, which you can change if you know better.' },
+    { kind:'dist', key:'focusUnder', label:'Focused at, underwater', alias:'from dome', min:0.05, max:30, inf:true, dis:fixedFocus, get:() => focusRead('under'), fmt:v => pastUnderInf() ? 'past ∞' : fmtDist(v),
+      tip:'This is the underwater distance that the lens is focused at. It reads "past ∞" when the lens is focused farther than underwater infinity. That is normal for a split, because the best focus is usually between what the two halves need. If you set a distance here, the lens is refocused to it.' },
+    { kind:'dist', key:'focusTop', label:'Focused at, topside', alias:'from dome', min:0.05, max:30, inf:true, dis:fixedFocus, get:() => focusRead('top'),
+      tip:'This is the topside distance that the lens is focused at. If you set a distance here, the lens is refocused to it.' },
+  ]},
+  { title:'Subjects', items:[
+    { kind:'dist', key:'underSubject', label:'Underwater subject', alias:'from dome', min:0.05, max:30, inf:true,
+      tip:'The verdict and the solver use this distance. Corners are judged at the same distance from the camera.' },
+    { kind:'dist', key:'topSubject', label:'Topside subject', alias:'from dome', min:0.3, max:30, inf:true,
+      tip:'Use ∞ for a horizon or sky. The default of 10 m suits a boat or a nearby shoreline, and is easier to hold sharp than ∞.' },
+    { kind:'chips', key:'favor', label:'Solver favors', opts:() => [['none', 'Neither'], ['under', 'Underwater'], ['top', 'Topside']],
+      tip:'With Neither, the solver looks for both halves sharp. If you favor one half, the solver makes that half sharp and accepts OK for the other half, which allows a wider aperture.' },
+  ]},
+  { title:'Sharpness standard', items:[
+    { kind:'chips', key:'cocMode', label:'Sharp means', opts:() => [['classic', 'Diagonal / 1500'], ['view', 'Viewing'], ['pixel', '2 pixels']],
+      tip:'This sets the circle of confusion (CoC), the largest blur that still counts as sharp. Diagonal / 1500 is a widely used convention (0.029 mm on full frame). Viewing calculates it from a screen and a viewing distance. Two pixels means sharp when viewed at 100%, and it is usually the strictest. The views draw the one you pick as a solid line.' },
+    { kind:'chips', key:'viewPreset', label:'Viewed on', show:() => S.cocMode === 'view', opts:() => Object.keys(VIEWS).map(k => [k, k]),
+      get:() => Object.keys(VIEWS).find(k => Object.entries(VIEWS[k]).every(([a, b]) => S[a] === b)) ?? '',
+      tip:'These fill in the three settings below, which you can then change. Phone is a 6.3-inch 1440p screen at 30 cm, Monitor is a 27-inch 4K screen at 60 cm, TV is a 65-inch 4K screen at 2.5 m, and Theater is a 550-inch (14 m) DCI 4K screen at 15 m.' },
+    { kind:'sel', key:'viewPx', label:'Screen resolution', show:() => S.cocMode === 'view', opts:() => RES.map(([px, name, dims]) => [px, `${name} (${dims})`]),
+      tip:'Blur smaller than two screen pixels is treated as invisible on that screen.' },
+    { kind:'sel', key:'viewIn', label:'Screen size', alias:'diagonal', show:() => S.cocMode === 'view', opts:() => SIZES.map(v => [v, v + ' in']),
+      tip:'The picture is assumed to fill the screen diagonal, with no cropping or zooming.' },
+    { kind:'dist', key:'viewDist', label:'Viewing distance', min:0.2, max:30, show:() => S.cocMode === 'view',
+      tip:'This is the distance from the viewer to the screen. A closer viewer needs a sharper picture, until the screen\'s pixels become the limit.' },
+  ]},
+  { title:'Advanced', details:true, items:[
+    { kind:'chips', key:'units', label:'Distances in', opts:() => [['m', 'Meters'], ['ft', 'Feet']] },
+    { kind:'num', key:'okLevel', label:'OK up to', min:1.1, max:2.5, step:0.1, unit:'× CoC',
+      tip:'The verdict is sharp up to 1× the circle of confusion, OK up to this number, and soft beyond it. At 1.5× with diagonal / 1500, OK means diagonal / 1000.' },
+    { kind:'num', key:'acuity', label:'Viewer acuity', min:0.5, max:3, step:0.1, unit:"'", show:() => S.cocMode === 'view',
+      tip:'This is the smallest detail the viewer can see, in arcminutes. 1 is 20/20 vision. Diagonal / 1500 is the same as 2.3 arcminutes when the viewing distance equals the picture diagonal.' },
+    { kind:'chips', key:'diffMode', label:'Diffraction blur', opts:() => [['mtf', '72% of Airy disk'], ['airy', 'Whole Airy disk']],
+      tip:'This sets how much of the Airy disk counts as blur. 72% is the size of an evenly lit blur that drops to 50% contrast at the same level of detail as the Airy disk (equal MTF50). The whole disk (2.44 × wavelength × f-number, about N / 750 mm) is stricter.' },
+    { kind:'num', key:'wallMm', label:'Dome wall thickness', min:0, max:20, step:0.5, unit:'mm',
+      tip:'A thickness of 0 is the thin-dome model. A 10 mm acrylic wall on a 10-inch dome moves underwater infinity from 37 cm to 32 cm in front of the dome, and makes the dome a weak negative lens in air. Both halves shift together, so the aperture needed for a split does not change.' },
+    { kind:'chips', key:'material', label:'Dome material', opts:() => [['acrylic', 'Acrylic'], ['glass', 'Glass']], dis:() => S.wallMm === 0,
+      tip:'The refractive index is 1.491 for acrylic and 1.517 for optical glass. Material only matters when there is a wall thickness, and then by less than 1%.' },
+    { kind:'num', key:'pupilMm', label:'Entrance pupil to sensor', min:0, max:250, step:1, unit:'mm', get:() => S.pupilMm ?? sensorOf(S.sensor).pupilToSensor * 1000,
+      tip:'The lens focus scale reads from the sensor, but the optics work from the entrance pupil, which is assumed to sit at the center of the dome. The default is an estimate for the sensor size, unless you have picked a named lens that has a measured or published position.' },
+    { kind:'sel', key:'projection', label:'Fisheye projection', show:() => S.lens === 'fisheye' || builtIn()?.projection === 'fisheye',
+      opts:() => [['equisolid', 'Equisolid'], ['equidistant', 'Equidistant (f-theta)'], ['stereographic', 'Stereographic']],
+      tip:'The projection changes the angle of view for a given focal length. In the center of the frame it does not change depth of field. In the corners it does (a stereographic fisheye magnifies its corners, so blur there is larger), and that is not modeled. Most fisheyes are close to equisolid.' },
+  ]},
+];
+// Viewing mode: screen resolutions by diagonal pixel count, screen sizes in inches, and presets that set all three inputs.
+const RES = [[2203, '1080p', '1920 × 1080'], [2937, '1440p', '2560 × 1440'], [4406, '4K UHD', '3840 × 2160'], [4631, 'DCI 4K', '4096 × 2160'], [5875, '5K', '5120 × 2880'], [6902, '6K', '6016 × 3384'], [8812, '8K', '7680 × 4320']];
+const SIZES = [6.3, 11, 13, 14, 16, 24, 27, 32, 43, 55, 65, 77, 85, 100, 150, 300, 550];
+const VIEWS = { Phone:{ viewIn:6.3, viewPx:2937, viewDist:0.3 }, Monitor:{ viewIn:27, viewPx:4406, viewDist:0.6 },
+                TV:{ viewIn:65, viewPx:4406, viewDist:2.5 }, Theater:{ viewIn:550, viewPx:4631, viewDist:15 } };
+const DEFS = Object.fromEntries(SECTIONS.flatMap(s => s.items).map(d => [d.key, d]));
+const nearestStop = n => O.STOPS.reduce((b, x, i) => Math.abs(Math.log(x / n)) < Math.abs(Math.log(O.STOPS[b] / n)) ? i : b, 0);
+
+// Log slider for distances: positions 0..999 span min..max, position 1000 is ∞ when allowed.
+const distToPos = (d, m) => d === Infinity ? 1000 : Math.round(999 * Math.log(Math.min(Math.max(d, m.min), m.max) / m.min) / Math.log(m.max / m.min));
+const posToDist = (p, m) => p >= 1000 && m.inf ? Infinity : m.min * Math.pow(m.max / m.min, Math.min(p, 999) / 999);
+
+function buildControls() {
+  const q = d => d.tip ? `<button type="button" class="q" aria-label="Help: ${esc(d.label)}" data-tip="${esc(d.tip)}">?</button>` : '';
+  const name = d => `aria-label="${esc(d.label + (d.alias ? ', ' + d.alias : ''))}"`;
+  const lab = d => `<label>${esc(d.label)}</label>${d.alias ? ` <span class="alias">${esc(d.alias)}</span>` : ''}${q(d)}`;
+  const item = d => {
+    let body;
+    if (d.kind === 'num') body = `<div class="row"><input type="range" ${name(d)} data-k="${d.key}" min="${d.min}" max="${d.max}" step="${d.step}"><input type="text" ${name(d)} data-k="${d.key}"></div>`;
+    else if (d.kind === 'dist') body = `<div class="row"><input type="range" ${name(d)} data-k="${d.key}" min="0" max="${d.inf ? 1000 : 999}" step="1"><input type="text" ${name(d)} data-k="${d.key}"></div>`;
+    else if (d.kind === 'chips') body = `<div class="row" role="group" ${name(d)} data-chips="${d.key}"></div>`;
+    else if (d.kind === 'sel') body = `<div class="row"><select ${name(d)} data-k="${d.key}"></select></div>`;
+    else return `<div class="ctl" data-ctl="${d.key}"><label><input type="checkbox" data-k="${d.key}"> ${esc(d.label)}</label>${q(d)}</div>`;
+    return `<div class="ctl" data-ctl="${d.key}">${lab(d)}${body}</div>`;
+  };
+  controls.innerHTML = `<div class="btnrow"><button class="btn" id="solveC" title="Find the widest aperture and the focus for the center of the frame">Solve center</button><button class="btn" id="solveB" title="Find the widest aperture and the focus for the center and the corners of the frame">Solve + corners</button><button class="btn" id="resetB" style="flex:0 0 70px">Reset</button></div>`
+    + SECTIONS.map(s => s.details
+      ? `<details class="sec"><summary class="sech">${s.title}</summary><div class="secb">${s.items.map(item).join('')}</div></details>`
+      : `<div class="sec"><div class="sech">${s.title}</div><div class="secb">${s.items.map(item).join('')}</div></div>`).join('');
+}
+
+// To the control's step, counted from the bottom of its range, and inside the range. A link cannot put 1.23456789 on the page.
+const snap = (v, d) => { const [lo, hi] = rng(d); return clampTo(+(lo + Math.round((clampTo(v, [lo, hi]) - lo) / d.step) * d.step).toFixed(4), [lo, hi]); };
+function setKey(k, v) {
+  const d = DEFS[k];
+  if (d.kind === 'num') { if (!isFinite(v)) return; v = snap(v, d); }
+  for (const id in OWNS) if (OWNS[id].includes(k) && !(k === 'domeIn' && TYPICAL[S.dome])) S[id] = 'custom';   // a control that a named entry set was changed by hand (a typical dome keeps its diameter control)
+  if (d.kind === 'dist') { if (Number.isNaN(v)) return; v = v === Infinity ? (d.inf ? Infinity : d.max) : Math.min(Math.max(v, d.min), d.max); }
+  if (k === 'focusUnder' || k === 'focusTop') { if (!fixedFocus()) S.focusScale = focusFor(k === 'focusUnder' ? 'under' : 'top', v); return update(); }   // a reading of the focus: setting it refocuses the lens
+  S[k] = v;
+  if (k === 'dome' && TYPICAL_IN[v]) S.domeIn = TYPICAL_IN[v];
+  if (k === 'sensor') sensorChanged();
+  if (k === 'viewPreset') { Object.assign(S, VIEWS[v]); delete S.viewPreset; }
+  if (k === 'hemi' && !v) S.radiusIn = S.domeIn / 2;
+  if (!S.hemi) S.radiusIn = Math.max(S.radiusIn, S.domeIn / 2);   // a dome cannot be wider than its sphere
+  applyRig();
+  if (k in OWNS && v !== 'custom') applySolve(true); else update();   // a newly picked camera, lens or dome is solved for, as a starting point
+}
+
+controls.addEventListener('input', e => {
+  const k = e.target.dataset.k, d = DEFS[k];
+  if (!d || e.target.type === 'text') return;
+  if (e.target.type === 'checkbox') setKey(k, e.target.checked);
+  else if (e.target.tagName === 'SELECT') setKey(k, typeof DEFAULTS[k] === 'number' ? +e.target.value : e.target.value);
+  else setKey(k, d.kind === 'dist' ? posToDist(+e.target.value, d) : +e.target.value);
+});
+controls.addEventListener('change', e => {
+  const k = e.target.dataset.k, d = DEFS[k];
+  if (!d || e.target.type !== 'text') return;
+  const t = e.target.value;
+  setKey(k, d.kind === 'dist' ? parseDist(t) : d.parse ? d.parse(t) : parseFloat(t));
+  const v = d.get ? d.get() : S[k];                    // show what was accepted, which also puts back text that was rejected
+  e.target.value = d.fmt ? d.fmt(v) : d.kind === 'dist' ? fmtDist(v) : v + (d.unit ? ' ' + d.unit : '');
+});
+controls.addEventListener('click', e => {
+  const chip = e.target.closest('.chip');
+  if (chip) { const k = chip.parentNode.dataset.chips, raw = chip.dataset.v; setKey(k, typeof DEFAULTS[k] === 'number' || k === 'fixedN' ? +raw : raw); }
+  if (e.target.id === 'resetB') { Object.assign(S, DEFAULTS); update(); }
+  if (e.target.id === 'solveB') applySolve(true);
+  if (e.target.id === 'solveC') applySolve(false);
+});
+
+function syncControls() {
+  const act = document.activeElement, actKey = act?.closest?.('[data-chips]')?.dataset.chips, actV = act?.dataset?.v;   // chips are rebuilt, so keep keyboard focus
+  solveB.disabled = solveC.disabled = fixedFocus();     // nothing to solve: aperture and focus are both fixed
+  for (const d of Object.values(DEFS)) {
+    const box = controls.querySelector(`[data-ctl="${d.key}"]`), off = d.dis ? d.dis() : false;
+    box.hidden = d.show ? !d.show() : false;
+    const v = d.get ? d.get() : S[d.key];
+    if (d.kind === 'chips') {
+      box.querySelector('[data-chips]').innerHTML = d.opts().map(([val, name]) =>
+        `<button class="chip${val === v ? ' on' : ''}" aria-pressed="${val === v}" data-v="${val}"${off ? ' disabled' : ''}>${esc(name)}</button>`).join('');
+      if (d.key === actKey) box.querySelector(`[data-v="${actV}"]`)?.focus();
+      continue;
+    }
+    for (const el of box.querySelectorAll('[data-k]')) {
+      el.disabled = off;
+      if (el.type === 'checkbox') el.checked = v;
+      else if (el.tagName === 'SELECT') { const opt = ([val, name]) => `<option value="${val}">${esc(name)}</option>`, os = d.opts();
+        el.innerHTML = os.filter(o => !o[2]).map(opt).join('') + [...new Set(os.map(o => o[2]).filter(Boolean))].map(g => `<optgroup label="${esc(g)}">${os.filter(o => o[2] === g).map(opt).join('')}</optgroup>`).join('');
+        el.value = v; }
+      else if (el.type === 'range') { if (d.kind === 'num') [el.min, el.max] = rng(d); el.value = d.kind === 'dist' ? distToPos(v, d) : v; }
+      else if (document.activeElement !== el) el.value = d.fmt ? d.fmt(v) : d.kind === 'dist' ? fmtDist(v) : v + (d.unit ? ' ' + d.unit : '');
+    }
+  }
+}
+
+function applySolve(corners) {
+  const r = O.solve(toSetup(), corners);
+  if (builtIn()?.stops) S.fixedN = r.N ?? r.best.N;
+  if (S.lens !== 'fixed') S.stop = O.STOPS.indexOf(r.N ?? r.best.N);   // no aperture passes: take the one with the least blur
+  if (!fixedFocus()) { S.focusScale = r.scaleDist > DEFS.focusScale.max ? Infinity : Math.max(r.scaleDist, DEFS.focusScale.min); }   // past the end of the focus scale is ∞
+  update();
+}
+
+// Tooltips.
+function showTip(e) {
+  const q = e.target.closest?.('.q');
+  if (!q) { tipbox.hidden = true; return; }
+  tipbox.textContent = q.dataset.tip; tipbox.hidden = false;
+  const r = q.getBoundingClientRect();
+  tipbox.style.left = Math.max(8, Math.min(r.left - 120, innerWidth - 270)) + 'px';
+  tipbox.style.top = (r.bottom + 6 + tipbox.offsetHeight > innerHeight ? r.top - tipbox.offsetHeight - 6 : r.bottom + 6) + 'px';
+}
+for (const type of ['pointerover', 'focusin', 'click']) document.addEventListener(type, showTip);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') tipbox.hidden = true; });
+
+// --- Views ------------------------------------------------------------------------------------
+// Blur color scale: one hue, pale (sharp) to dark (soft), on a log scale from 0.25 to 8 circles of confusion.
+const LEVELS = [0.25, 0.5, 1, 2, 4, 8], RAMP = ['#f8f1e4', '#efd2b0', '#dd9d73', '#c0633f', '#8f3323', '#4d1a14'];
+const blurT = b => Math.min(Math.max(Math.log2(Math.max(b, 1e-9) / 0.25) / 5, 0), 1);
+function blurColor(b) {
+  if (!(b >= 0)) b = 8;                                 // not a number: draw it as the worst case, never throw
+  const u = blurT(b) * 5, i = Math.min(Math.floor(u), 4), f = u - i, h = c => [1, 3, 5].map(k => parseInt(c.slice(k, k + 2), 16));
+  const a = h(RAMP[i]), z = h(RAMP[i + 1]);
+  return '#' + a.map((v, k) => Math.round(v + (z[k] - v) * f).toString(16).padStart(2, '0')).join('');
+}
+// The sharp limit is drawn solid and the other standard's limit dashed, each over a pale line so it shows on any color.
+// The three limit lines. Each has its own color, a white edge, and its own dash pattern, so it can be told apart at a glance
+// and without relying on color: sharp limit solid black, OK limit dotted magenta (style 'ok'), second standard dashed violet (style true).
+const LIM = { sharp:{ c:'#11161c', w:2.6, dash:null }, ok:{ c:'#c2185b', w:2.4, dash:'2.2 3' }, alt:{ c:'#6d28d9', w:2.4, dash:'8 4' } };
+const limOf = style => style === 'ok' ? LIM.ok : style ? LIM.alt : LIM.sharp;
+const contour = (shape, style) => { const L = limOf(style);
+  return shape.replace('/>', ` fill="none" stroke="#ffffff" stroke-opacity="0.95" stroke-width="${L.w + 2.8}" stroke-linecap="round"/>`)
+    + shape.replace('/>', ` fill="none" stroke="${L.c}" stroke-width="${L.w}"${L.dash ? ` stroke-dasharray="${L.dash}"` : ''}/>`); };
+// Short ticks on the sharp side of a sharp limit: `shape` is the limit moved 3.5 px toward the sharp side, drawn as a wide, sparsely dashed stroke.
+const hatch = shape => shape.replace('/>', ` fill="none" stroke="${LIM.sharp.c}" stroke-width="7" stroke-dasharray="1.4 9"/>`);
+const LEVEL = { sharp:['SHARP', 'ok', '#2f7d46'], ok:['OK', 'mid', '#a35a0f'], soft:['SOFT', 'bad', '#b0442f'] };   // word, tile class, color
+const viewName = () => `${S.viewIn}" ${RES.find(r => r[0] === S.viewPx)?.[1] ?? ''} AT ${fmtDist(S.viewDist)}`;
+const cocNames = () => S.cocMode === 'pixel' ? ['TWO PIXELS', 'DIAGONAL / 1500'] : [S.cocMode === 'view' ? viewName() : 'DIAGONAL / 1500', 'TWO PIXELS'];
+const um = v => (v * 1000).toFixed(1) + ' µm';
+
+/** Legend shared by the views. Wide: labels sit on the bar. Narrow: bar on top, a key of three lines under it. */
+function renderLegend(e) {
+  const narrow = NARROW.matches, x0 = narrow ? 24 : 318, w = narrow ? 352 : 330, top = narrow ? 24 : 22;
+  const X = b => x0 + w * blurT(b), alt = e.cocOther / e.coc, [inUse, other] = cocNames(), d = e.diffraction.ratio, off = S.diffOn ? '' : ', NOT COUNTED', showAlt = alt > 0.25 && alt < 8;
+  lg.setAttribute('viewBox', narrow ? '0 0 400 143' : '0 0 900 58');
+  let s = `<defs><linearGradient id="ramp">${RAMP.map((c, i) => `<stop offset="${i / 5}" stop-color="${c}"/>`).join('')}</linearGradient></defs>`
+    + `<rect x="${x0}" y="${top}" width="${w}" height="14" fill="url(#ramp)" stroke="${C.line}" stroke-width="1"/>`;
+  for (const b of LEVELS) s += `<line x1="${X(b)}" y1="${top + 14}" x2="${X(b)}" y2="${top + 18}" stroke="${C.line}"/>` + T(X(b), top + 29, b + '×', { anchor:'middle', size:9.5 });
+  s += contour(`<line x1="${X(1)}" y1="${top - 6}" x2="${X(1)}" y2="${top + 18}"/>`)
+    + (showAlt ? contour(`<line x1="${X(alt)}" y1="${top - 6}" x2="${X(alt)}" y2="${top + 18}"/>`, true) : '')
+    + contour(`<line x1="${X(S.okLevel)}" y1="${top - 3}" x2="${X(S.okLevel)}" y2="${top + 17}"/>`, 'ok')
+    + (S.diffOn ? `<path d="M${X(d) - 5} ${top + 19} h10 l-5 -7 Z" fill="${C.focus}" stroke="#fdfdf9" stroke-width="1"/>` : '');
+  const tri = (x, y) => `<path d="M${x} ${y} h10 l-5 -7 Z" fill="${C.focus}"/>`;
+  if (narrow) {
+    s += T(x0, 12, 'BLUR, AS A MULTIPLE OF THE CIRCLE OF CONFUSION (CoC)', { bold:true, size:9.5 })
+      + T(x0, 68, '← SHARPER', { bold:true, size:9.5 }) + T(x0 + w, 68, 'SOFTER →', { bold:true, size:9.5, anchor:'end' })   // which end of the scale is which
+      + contour(`<line x1="${x0}" y1="87" x2="${x0 + 22}" y2="87"/>`) + T(x0 + 30, 90.5, `SHARP LIMIT: ${inUse} (${um(e.coc)})`, { fill:LIM.sharp.c, bold:true, size:9.5 })
+      + (showAlt ? contour(`<line x1="${x0}" y1="103" x2="${x0 + 22}" y2="103"/>`, true) + T(x0 + 30, 106.5, `${other} (${um(e.cocOther)})`, { fill:LIM.alt.c, bold:true, size:9.5 }) : '')
+      + contour(`<line x1="${x0}" y1="119" x2="${x0 + 22}" y2="119"/>`, 'ok') + T(x0 + 30, 122.5, `OK UP TO ${S.okLevel}× CoC`, { fill:LIM.ok.c, bold:true, size:9.5 })
+      + tri(x0 + 6, 138) + T(x0 + 30, 138, `DIFFRACTION ALONE AT f/${+e.N.toFixed(2)}: ${d.toFixed(2)}× CoC${off}`, { size:9.5 });
+  } else {
+    s += (X(S.okLevel) - X(1) < 30 ? '' : T((X(1) + X(S.okLevel)) / 2, top + 29, 'OK', { anchor:'middle', size:9, bold:true, fill:LIM.ok.c }))   // no room for the word when the OK limit is close to 1×
+      + T(x0 - 9, top + 10.5, '← SHARPER', { bold:true, size:9.5, anchor:'end' }) + T(x0 + w + 9, top + 10.5, 'SOFTER →', { bold:true, size:9.5 })   // which end of the scale is which
+      + T(8, 27, 'BLUR, AS A MULTIPLE OF THE', { bold:true, size:10 }) + T(8, 40, 'CIRCLE OF CONFUSION (CoC)', { bold:true, size:10 })
+      + T(X(1) + (alt < 1 ? 6 : -6), 13, `SHARP LIMIT: ${inUse} (${um(e.coc)})`, { fill:LIM.sharp.c, bold:true, anchor:alt < 1 ? 'start' : 'end', bold:true, size:9.5 })
+      + (showAlt ? T(X(alt) + (alt < 1 ? -6 : 6), 13, `${other} (${um(e.cocOther)})`, { fill:LIM.alt.c, bold:true, anchor:alt < 1 ? 'end' : 'start', size:9.5 }) : '')
+      + tri(x0 + w + 70, 31) + T(x0 + w + 85, 27, `DIFFRACTION ALONE AT f/${+e.N.toFixed(2)}:`, { size:9.5 }) + T(x0 + w + 85, 40, `${d.toFixed(2)}× CoC${off || ' (LEAST POSSIBLE)'}`, { size:9.5 });
+  }
+  lg.innerHTML = s;
+}
+
+// On phones the wide views are redrawn in a narrower coordinate space, so their text is larger on screen.
+const NARROW = matchMedia('(max-width:900px)');
+NARROW.addEventListener('change', () => update());
+
+const C = { ink:'#1c2530', far:'#2c5f9e', near:'#c06a14', ok:'#2f7d46', warn:'#b0442f', focus:'#0f766e', line:'#1e3a5f', dim:'#3d4a58', faint:'#8d97a3' };
+// Text. `bg` puts a pale box behind it, for labels that sit on top of color. `t` can be a list of [text, color] pieces, for a line with more than one color.
+const T = (x, y, parts, o = {}) => {
+  const segs = Array.isArray(parts) ? parts : [[parts, o.fill || C.dim]], t = segs.map(p => p[0]).join('');
+  const UNIT = /(\d\+?) (m|ft|in|µm)(?![A-Za-z])/g, tight = (String(t).match(UNIT) || []).length * 0.4;   // a monospace space is a whole character, so the gap before a unit is closed up by 0.4 em
+  const size = o.size || 10.5, a = o.anchor || 'start', w = (String(t).length * 0.61 - tight) * size + 6;
+  const bg = o.bg ? `<rect x="${(a === 'end' ? x - w + 3 : a === 'middle' ? x - w / 2 : x - 3).toFixed(1)}" y="${(y - size + 0.5).toFixed(1)}" width="${w.toFixed(1)}" height="${(size + 3).toFixed(1)}" fill="#fdfdf9" fill-opacity="0.9"/>` : '';
+  return bg + `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-size="${size}" fill="${o.fill || C.dim}" text-anchor="${a}"${o.bold ? ' font-weight="700"' : ''}>${segs.map(([p, c]) => `<tspan fill="${c}">${esc(p).replace(UNIT, '$1 <tspan dx="-0.4em">$2</tspan>')}</tspan>`).join('')}</text>`;
+};
+// Keys under the views: a small swatch and a plain description for each mark.
+const SW = { line:(c, dash, w = 2.4) => `<svg viewBox="0 0 26 12"><line x1="1" y1="6" x2="25" y2="6" stroke="${c}" stroke-width="${w}"${dash ? ` stroke-dasharray="${dash}"` : ''}/></svg>`,
+             dot:c => `<svg viewBox="0 0 26 12"><circle cx="13" cy="6" r="4.5" fill="${c}"/></svg>`, none:'' };
+const key = (el, items) => { el.innerHTML = items.filter(Boolean).map(([sw, t]) => `<span>${sw}${esc(t)}</span>`).join(''); };
+const lineKeys = () => [[SW.line(LIM.sharp.c, null, 2.6), 'Sharp limit'], [SW.line(LIM.ok.c, LIM.ok.dash, 2.4), `OK limit (${S.okLevel}× CoC)`],
+                        [SW.line(LIM.alt.c, LIM.alt.dash, 2.4), 'Sharp limit for ' + cocNames()[1].toLowerCase()]];
+
+// A solid label with pale text, for the name of each half in View A.
+const chip = (x, y, t, col) => `<rect x="${x}" y="${y - 13}" width="${(t.length * 11 * 0.61 + 12).toFixed(1)}" height="18" rx="2" fill="${col}"/>` + T(x + 6, y, t, { fill:'#fdfdf9', bold:true, size:11 }).replace('<text', '<text style="stroke:none"');   // no pale halo on a dark chip
+const DOME_FILL = '#cfdded';
+const AX = { x0:150, x1:868, K:1.2 };   // View A distance axis: x = x0 + (x1 − x0)·d/(d + K), so ∞ lands at x1
+
+/** View A: four tracks (corners and center, above and below the waterline) on a compressed distance axis that reaches ∞. */
+function renderA(e) {
+  const narrow = NARROW.matches, W = narrow ? 400 : 900;
+  Object.assign(AX, narrow ? { x0:58, x1:390 } : { x0:150, x1:868 });
+  va.setAttribute('viewBox', `0 0 ${W} 356`);
+  const { x0, x1, K } = AX, yW = 178, R = e.R;
+  const X = d => d === Infinity ? x1 : x0 + (x1 - x0) * Math.max(d, 0) / (Math.max(d, 0) + K);
+  const front = d => d === Infinity ? Infinity : Math.max(d - R, 0);
+  const ticks = S.units === 'ft' ? (narrow ? [1, 2, 3, 5, 10, 20] : [0.5, 1, 2, 3, 5, 10, 20, 50]).map(f => [f * FT, f + ' ft'])
+                                 : (narrow ? [0.2, 0.5, 1, 2, 5] : [0.1, 0.25, 0.5, 1, 2, 3, 5, 10, 20]).map(m => [m, m + ' m']);
+  const alt = e.cocOther / e.coc;
+  let defs = '', s = `<rect x="0" y="${yW}" width="${W}" height="${322 - yW}" fill="#2c5f9e12"/>`;
+  for (const [d, name] of [...ticks, [Infinity, '∞']])
+    s += `<line x1="${X(d)}" y1="34" x2="${X(d)}" y2="322" stroke="${C.faint}" stroke-width="0.6" stroke-dasharray="2 4"/>` + T(X(d), 338, name, { anchor:'middle' });
+  s += `<line x1="0" y1="${yW}" x2="${W}" y2="${yW}" stroke="${C.far}" stroke-width="1.5"/>`
+    + chip(6, 24, 'TOPSIDE', C.ink) + chip(6, 322, 'UNDERWATER', C.far)
+    + T(x0, 353, 'DISTANCE FROM THE FRONT OF THE DOME · COMPRESSED SCALE', { size:9 });
+  // Camera and dome, schematic. There is no room for it on a phone.
+  if (!narrow) s += `<rect x="20" y="${yW - 24}" width="58" height="48" fill="#fdfdf9" stroke="${C.line}" stroke-width="1.5"/>`
+    + `<path d="M78 ${yW - 36} A36 36 0 0 1 78 ${yW + 36}" fill="#fdfdf9" stroke="${C.line}" stroke-width="2"/>` + T(49, yW + 4, 'CAMERA', { anchor:'middle', size:9 });
+  const rows = [['top', e.corner, 62, 'CORNERS', e.points[3]], ['top', 0, 116, 'CENTER', e.points[2]],
+                ['under', 0, 240, 'CENTER', e.points[0]], ['under', e.corner, 294, 'CORNERS', e.points[1]]];
+  for (const [ri, [medium, theta, y, name, p]] of rows.entries()) {
+    const z = e.zone.at(theta)[medium], a = front(z.near), b = front(z.far), h = 28;
+    // The track is colored by blur at each distance along it. Stops are evenly spaced on the compressed axis.
+    const stops = Array.from({ length:97 }, (_, j) => { const t = j / 96, d = t >= 1 ? Infinity : K * t / (1 - t);
+      return `<stop offset="${(t * 100).toFixed(2)}%" stop-color="${blurColor(e.blurOf(medium, d + R, theta))}"/>`; }).join('');
+    defs += `<linearGradient id="gA${ri}" gradientUnits="userSpaceOnUse" x1="${x0}" x2="${x1}">${stops}</linearGradient>`;
+    s += T(x0 - (narrow ? 5 : 12), y + 4, name, { anchor:'end', size:narrow ? 9 : 10 }) + `<rect x="${x0}" y="${y - 10}" width="${x1 - x0}" height="20" fill="url(#gA${ri})"/>`;
+    const cap = CAP[medium];
+    if (z.near === Infinity || a >= b || a > cap) s += T(ri === 3 && narrow ? 90 : x0 + 8, ri === 3 ? y + h / 2 + 11 : y - 15, narrow ? 'NOTHING SHARP' : a > cap && a < b ? 'NOTHING SHARP WITHIN ' + capText(cap).replace('+', '').toUpperCase() : 'NOTHING SHARP AT ANY DISTANCE', { fill:C.warn, bold:true, bg:true });
+    else {
+      const end = X(a) > x1 - 170;
+      s += contour(`<rect x="${X(a)}" y="${y - h / 2}" width="${Math.max(X(b) - X(a), 2)}" height="${h}"/>`)
+        + T(end ? x1 : Math.max(X(a) + 4, ri === 3 && narrow ? 90 : 0), ri === 3 ? y + h / 2 + 11 : y - h / 2 - 4, 'SHARP ' + fmtDist(a) + ' TO ' + fmtCap(b, cap), { fill:C.ok, size:10, anchor:end ? 'end' : 'start', bg:true });
+    }
+    for (const [level, style] of [[alt, true], [S.okLevel, 'ok']]) {    // the second standard's limits and the OK limits, as ticks
+      const za = e.zone.at(theta, level)[medium];
+      for (const d of [za.near, za.far]) if (d !== Infinity && front(d) > 0) s += contour(`<line x1="${X(front(d))}" y1="${y - h / 2}" x2="${X(front(d))}" y2="${y + h / 2}"/>`, style);
+    }
+    let late = '';                                                 // the focus handle goes on top of the subject's, so it stays reachable when they overlap
+    if (theta === 0) {
+      const fx = X(front(z.focus)), edge = fx > x1 - 60;
+      if (!fixedFocus()) late = `<rect data-h="${medium === 'under' ? 'focusUnder' : 'focusTop'}" x="${fx - (narrow ? 18 : 10)}" y="${y - 26}" width="${narrow ? 36 : 20}" height="52" fill="transparent"><title>Drag to set focus by ${medium === 'under' ? 'underwater' : 'topside'} distance</title></rect>`;
+      s += `<line x1="${fx}" y1="${y - 20}" x2="${fx}" y2="${y + 20}" stroke="${C.focus}" stroke-width="2.5"/>`
+        + `<path d="M${fx - 6} ${y + 25} h12 l-6 -8 Z" fill="${C.focus}"/>`
+        + T(edge ? x1 : fx, y + 37, medium === 'under' && e.zone.F < 1 / e.vInf - 1e-6 ? 'FOCUS IS PAST UNDERWATER ∞' : 'FOCUS ' + fmtCap(front(z.focus), cap), { anchor:edge ? 'end' : 'middle', fill:C.focus, size:9.5, bold:true, bg:true });
+    }
+    const d = medium === 'under' ? S.underSubject : S.topSubject, col = LEVEL[p.level][2], px = X(d), flip = px > x1 - (narrow ? 150 : 260);
+    s += `<circle cx="${px}" cy="${y}" r="11" fill="#fdfdf9" fill-opacity="0.6"/>`
+      + `<circle data-h="${medium}" cx="${px}" cy="${y}" r="7" fill="${C.line}" stroke="#fdfdf9" stroke-width="1.5"><title>Drag to move the subject</title></circle>`
+      + `<circle data-h="${medium}" cx="${px}" cy="${y}" r="${narrow ? 20 : 12}" fill="transparent"/>`   // larger target for a finger
+      + T(px + (flip ? -14 : 14), y - 4, `${narrow ? '' : 'SUBJECT '}${fmtDist(d)} · ${LEVEL[p.level][0]} (${bx(p.blur)}×${narrow ? '' : ' CoC'})`, { anchor:flip ? 'end' : 'start', fill:col, bold:true, size:10, bg:true });
+    s += late;
+  }
+  va.innerHTML = `<defs>${defs}</defs>` + s;
+  key(ka, [[SW.dot(C.line), 'Subject (drag to move it)'], [SW.line(C.focus), 'Where the lens is focused (drag to refocus)'], ...lineKeys()]);
+}
+
+// Dragging in View A. The SVG is redrawn on every move, so the drag is tracked on the SVG itself, not on the handle.
+let dragging = null;
+va.addEventListener('pointerdown', ev => {
+  dragging = ev.button === 0 ? ev.target.dataset?.h || null : null;
+  if (!dragging) return;
+  ev.preventDefault();
+  try { va.setPointerCapture(ev.pointerId); } catch {}   // capture keeps the drag alive outside the SVG; not essential
+});
+va.addEventListener('pointermove', ev => {
+  if (dragging && ev.buttons === 0) dragging = null;   // the release happened somewhere it was not seen
+  if (!dragging) return;
+  const p = new DOMPoint(ev.clientX, ev.clientY).matrixTransform(va.getScreenCTM().inverse());
+  const t = Math.max((p.x - AX.x0) / (AX.x1 - AX.x0), 0), d = t >= 0.985 ? Infinity : AX.K * t / (1 - t);
+  if (dragging === 'under') setKey('underSubject', d);
+  else if (dragging === 'top') setKey('topSubject', d);
+  else setKey(dragging === 'focusUnder' ? 'focusUnder' : 'focusTop', d);
+});
+for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) va.addEventListener(type, () => { dragging = null; });
+
+/**
+ * View B: the frame as the camera records it, waterline across the middle. Each half is colored by the blur its
+ * subject would have at that point in the frame. Rings are drawn from the corner inward, so inner ones cover outer ones.
+ * Circles mark where blur crosses the sharp limit (solid) and the other standard's limit (dashed).
+ */
+function renderFrame(e) {
+  const s = e.sensor, VW = 360, k = Math.min(304 / s.w, 196 / s.h), W = s.w * k, H = s.h * k;
+  const x = (VW - W) / 2, y = 10 + (196 - H) / 2, cx = VW / 2, cy = y + H / 2, half = O.diag(s) / 2, N = 60;
+  const sharpAt = { top:[], under:[] }, alt = e.cocOther / e.coc;
+  let g = `<defs><clipPath id="fTop"><rect x="${x}" y="${y}" width="${W}" height="${H / 2}"/></clipPath><clipPath id="fUnder"><rect x="${x}" y="${cy}" width="${W}" height="${H / 2}"/></clipPath></defs>`;
+  for (const [medium, clip] of [['top', 'fTop'], ['under', 'fUnder']]) {
+    g += `<g clip-path="url(#${clip})"><rect x="${x}" y="${y}" width="${W}" height="${H}" fill="#a9afb5"/>`;
+    const bl = [];
+    for (let i = N; i >= 1; i--) {
+      const theta = O.fieldAngle(e, half * (i - 0.5) / N);
+      if (theta === null) continue;                                   // outside a circular fisheye's image
+      const blur = bl[i - 1] = e.blurAt(medium, theta);
+      sharpAt[medium][i - 1] = blur <= 1 ? 0 : blur <= S.okLevel ? 1 : 2;   // 0 sharp, 1 OK, 2 soft
+      g += `<circle cx="${cx}" cy="${cy}" r="${(half * i / N * k).toFixed(1)}" fill="${blurColor(blur)}"/>`;
+    }
+    for (const [level, dashed] of [[alt, true], [S.okLevel, 'ok'], [1, false]]) for (let i = 0; i + 1 < bl.length; i++) {
+      const a = bl[i], b = bl[i + 1];
+      if (a === undefined || b === undefined || a === b || (a - level) * (b - level) > 0) continue;
+      const r = half * (i + 0.5 + Math.log(level / a) / Math.log(b / a)) / N * k;   // where blur crosses the level, between two rings
+      if (level === 1 && !dashed) g += hatch(`<circle cx="${cx}" cy="${cy}" r="${Math.max(r + (a < b ? -3.5 : 3.5), 0).toFixed(1)}"/>`);   // blur rises outward: the sharp side is inside
+      g += contour(`<circle cx="${cx}" cy="${cy}" r="${r.toFixed(1)}"/>`, dashed);
+    }
+    g += '</g>';
+  }
+  g += `<rect x="${x}" y="${y}" width="${W}" height="${H}" fill="none" stroke="${C.line}" stroke-width="1.5"/>`
+    + `<line x1="${x}" y1="${cy}" x2="${x + W}" y2="${cy}" stroke="${C.far}" stroke-width="1.5"/>`
+    + `<circle cx="${cx}" cy="${cy}" r="2.5" fill="${C.line}"/>`
+    + T(x + 6, y + 14, 'TOPSIDE', { size:9.5, bold:true, bg:true }) + T(x + 6, y + H - 7, 'UNDERWATER', { size:9.5, fill:C.far, bold:true, bg:true });
+  // In words: the stretches from center to corner where each subject is sharp, or at least OK.
+  const words = a => {
+    const spans = (most, least = 0) => { const sp = []; let start = null;
+      for (let i = 0; i <= N; i++) { const in_ = a[i] !== undefined && a[i] <= most && a[i] >= least;
+        if (in_ && start === null) start = i;
+        if (!in_ && start !== null) { sp.push([start, i]); start = null; } }
+      return sp; };
+    const seen = a.filter(v => v !== undefined).length, all = sp => sp.length === 1 && sp[0][0] === 0 && sp[0][1] >= seen;
+    const pct = sp => sp.map(([p, q]) => `${Math.round(p / N * 100)}–${Math.round(q / N * 100)}%`).join(' AND ');
+    const sharp = spans(0), okay = spans(1), okOnly = spans(1, 1);   // okOnly: OK but not sharp
+    const cs = LEVEL.sharp[2], co = LEVEL.ok[2], cf = LEVEL.soft[2];   // each part of the line is in the color of its verdict
+    if (!okay.length) return [['SOFT EVERYWHERE', cf]];
+    const to = seen < N ? 'EDGE OF THE IMAGE' : 'CORNER';             // a circular fisheye does not reach the corner
+    if (all(sharp)) return [['SHARP, CENTER TO ' + to, cs]];
+    const lead = sharp.length ? [[`SHARP ${pct(sharp)}, `, cs]] : [];
+    if (all(okay)) return sharp.length ? [...lead, ['OK ELSEWHERE', co]] : [['OK, CENTER TO ' + to, co]];
+    return [...lead, ...(okOnly.length ? [[`OK ${pct(okOnly)}, `, co]] : []), ['SOFT ELSEWHERE', cf]];
+  };
+  const fit = (y, parts) => T(cx, y, parts, { anchor:'middle', bold:true, size:Math.min(11, 340 / (parts.map(p => p[0]).join('').length * 0.61)) });   // a long line gets smaller type so it stays on the page
+  const circle = O.fieldAngle(e, half) === null;                      // a circular fisheye's image stops short of the corner
+  g += fit(234, [['TOPSIDE: ', C.ink], ...words(sharpAt.top)]) + fit(254, [['UNDERWATER: ', C.far], ...words(sharpAt.under)])
+    + T(cx, 274, circle ? `0% IS THE CENTER, 100% THE CORNER. THE IMAGE ENDS AT ${Math.round(sharpAt.top.filter(v => v !== undefined).length / N * 100)}%.` : `0% IS THE CENTER OF THE FRAME, 100% THE CORNER (${(e.corner * 180 / Math.PI).toFixed(0)}° OFF AXIS)`, { anchor:'middle', size:8.5 });
+  g += T(cx, 288, 'THE SHARP LIMIT HAS SHORT TICKS ON ITS SHARP SIDE.', { anchor:'middle', size:8.5 });
+  g += hatch(`<line x1="22" y1="298.5" x2="44" y2="298.5"/>`) + contour(`<line x1="22" y1="302" x2="44" y2="302"/>`) + T(49, 305.5, 'SHARP LIMIT', { size:8.5, fill:LIM.sharp.c, bold:true })
+    + contour(`<line x1="122" y1="302" x2="144" y2="302"/>`, 'ok') + T(149, 305.5, 'OK LIMIT', { size:8.5, fill:LIM.ok.c, bold:true })
+    + contour(`<line x1="206" y1="302" x2="228" y2="302"/>`, true) + T(233, 305.5, cocNames()[1], { size:8.5, fill:LIM.alt.c, bold:true });
+  vf.innerHTML = g;
+}
+
+/** View D: to-scale section through the dome, in the lens's view of the world. Underwater is drawn below the axis, topside above. */
+function renderLens(e) {
+  const narrow = NARROW.matches, W = narrow ? 430 : 900, H = 330, cx = narrow ? 92 : 104, cy = 165, z = e.zone, R = e.R;
+  vl.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const vSub = O.domeImage(R + S.underSubject, e.dome, e.n), vTop = O.domeImage(R + S.topSubject, e.dome, 1);
+  const E = Math.max(e.vInf * 1.3, z.focusV === Infinity ? 0 : Math.min(z.focusV * 1.2, e.vInf * 2.6));
+  const th = Math.min(e.corner, 80 * Math.PI / 180), rect = e.projection === 'rect', aDome = domeHalfAngle(e);
+  // Scale: fit the focus distance across, and keep the corner of the virtual image on the page.
+  const k = Math.min((W - cx - 16) / E, (H / 2 - 18) / (e.vInf * Math.sin(th)));
+  const P = (r, a) => [cx + r * Math.cos(a) * k, cy + r * Math.sin(a) * k];
+  const pt = (r, a) => P(r, a).map(v => v.toFixed(1)).join(' ');
+  const arc = (r, a0, a1) => `M${pt(r, a0)} A${(r * k).toFixed(1)} ${(r * k).toFixed(1)} 0 0 ${a1 > a0 ? 1 : 0} ${pt(r, a1)}`;
+  const edge = (W - cx) / k, big = edge * 4;                        // meters to the right edge; "big" is well off the page
+  let s = `<defs><clipPath id="clipB"><rect x="0" y="0" width="${W}" height="${H}"/></clipPath></defs><g clip-path="url(#clipB)">`
+    + `<rect x="0" y="${cy}" width="${W}" height="${H - cy}" fill="#2c5f9e12"/>`
+    // The lens's whole view starts as the softest color; nested bands of less blur are drawn over it, down to the sharpest.
+    + `<path d="M${cx} ${cy} L${pt(big, -th)} L${pt(big, th)} Z" fill="${blurColor(5.66)}"/>`;
+  const co = Math.cos(th);
+  const region = L => {                                              // outline of everything with blur under L circles of confusion
+    const lim = z.limits(L);
+    if (!lim) return null;
+    const n = lim.near, f = Math.min(lim.far, big);
+    return rect ? `M${pt(n / co, -th)} L${pt(f / co, -th)} L${pt(f / co, th)} L${pt(n / co, th)} Z`
+                : `${arc(n, -th, th)} L${pt(f, th)} ${arc(f, th, -th).replace('M', 'L')} Z`;
+  };
+  // Each band is colored for the middle of its range, which cannot go below the diffraction blur.
+  for (const L of [4, 2, 1, 0.5]) { const d = region(L); if (d) s += `<path d="${d}" fill="${blurColor(Math.sqrt(Math.max(L / 2, z.diff) * L))}"/>`; }
+  for (const [L, dashed] of [[e.cocOther / e.coc, true], [S.okLevel, 'ok'], [1, false]]) { const d = region(L); if (d) s += contour(`<path d="${d}"/>`, dashed); }
+  for (const a of [-th, th]) s += `<line x1="${cx}" y1="${cy}" x2="${P(big, a)[0]}" y2="${P(big, a)[1]}" stroke="${C.faint}" stroke-width="1" stroke-dasharray="3 4"/>`;
+  s += `<line x1="0" y1="${cy}" x2="${W}" y2="${cy}" stroke="${C.far}" stroke-width="1.5"/>`;
+  // The sharp zone, bracketed along the top edge. It is measured along the center line.
+  if (z.empty) s += T((cx + W) / 2, 15, 'NOTHING IS SHARP', { anchor:'middle', fill:C.warn, bold:true, size:10, bg:true });
+  else {
+    const a = cx + Math.max(z.nearV, R) * k, open = z.farV > edge, b = open ? W - 6 : cx + z.farV * k;
+    if (a > W - 20) s += T(W - 8, 15, 'THE SHARP ZONE IS OFF THE PAGE →', { anchor:'end', fill:C.ink, bold:true, size:10, bg:true });
+    else s += `<path d="M${a.toFixed(1)} 30 V21 H${b.toFixed(1)}${open ? '' : ' V30'}" fill="none" stroke="#fdfdf9" stroke-width="4" stroke-opacity="0.7"/>`
+      + `<path d="M${a.toFixed(1)} 30 V21 H${b.toFixed(1)}${open ? '' : ' V30'}" fill="none" stroke="${C.ink}" stroke-width="1.6"/>`
+      + T(Math.min(Math.max((a + b) / 2, a + 44), W - 70), 14, 'SHARP ZONE' + (open ? ', CONTINUES →' : ''), { anchor:'middle', fill:C.ink, bold:true, size:10, bg:true });
+  }
+  // Surface of best focus.
+  if (z.focusV !== Infinity) {
+    const f = z.focusV;
+    s += rect ? `<line x1="${P(f, 0)[0]}" y1="${P(f / Math.cos(th), -th)[1]}" x2="${P(f, 0)[0]}" y2="${P(f / Math.cos(th), th)[1]}" stroke="${C.focus}" stroke-width="2.5"/>`
+              : `<path d="${arc(f, -th, th)}" fill="none" stroke="${C.focus}" stroke-width="2.5"/>`;
+  }
+  // Underwater virtual images: where infinity and the subject appear to the lens.
+  const below = (r, col) => r === Infinity || r > big ? '' : `<path d="${arc(r, 0, th)}" fill="none" stroke="#fdfdf9" stroke-width="4.4" stroke-opacity="0.6"/><path d="${arc(r, 0, th)}" fill="none" stroke="${col}" stroke-width="2.4"/>`;
+  s += below(e.vInf, C.far);
+  if (S.underSubject !== Infinity) s += below(vSub, C.near);
+  // A two-line label beside each curve: the real distance, then the distance the lens sees. `dy` is how far below the waterline it sits.
+  // `clear` is the radius of a curve farther out that the label starts beyond; a thin leader then joins the label to its own curve.
+  // With no room on the right, the label moves left and sits on its curve.
+  const tag = (r, dy, lines, col, clear = r) => { if (r === Infinity || r > big) return '';
+    const xAt = q => cx + Math.sqrt(Math.max(q * q - Math.min(dy / k, q * Math.sin(th)) ** 2, 0)) * k, x = xAt(r), x1 = Math.max(x, xAt(clear)), y = cy + dy;
+    const xs = Math.max(4, Math.min(x1 + 9, W - 7 - Math.max(...lines.map(l => l.length)) * 9 * 0.61));
+    return (xs < x1 + 9 || x1 === x ? '' : `<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${(x1 + 7).toFixed(1)}" y2="${y.toFixed(1)}" stroke="${col}" stroke-width="1.2"/>`)
+      + lines.map((l, i) => T(xs, y + 3 + i * 12.5, l, { size:9, fill:col, bold:true, bg:true })).join(''); };
+  const yInf = Math.max(0.28 * e.vInf * Math.sin(th) * k, 18), uw = narrow ? '' : 'UNDERWATER ';
+  s += tag(e.vInf, yInf, [uw + '∞', `THE LENS SEES IT AT ${fmtDist(e.vInf - R)}`], C.far);
+  if (S.underSubject !== Infinity) s += tag(vSub, Math.max(0.62 * vSub * Math.sin(th) * k, yInf + 30), [`${uw}SUBJECT, ${fmtDist(S.underSubject)} AWAY`, `THE LENS SEES IT AT ${fmtDist(vSub - R)}`], C.near, e.vInf);
+  for (const [a, p] of [[0, e.points[0]], [th, e.points[1]]]) {
+    const [x, y] = P(vSub, a);
+    s += `<circle cx="${x}" cy="${y}" r="5" fill="${LEVEL[p.level][2]}" stroke="#fdfdf9" stroke-width="1.5"/>`;
+  }
+  // Topside: real distances, nearly always off the page.
+  const topOnPage = vTop <= edge;
+  if (topOnPage) s += `<path d="${arc(vTop, 0, -th)}" fill="none" stroke="${C.line}" stroke-width="2.4"/>`;
+  // Dome, camera, pupil. The dome gets a pale outline so that it shows against dark color.
+  const domeW = Math.max(3, e.dome.t * k);   // drawn as a pale wall with two thin edges, so that it does not look like the sharp limit
+  s += `<rect x="${cx - 86}" y="${cy - 27}" width="60" height="54" fill="#fdfdf9" stroke="${C.line}" stroke-width="1.5"/>`
+    + `<rect x="${cx - 26}" y="${cy - 13}" width="26" height="26" fill="#fdfdf9" stroke="${C.line}" stroke-width="1.5"/>`
+    + `<path d="${arc(R, -aDome, aDome)}" fill="none" stroke="#fdfdf9" stroke-width="${domeW + 5.4}"/>`
+    + `<path d="${arc(R, -aDome, aDome)}" fill="none" stroke="${C.line}" stroke-width="${domeW + 2.4}"/>`
+    + `<path d="${arc(R, -aDome, aDome)}" fill="none" stroke="${DOME_FILL}" stroke-width="${domeW}"/>`
+    + `<circle cx="${cx}" cy="${cy}" r="4" fill="${C.line}" stroke="#fdfdf9" stroke-width="1.5"/>`
+    + T(cx - 56, cy + 3, 'CAMERA', { anchor:'middle', size:8.5 })
+    + T(8, 17, 'TOPSIDE', { bold:true, size:10, bg:true }) + T(8, H - 9, 'UNDERWATER', { fill:C.far, bold:true, size:10, bg:true });
+  key(kl, [
+    [`<svg viewBox="0 0 26 12"><line x1="1" y1="6" x2="25" y2="6" stroke="${C.line}" stroke-width="5.4"/><line x1="1" y1="6" x2="25" y2="6" stroke="${DOME_FILL}" stroke-width="3"/></svg>`, 'Dome'], [SW.dot(C.line), 'Entrance pupil of the lens, at the center of the dome'],
+    z.focusV !== Infinity && [SW.line(C.focus), rect ? 'Focus plane (where the lens is focused)' : 'Focus surface (where the lens is focused)'],
+    [SW.line(C.far), 'Where the lens sees underwater ∞'],
+    S.underSubject !== Infinity && [SW.line(C.near), 'Where the lens sees the underwater subject'],
+    [SW.dot(LEVEL[e.points[0].level][2]), 'Underwater subject at the center and at the corner, colored by verdict'],
+    topOnPage ? [SW.line(C.line), 'Topside subject'] : [SW.none, `The topside subject is ${S.topSubject === Infinity ? 'at ∞' : fmtDist(S.topSubject) + ' away'}, which is off the right side of this drawing. Its verdict is ${LEVEL[e.points[2].level][0]}.`],
+    ...lineKeys(), [SW.none, 'The numbers on the waterline are the distances the lens sees, measured from the front of the dome.'] ]);
+  // Distance marks along the waterline, from the front of the dome. The scale is linear, so the step is chosen to give a handful of marks.
+  const ft = S.units === 'ft', span = (edge - R) / (ft ? FT : 1), step = (ft ? [0.25, 0.5, 1, 2, 5, 10] : [0.05, 0.1, 0.2, 0.5, 1, 2, 5]).find(v => span / v <= (narrow ? 6 : 14)) || 10;
+  for (let i = 1; i * step < span; i++) { const x = cx + (R + i * step * (ft ? FT : 1)) * k;
+    if (x > W - 22) break;
+    s += `<line x1="${x.toFixed(1)}" y1="${cy - 4}" x2="${x.toFixed(1)}" y2="${cy + 4}" stroke="${C.far}" stroke-width="1.5"/>`
+      + T(x, cy - 8, +(i * step).toFixed(2) + (ft ? ' ft' : ' m'), { anchor:'middle', size:9, bg:true }); }
+  vl.innerHTML = s + '</g>';
+}
+
+/**
+ * View C: the side view at real distances in each medium, topside above the waterline and underwater below.
+ * Radius is distance from the front of the dome on View A's compressed scale, so the outer edge is ∞. Angles are true.
+ * Color is drawn as small cells, each colored for the blur at its middle.
+ */
+function renderSide(e) {
+  const H = 440, cx = 50, cy = H / 2, R = e.R, K = AX.K;
+  const th = Math.min(e.corner, 88 * Math.PI / 180), r0 = 16, alt = e.cocOther / e.coc;
+  const Rpx = Math.min((H / 2 - 14) / Math.sin(th), 420), W = cx + Rpx + 16;   // the view is as wide as the lens's angle needs
+  vs.setAttribute('viewBox', `0 0 ${W.toFixed(0)} ${H}`);
+  const rad = d => d === Infinity ? Rpx : r0 + (Rpx - r0) * Math.max(d, 0) / (Math.max(d, 0) + K);   // d is from the front of the dome
+  const front = d => d === Infinity ? Infinity : Math.max(d - R, 0), dAt = t => t >= 1 ? Infinity : K * t / (1 - t);
+  const sgn = { top:-1, under:1 };
+  const P = (medium, d, a, off = 0) => `${(cx + (rad(d) + off) * Math.cos(a)).toFixed(1)} ${(cy + sgn[medium] * (rad(d) + off) * Math.sin(a)).toFixed(1)}`;   // `off` moves the point outward, in px
+  const NR = 36, NA = Math.max(3, Math.ceil(th / (5 * Math.PI / 180))), Q = 24;
+  let s = `<rect x="0" y="${cy}" width="${W}" height="${H - cy}" fill="#2c5f9e12"/>`, lines = '', dots = '';
+  for (const medium of ['top', 'under']) {
+    for (let i = 0; i < NR; i++) for (let j = 0; j < NA; j++) {
+      const d0 = dAt(i / NR), d1 = dAt((i + 1) / NR), a0 = th * j / NA, a1 = th * (j + 1) / NA;
+      const c = blurColor(e.blurOf(medium, R + dAt((i + 0.5) / NR), (a0 + a1) / 2));
+      s += `<path d="M${P(medium, d0, a0)} L${P(medium, d1, a0)} L${P(medium, d1, a1)} L${P(medium, d0, a1)} Z" fill="${c}" stroke="${c}" stroke-width="0.7"/>`;
+    }
+    // A curve across the view at the distance `dist(angle)` gives. Infinity is the outer edge. Empty when it is at infinity at every angle.
+    const curve = (dist, off = 0, finite = false) => { const ds = Array.from({ length:Q + 1 }, (_, q) => dist(th * q / Q));
+      if (ds.every(d => d === Infinity)) return '';
+      if (!finite) return `<path d="M${ds.map((d, q) => P(medium, d, th * q / Q, off)).join(' L')}"/>`;
+      return `<path d="${ds.map((d, q) => d === Infinity ? '' : (q && ds[q - 1] !== Infinity ? 'L' : 'M') + P(medium, d, th * q / Q, off)).join(' ')}"/>`; };   // `finite` leaves out the stretch that lies along the ∞ edge
+    for (const [level, style] of [[alt, true], [S.okLevel, 'ok'], [1, false]]) if (e.zone.limits(level)) for (const which of ['near', 'far']) {
+      const dist = a => front(e.zone.at(a, level)[medium][which]), c = curve(dist);
+      if (c && level === 1 && !style) lines += hatch(curve(dist, which === 'near' ? 3.5 : -3.5, true));   // the sharp side of the near limit is farther out
+      if (c) lines += contour(c, style);
+    }
+    const fc = curve(a => front(e.zone.at(a)[medium].focus));
+    if (fc) lines += fc.replace('/>', ` fill="none" stroke="${C.focus}" stroke-width="2.5"/>`);
+    const sd = medium === 'under' ? S.underSubject : S.topSubject, [pc, pk] = medium === 'under' ? [e.points[0], e.points[1]] : [e.points[2], e.points[3]];
+    lines += curve(() => sd).replace('/>', ` fill="none" stroke="${C.line}" stroke-width="1.3"/>`);
+    for (const [a, p] of [[0, pc], [th, pk]]) { const [x, y] = P(medium, sd, a).split(' ');
+      dots += `<circle cx="${x}" cy="${+y + (a ? 0 : sgn[medium] * 4)}" r="5.5" fill="${LEVEL[p.level][2]}" stroke="#fdfdf9" stroke-width="1.5"/>`; }   // the two center dots sit just inside their own halves
+    lines += `<line x1="${cx}" y1="${cy}" x2="${P(medium, Infinity, th).split(' ')[0]}" y2="${P(medium, Infinity, th).split(' ')[1]}" stroke="${C.faint}" stroke-width="1" stroke-dasharray="3 4"/>`;
+  }
+  // Distance rings, labeled on the waterline.
+  const ticks = S.units === 'ft' ? [2, 5, 10, 20].map(f => [f * FT, f + ' ft']) : [0.5, 1, 2, 5].map(m => [m, m + ' m']);
+  let rings = '';
+  let free = 0;                                                      // right edge of the last label drawn
+  for (const [d, name] of [...ticks, [Infinity, '∞']]) {
+    const r = rad(d).toFixed(1), half = (name.length - (d === Infinity ? 0 : 0.6)) * 9 * 0.61 / 2 + 3;   // less the gap that is closed up before the unit
+    if (d !== Infinity && (cx + rad(d) - half < free + 3 || cx + rad(d) + half > cx + Rpx - 12)) continue;
+    free = cx + rad(d) + half;
+    rings += `<path d="M${P('top', d, th)} A${r} ${r} 0 0 1 ${P('under', d, th)}" fill="none" stroke="#fdfdf9" stroke-opacity="0.55" stroke-width="0.8" stroke-dasharray="2 4"/>`
+      + T(cx + rad(d), cy + 16, name, { anchor:'middle', size:9, bg:true });
+  }
+  const lab = th > 45 * Math.PI / 180 ? { x:W - 6, anchor:'end' } : { x:8, anchor:'start' };   // the corner that the lens's view leaves empty
+  s += T(lab.x, 17, 'TOPSIDE', { bold:true, size:10, bg:true, anchor:lab.anchor }) + T(lab.x, H - 9, 'UNDERWATER', { fill:C.far, bold:true, size:10, bg:true, anchor:lab.anchor })
+    + lines + `<line x1="0" y1="${cy}" x2="${W}" y2="${cy}" stroke="${C.far}" stroke-width="1.5"/>` + rings + dots
+    + `<rect x="${cx - 42}" y="${cy - 15}" width="38" height="30" fill="#fdfdf9" stroke="${C.line}" stroke-width="1.5"/>`
+    + `<path d="M${cx - 4} ${cy - r0} A${r0 + 4} ${r0} 0 0 1 ${cx - 4} ${cy + r0}" fill="#fdfdf9" stroke="${C.line}" stroke-width="2"/>`;
+  vs.innerHTML = s;
+  key(ks, [[SW.dot(LEVEL[e.points[0].level][2]), 'Subject at the center and at the corner, colored by verdict'], [SW.line(C.line, null, 1.3), 'Subject distance'],
+    [SW.line(C.focus), 'Where the lens is focused'], ...lineKeys(),
+    [`<svg viewBox="0 0 26 12">${hatch('<line x1="1" y1="4.5" x2="25" y2="4.5"/>')}<line x1="1" y1="8" x2="25" y2="8" stroke="${LIM.sharp.c}" stroke-width="2.6"/></svg>`, 'The sharp limit has short ticks on its sharp side.'], [SW.none, 'The numbers on the waterline are distances from the front of the dome.']]);
+}
+
+/** Verdict tiles and a one-line summary of the setup, above the figures. */
+function renderStatus(e) {
+  const tile = (name, cls, word) => `<div class="tile ${cls}"><span>${name}</span><b>${word}</b></div>`, lvl = (name, l) => tile(name, LEVEL[l][1], LEVEL[l][0]);
+  const lens = e.lensName ?? (lensOf() ? `${lensOf().name} at ${S.lens === 'rect' ? +e.f.toFixed(1) : S.focal} mm` : e.projection === 'rect' ? `${+S.equiv.toFixed(1)} mm equivalent rectilinear` : `${S.focal} mm fisheye`) + (S.tc && S.lens === 'fisheye' ? ' + 1.4x' : '');
+  const dome = domeOf()?.name ?? +S.domeIn.toFixed(2) + ' in dome' + (S.hemi ? '' : `, ${+S.radiusIn.toFixed(2)} in radius`);
+  strip.innerHTML = lvl('CENTER', e.centerLevel) + lvl('CORNERS', e.cornerLevel) + tile(NARROW.matches ? 'DIFFRACTION' : 'DIFFRACTION ALONE', e.diffraction.soft ? 'bad' : 'ok', e.diffraction.ratio.toFixed(2) + '×')
+    + `<div class="setup">${esc(camOf()?.w ? camOf().name : e.sensor.name)} · ${esc(lens)} · f/${S.tc && S.lens === 'fisheye' ? O.STOPS[S.stop] + ` (f/${+e.N.toFixed(2)} in effect)` : +e.N.toFixed(2)}<br>${esc(dome)} · lens focused at ${fmtCap(e.zone.scaleDist, CAP.scale)}</div>`;
+}
+
+/** Half-angle of the dome as seen from its center: 90° for a hemisphere, less for a shallower section. */
+const domeHalfAngle = e => S.hemi ? Math.PI / 2 : Math.asin(Math.min(1, S.domeIn / 2 * O.IN / e.R));
+
+// --- Derived ----------------------------------------------------------------------------------
+function renderMetrics(e) {
+  const z = e.zone, R = e.R, front = d => d === Infinity ? Infinity : Math.max(d - R, 0);
+  const CLS = { sharp:'good', ok:'mid', soft:'warn' }, badge = (name, l) => `${name} <span class="${CLS[l]}">${LEVEL[l][0]}</span>`;
+  const verdict = badge('CENTER', e.centerLevel) + ' · ' + badge('CORNERS', e.cornerLevel);
+  const rowsHtml = e.points.map(p => `<tr><th>${esc(p.label)}</th><td>${p.D.toFixed(2)}</td><td>${bx(p.defocus)}×</td><td>${bx(p.blur)}×</td><td class="${CLS[p.level]}">${LEVEL[p.level][0]}</td></tr>`).join('');
+  const notes = [];
+  if (e.needsCloser) notes.push(`The lens cannot focus this close (without a diopter its limit is ${fmtDist(e.mfd)} from the sensor). ${S.diopter ? 'Use a stronger diopter' : 'Add a diopter'}, use a bigger dome, or focus farther away.`);
+  if (e.needsFarther) notes.push(`With a +${S.diopter} diopter the lens cannot focus beyond ${fmtDist(front(O.domeObject(1 / S.diopter, e.dome, 1)))} topside. It is focused as far as it goes.`);
+  const df = e.diffraction, fN = n => 'f/' + n.toFixed(n < 10 ? 1 : 0);
+  if (!S.diffOn) { if (df.ratio >= 0.5) notes.push(`Diffraction is not counted in the blur numbers. At f/${+e.N.toFixed(2)}, diffraction alone blurs by ${df.ratio.toFixed(2)}× the circle of confusion, so the whole frame will be softer than the verdict says.`); }
+  else if (df.soft) notes.push(`At f/${+e.N.toFixed(2)}, diffraction alone blurs by ${df.ratio.toFixed(1)}× the circle of confusion, so nothing can be sharp at this aperture. With this sensor and sharpness standard, that starts at about ${fN(df.limitN)}.`);
+  else if (df.ratio >= 0.5) notes.push(`At f/${+e.N.toFixed(2)}, diffraction alone blurs by ${df.ratio.toFixed(2)}× the circle of confusion everywhere in the frame. It is already counted in the blur numbers above.`);
+  if (e.corner > domeHalfAngle(e) + 0.02) notes.push(`The lens sees ${(e.corner * 180 / Math.PI).toFixed(0)}° off axis at the corners, but a dome this shallow only reaches ${(domeHalfAngle(e) * 180 / Math.PI).toFixed(0)}°. The corners would show the edge of the dome.`);
+  // Real products: say where the numbers came from and what was assumed.
+  const info = [];
+  if (S.diffOn && e.points.some(p => p.defocus <= 1 && p.blur > 1)) info.push('Diffraction is what keeps some of these from being sharp, because their defocus alone is within the limit. Sharpening recovers diffraction blur better than it recovers defocus blur, so a sharpened picture should look better than this verdict.');
+  // Named camera, lens and dome: which numbers are published and which are assumed.
+  const cam = camOf(), lensN = lensOf(), domeN = domeOf(), also = t => t ? ' ' + t : '';
+  if (cam?.w) info.push(`${cam.name}: the sensor is ${cam.w} × ${cam.h} mm with ${cam.mp} megapixels. `
+    + { published:'The size is from the manufacturer\'s specifications.', secondary:'The manufacturer does not print the size in millimeters, so it is from a review site.', assumed:'The manufacturer does not publish the size, so the nominal size for the format is used.' }[cam.status.w] + also(cam.note));
+  if (lensN) info.push(`${lensN.name}: the minimum focus distance is ${fmtDist(lensN.mfd)} and the aperture range is f/${lensN.nmax} to f/${lensN.nmin}`
+    + (lensN.status.mfd === 'published' ? ', from the manufacturer\'s specifications.' : ', from retailers\' listings, because the manufacturer\'s page could not be read.')
+    + (lensN.fmax > lensN.fmin ? ' Both are for the wide end of the zoom.' : '')
+    + (lensN.type !== 'fisheye' ? '' : lensN.projection ? ` The manufacturer states that the projection is ${lensN.projection}.` : ' The projection is not published, so equisolid is assumed.')
+    + (lensN.pupilMm == null ? ' The position of the entrance pupil is not published, so the estimate for the sensor size is used.'
+       : ` The entrance pupil is taken as ${lensN.pupilMm} mm in front of the sensor, ` + (lensN.status.pupilMm === 'published' ? 'which the manufacturer publishes.' : 'which is a measurement by panorama photographers and not a manufacturer\'s number.'))
+    + also(lensN.note));
+  if (domeN) info.push(`${domeN.name}: the radius of curvature is ${domeN.radiusMm} mm, `
+    + { published:'which the manufacturer publishes.', secondary:'from a dealer\'s page.', derived:'calculated from dimensions that the manufacturer publishes.', 'measured-by-users':'which is a measurement by a user and not a manufacturer\'s number.' }[domeN.status.radiusMm]
+    + ' It is taken as the radius of the outer surface.'
+    + (domeN.wallMm ? ` The wall is ${domeN.wallMm} mm thick.` : ' The wall thickness is not published, so a thin wall is assumed (you can set a thickness under Advanced, which sets this menu back to Custom).') + also(domeN.note));
+  const L = builtIn();
+  if (L) info.push(`This camera (${L.name}) is modeled from published specs and from what its files record, and it has not been tested behind a dome. ${L.note}`
+    + (L.focus === 'fixed' ? ` It cannot be refocused. ${L.focusNote ?? 'The manufacturer does not publish the distance it is set to, so the hyperfocal distance for diagonal / 1500 is assumed.'} That is ${fmtDist(camFocus())} from the sensor, and you can change it under Focus.` : ''));
+  if (domeN) {}
+  else if (S.dome === 'typ-fisheye') info.push('The dome is a typical fisheye dome, which is a full hemisphere, so its radius of curvature is half its diameter. The two fisheye ports with a published radius (Nauticam 140 mm and Zen DP-100) are hemispheres. The wall is taken as thin.');
+  else if (S.dome === 'typ-action') info.push('The dome is a typical action camera or smartphone dome, which is taken as a full hemisphere, so its radius of curvature is half its diameter. These domes are sold as 6 inches across, and none of their makers publish a radius of curvature or a wall thickness, so the hemisphere is an assumption and the wall is taken as thin. The page also assumes that the camera\'s lens sits at the center of the dome. In product photos the camera is mounted against the flat back of the dome, which is where the center of a hemisphere is, so the assumption is close if the dome really is a hemisphere.');
+  else if (S.dome === 'typ-wide') info.push('The dome is a typical wide-angle dome, with a radius of curvature of 1.25 times half its diameter. That is an assumption. Wide-angle domes with a published radius run from 1.04 times (the Nauticam and Zen 230 mm domes) to 1.29 times (Zen DP-170), and 1.25 is typical of the 170 mm, 180 mm, and 250 mm domes. If your dome is in the Dome menu, choose it there. The wall is taken as thin.');
+  else if (!S.hemi) info.push('The radius of curvature is the number you entered. Wall thickness and material are under Advanced.');
+  else info.push('The dome is assumed to be a full hemisphere, which is the smallest radius of curvature a dome of this diameter can have, so a shallower dome will do better than this. For the eleven domes in the Dome menu whose radius and opening are both known (Nauticam, Zen, and Gates), the radius is between 0.99 and 1.34 times half the diameter. The two fisheye ports are hemispheres, five wide-angle domes are 4% to 10% over, and four are 22% to 34% over. If you know the radius, uncheck "Dome is a full hemisphere" under Dome and enter it.');
+  // Solver: one answer for the center alone, one for center and corners.
+  const goal = { none:'both halves sharp', under:'underwater sharp and topside OK', top:'topside sharp and underwater OK' }[S.favor];
+  const solveText = corners => {
+    const r = O.solve(toSetup(), corners), halves = `underwater ${bx(r.under)}×, topside ${bx(r.top)}×`, at = fmtCap(r.scaleDist, CAP.scale);
+    const txt = S.lens === 'fixed' && !builtIn().stops
+      ? (r.possible ? `This camera gets ${goal}${fixedFocus() ? '' : ' when it is focused at ' + at} (${halves}).`
+                    : `This camera cannot get ${goal}. Its lens is f/${e.N}, and the result is ${halves}.`)
+      : r.N ? `The widest aperture that gets ${goal} is f/${r.N}, with the lens focused at ${at} (${halves}).`
+              + (r.Nfree !== r.N ? ' The lens cannot focus where the best answer needs it to, so this is a smaller aperture than it would otherwise be.' : '')
+            : `No ${S.diffOn ? '' : 'marked '}aperture gets ${goal}. The closest is f/${r.best.N} with the lens focused at ${at}, which leaves ${halves}.`
+              + (r.Nfree != null ? ' It would be possible if the lens could focus where this needs it to.' : '');
+    const warn = !S.diffOn && S.lens !== 'fixed' && r.diffraction.ratio >= 0.5 ? ` <span class="warn">Diffraction is not counted, and at this aperture it alone blurs by ${r.diffraction.ratio.toFixed(2)}× the circle of confusion.</span>` : '';
+    return [esc(txt) + warn, r];
+  };
+  const fav = { none:'', under:', FAVORING UNDERWATER', top:', FAVORING TOPSIDE' }[S.favor];
+  const [sc, rc] = solveText(false), [sb, rb] = solveText(true);
+  const same = rc.N === rb.N && Math.abs(rc.F - rb.F) < 1e-9;
+  const solverHtml = same ? `<p class="note"><b>SOLVER, CENTER AND CORNERS${fav}</b> (the same answer for this lens): ${sb}</p>`
+    : `<p class="note"><b>SOLVER, CENTER ONLY${fav}:</b> ${sc}</p><p class="note"><b>SOLVER, CENTER AND CORNERS${fav}:</b> ${sb}</p>`;
+  const pairs = [
+    ['Lens', e.lensName ?? (e.projection === 'rect' ? 'Rectilinear' : 'Fisheye, ' + e.coverage)],
+    ['Actual focal length', e.f.toFixed(e.f < 10 ? 2 : 1) + ' mm'],
+    ['Aperture in effect', 'f/' + (+e.N.toFixed(2))],
+    ['Angle of view, diagonal', e.fov.d.toFixed(0) + '°'],
+    ['Angle of view, horizontal × vertical', e.fov.h.toFixed(0) + '° × ' + e.fov.v.toFixed(0) + '°'],
+    ['Circle of confusion', um(e.coc) + ` (diagonal / ${Math.round(O.diag(e.sensor) / e.coc)})`],
+    ...(S.cocMode === 'view' ? [['Viewing limit set by', O.viewingFraction({ px:S.viewPx, inches:S.viewIn, dist:S.viewDist, acuity:S.acuity }).limitedBy === 'eye' ? 'the viewer\'s eyes' : 'the screen\'s pixels']] : []),
+    ['Airy disk diameter', um(df.airy)],
+    [S.diffOn ? 'Diffraction blur counted' : 'Diffraction blur (not counted)', um(df.blur) + ` (${df.ratio.toFixed(2)}× CoC)`],
+    ['Lens sees underwater ∞ at', fmtDist(front(e.vInf)) + ' from dome'],
+    ['Lens focus scale reads', fmtCap(z.scaleDist, CAP.scale)],
+    ['Focused at, underwater', z.F < 1 / e.vInf - 1e-6 ? 'past ∞' : fmtCap(front(z.under.focus), CAP.under)],
+    ['Focused at, topside', fmtCap(front(z.top.focus), CAP.top)],
+    ['Sharp underwater, center', fmtRange(front(z.under.near), front(z.under.far), CAP.under)],
+    ['Sharp topside, center', fmtRange(front(z.top.near), front(z.top.far), CAP.top)],
+  ];
+  metrics.innerHTML = `<h3>Verdict · ${verdict}</h3>`
+    + `<table class="mt"><thead><tr><th></th><th>FOCUS (D)</th><th>DEFOCUS</th><th>TOTAL</th><th></th></tr></thead><tbody>${rowsHtml}</tbody></table>`
+    + notes.map(n => `<p class="note warn">${esc(n)}</p>`).join('')
+    + solverHtml + info.map(n => `<p class="note">${esc(n)}</p>`).join('')
+    + `<h3>Derived</h3><div class="tblock">${pairs.map(([a, b]) => `<span>${esc(a)}</span><span>${esc(b)}</span>`).join('')}</div>`
+    + `<p class="note">D is diopters, which is 1 divided by the distance in meters as the lens sees it. Defocus and total blur are multiples of the circle of confusion (sharp up to 1×, OK up to ${S.okLevel}×), and total ${S.diffOn ? 'includes diffraction' : 'is the same as defocus because diffraction is not counted'}. The lens is focused at ${z.F.toFixed(2)} D and ${z.empty ? 'nothing is sharp' : 'holds ±' + z.half(1).toFixed(2) + ' D sharp'}.</p>`;
+}
+
+// The setup lives in the URL hash, so a link reproduces it. Only values that differ from the defaults are written.
+function readHash() {
+  const seen = new Set(), link = new URLSearchParams(location.hash.slice(1));
+  for (const [k, raw] of link) {
+    if (!Object.hasOwn(DEFAULTS, k) || raw === '') continue;
+    const kind = DEFS[k].kind, d = DEFAULTS[k];
+    S[k] = kind === 'chk' ? raw === '1' : kind === 'dist' && raw === 'inf' ? Infinity : typeof d === 'number' || d === null ? +raw : raw;
+    seen.add(k);
+  }
+  sanitize(seen);
+  // A link from before v0.35 could say "focused on a subject at this distance". Turn it into a focus scale reading.
+  const mode = link.get('focusMode'), subj = link.get('focusSubj') === 'inf' ? Infinity : parseFloat(link.get('focusSubj'));
+  if ((mode === 'under' || mode === 'top') && !Number.isNaN(subj) && !fixedFocus()) S.focusScale = focusFor(mode, subj === Infinity ? Infinity : Math.min(Math.max(subj, 0.05), 30));
+}
+/** Make the state valid whatever a link contained: every number in range, every choice one of its control's options. */
+function sanitize(seen = new Set()) {
+  if (!sensorOf(S.sensor)) S.sensor = DEFAULTS.sensor;
+  if (!seen.has('mp')) S.mp = sensorOf(S.sensor).mp;
+  if (!seen.has('projection')) S.projection = defaultOf('projection');
+  if (!camOf()) S.cam = 'custom';
+  if (!domeOf() && !TYPICAL[S.dome] && S.dome !== 'custom') S.dome = DEFAULTS.dome;
+  if (!seen.has('dome') && (seen.has('hemi') || seen.has('radiusIn'))) S.dome = 'custom';   // a link from before the Dome menu that sets its own radius
+  const linkDomeIn = seen.has('domeIn') ? S.domeIn : null, linkN = seen.has('fixedN') ? S.fixedN : null;
+  applyRig();                                           // the named camera first, because it decides which lenses and domes fit
+  fitDome(true);
+  if (linkN != null) S.fixedN = linkN;                  // choosing the camera by name resets its aperture, and the link's comes after
+  if (TYPICAL[S.dome]) S.domeIn = linkDomeIn ?? TYPICAL_IN[S.dome];   // a typical dome named in a link gets its usual diameter, unless the link gives one
+  for (const k in DEFAULTS) {
+    const d = DEFS[k], v = S[k], def = DEFAULTS[k];
+    if (k === 'sensor' || k in OWNS) continue;
+    if (k === 'fixedN') S[k] = (builtIn()?.stops ?? []).includes(v) ? v : null;
+    else if (k === 'pupilMm') S[k] = Number.isFinite(v) ? Math.min(Math.max(v, d.min), d.max) : null;
+    else if (d.kind === 'num') S[k] = Number.isFinite(v) ? snap(v, d) : def;
+    else if (d.kind === 'dist') S[k] = typeof v !== 'number' || Number.isNaN(v) ? def : v === Infinity ? (d.inf ? Infinity : d.max) : Math.min(Math.max(v, d.min), d.max);
+    else if (d.kind === 'chk') S[k] = v === true;
+    else { const vals = d.opts().map(o => o[0]); if (!vals.includes(v)) S[k] = vals.includes(def) ? def : vals[0]; }
+  }
+  if (!S.hemi) S.radiusIn = Math.max(S.radiusIn, S.domeIn / 2);
+  if (fixedFocus() && !seen.has('focusScale')) S.focusScale = camFocus();
+  applyRig();                                           // named entries have the last word over what the link says they own
+}
+// Written a moment after the last change: browsers limit how often the address can be replaced.
+let hashTimer;
+function writeHash() {
+  clearTimeout(hashTimer);
+  hashTimer = setTimeout(() => {
+    const p = new URLSearchParams();
+    for (const k in DEFAULTS) if (S[k] !== defaultOf(k)) p.set(k, S[k] === Infinity ? 'inf' : typeof S[k] === 'boolean' ? +S[k] : typeof S[k] === 'number' ? +S[k].toFixed(5) : S[k]);
+    const q = p.toString();
+    try { history.replaceState(null, '', q ? '#' + q : location.pathname + location.search); } catch {}
+  }, 200);
+}
+addEventListener('hashchange', () => { Object.assign(S, DEFAULTS); readHash(); update(); });   // a different link pasted into the open page
+
+function render() {
+  const e = O.evaluate(toSetup());
+  syncControls(); renderStatus(e); renderLegend(e); renderA(e); renderFrame(e); renderLens(e); renderSide(e); renderMetrics(e); writeHash();
+}
+function update() {
+  try { render(); }
+  catch (err) { console.error(err); Object.assign(S, DEFAULTS); render(); }   // a state that cannot be drawn: start over, do not leave a blank page
+}
+buildControls();
+readHash();
+update();
+</script>
+</body>
+</html>

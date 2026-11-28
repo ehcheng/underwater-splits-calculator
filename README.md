@@ -1,0 +1,30 @@
+# Underwater splits calculator
+
+An interactive page that shows what is sharp above and below the waterline in a split (over-under) photograph, for a given camera, lens, dome port, aperture, and focus setting.
+
+It is live at https://echeng.com/f/splits.html.
+
+Nothing on the page was measured. It is paraxial thin-lens optics applied to a dome port. The "About this page" and "For agents" sections at the bottom of the page give the model, the formulas, the assumptions, and the sources.
+
+## Running it
+
+Open `index.html` in a browser. Nothing needs to be installed or served.
+
+`./build.sh` runs the tests and writes `index_standalone.html`, which is the same page as a single file with the scripts inlined. It needs Node and Python 3.
+
+## Files
+
+- `index.html`: the page (HTML, CSS, SVG, and plain JavaScript, with no dependencies).
+- `optics.js`: all of the maths, as pure functions with no page code. The header comment states the model.
+- `data/cameras.json`, `data/lenses.json`, `data/domes.json`: the named cameras, lenses, and domes in the Rig menus. Each number has a status and the URL it came from.
+- `rigs.js`: the same data as one script, written by `build.sh`. It is checked in so that `index.html` works without a build.
+- `test_optics.js`: checks against hand-computed values. `node test_optics.js` prints `ok`.
+- `tools/check.sh`: page checks in headless Chrome on macOS. It runs every camera, lens, and dome through the page and takes wide and phone screenshots.
+
+## Links
+
+The setup is stored in the URL after `#`, so a link reproduces it. The "For agents" section of the page lists every parameter.
+
+## License
+
+CC BY 4.0. See `LICENSE.md`.

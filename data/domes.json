@@ -1,0 +1,249 @@
+[
+ {
+  "id": "nauticam-140",
+  "name": "Nauticam 140 mm glass fisheye port (N120)",
+  "maker": "Nauticam",
+  "diaMm": 140,
+  "radiusMm": 69,
+  "material": "glass",
+  "wallMm": null,
+  "status": {
+   "radiusMm": "published",
+   "wallMm": null
+  },
+  "src": {
+   "radiusMm": "https://www.seatech.co.nz/shop/nau-18809-nauticam-n120-180mm-optical-glass-wide-angle-port-29414/document/5563",
+   "wallMm": "",
+   "material": "https://www.seatech.co.nz/shop/nau-18809-nauticam-n120-180mm-optical-glass-wide-angle-port-29414/document/5563"
+  },
+  "note": ""
+ },
+ {
+  "id": "nauticam-180",
+  "name": "Nauticam 180 mm glass dome (N120)",
+  "maker": "Nauticam",
+  "diaMm": 180,
+  "radiusMm": 110,
+  "material": "glass",
+  "wallMm": null,
+  "status": {
+   "radiusMm": "published",
+   "wallMm": null
+  },
+  "src": {
+   "radiusMm": "https://www.seatech.co.nz/shop/nau-18809-nauticam-n120-180mm-optical-glass-wide-angle-port-29414/document/5563",
+   "wallMm": "",
+   "material": "https://www.seatech.co.nz/shop/nau-18809-nauticam-n120-180mm-optical-glass-wide-angle-port-29414/document/5563"
+  },
+  "note": ""
+ },
+ {
+  "id": "nauticam-230",
+  "name": "Nauticam 230 mm glass dome II (N120)",
+  "maker": "Nauticam",
+  "diaMm": 230,
+  "radiusMm": 120,
+  "material": "glass",
+  "wallMm": null,
+  "status": {
+   "radiusMm": "published",
+   "wallMm": null
+  },
+  "src": {
+   "radiusMm": "https://www.seatech.co.nz/shop/nau-18809-nauticam-n120-180mm-optical-glass-wide-angle-port-29414/document/5563",
+   "wallMm": "",
+   "material": "https://www.seatech.co.nz/shop/nau-18809-nauticam-n120-180mm-optical-glass-wide-angle-port-29414/document/5563"
+  },
+  "note": ""
+ },
+ {
+  "id": "nauticam-250",
+  "name": "Nauticam 250 mm glass dome II (N120)",
+  "maker": "Nauticam",
+  "diaMm": 250,
+  "radiusMm": 160,
+  "material": "glass",
+  "wallMm": null,
+  "status": {
+   "radiusMm": "published",
+   "wallMm": null
+  },
+  "src": {
+   "radiusMm": "https://www.seatech.co.nz/shop/nau-18809-nauticam-n120-180mm-optical-glass-wide-angle-port-29414/document/5563",
+   "wallMm": "",
+   "material": "https://www.seatech.co.nz/shop/nau-18809-nauticam-n120-180mm-optical-glass-wide-angle-port-29414/document/5563"
+  },
+  "note": ""
+ },
+ {
+  "id": "zen-dp-100",
+  "name": "Zen DP-100 (100 mm glass)",
+  "maker": "Zen",
+  "diaMm": 100,
+  "radiusMm": 50,
+  "material": "glass",
+  "wallMm": null,
+  "status": {
+   "radiusMm": "published",
+   "wallMm": null
+  },
+  "src": {
+   "radiusMm": "https://www.zenunderwater.com/products/dp-100",
+   "wallMm": "",
+   "material": "https://www.zenunderwater.com/products/dp-100"
+  },
+  "note": ""
+ },
+ {
+  "id": "zen-dp-170",
+  "name": "Zen DP-170 (170 mm glass)",
+  "maker": "Zen",
+  "diaMm": 170,
+  "radiusMm": 110,
+  "material": "glass",
+  "wallMm": null,
+  "status": {
+   "radiusMm": "published",
+   "wallMm": null
+  },
+  "src": {
+   "radiusMm": "https://www.zenunderwater.com/products/dp-170",
+   "wallMm": "",
+   "material": "https://www.zenunderwater.com/products/dp-170"
+  },
+  "note": ""
+ },
+ {
+  "id": "zen-dp-200",
+  "name": "Zen DP-200 (200 mm glass)",
+  "maker": "Zen",
+  "diaMm": 200,
+  "radiusMm": 110,
+  "material": "glass",
+  "wallMm": null,
+  "status": {
+   "radiusMm": "published",
+   "wallMm": null
+  },
+  "src": {
+   "radiusMm": "https://web.archive.org/web/20160806140340/http://www.zenunderwater.com/products/dp-200",
+   "wallMm": "",
+   "material": "https://web.archive.org/web/20160806140340/http://www.zenunderwater.com/products/dp-200"
+  },
+  "note": "It is discontinued, and the radius is from a 2016 copy of Zen's page."
+ },
+ {
+  "id": "zen-dp-230",
+  "name": "Zen DP-230 (230 mm glass)",
+  "maker": "Zen",
+  "diaMm": 230,
+  "radiusMm": 120,
+  "material": "glass",
+  "wallMm": null,
+  "status": {
+   "radiusMm": "published",
+   "wallMm": null
+  },
+  "src": {
+   "radiusMm": "https://www.zenunderwater.com/products/dp-230",
+   "wallMm": "",
+   "material": "https://www.zenunderwater.com/products/dp-230"
+  },
+  "note": ""
+ },
+ {
+  "id": "gates-sp60-6",
+  "name": "Gates SP60-6 (6 in)",
+  "maker": "Gates",
+  "diaMm": 142,
+  "radiusMm": 76.2,
+  "material": "glass",
+  "wallMm": null,
+  "status": {
+   "radiusMm": "derived",
+   "wallMm": null
+  },
+  "src": {
+   "radiusMm": "https://www.gateshousings.com/deep-komodo-x-underwater-housing/",
+   "wallMm": "",
+   "material": "https://www.gateshousings.com/deep-komodo-x-underwater-housing/"
+  },
+  "note": "It is half of the 6 in spherical diameter that Gates lists. Gates sells this port in acrylic and in glass, and its clear opening is 142 mm."
+ },
+ {
+  "id": "gates-sp80-8",
+  "name": "Gates SP80-8 (8 in)",
+  "maker": "Gates",
+  "diaMm": 190,
+  "radiusMm": 101.6,
+  "material": "glass",
+  "wallMm": null,
+  "status": {
+   "radiusMm": "derived",
+   "wallMm": null
+  },
+  "src": {
+   "radiusMm": "https://www.gateshousings.com/deep-komodo-x-underwater-housing/",
+   "wallMm": "",
+   "material": "https://www.gateshousings.com/deep-komodo-x-underwater-housing/"
+  },
+  "note": "It is half of the 8 in spherical diameter that Gates lists. Gates sells this port in acrylic and in glass, and its clear opening is 190 mm."
+ },
+ {
+  "id": "gates-sp80-10",
+  "name": "Gates SP80-10 (10 in glass)",
+  "maker": "Gates",
+  "diaMm": 190,
+  "radiusMm": 127,
+  "material": "glass",
+  "wallMm": null,
+  "status": {
+   "radiusMm": "derived",
+   "wallMm": null
+  },
+  "src": {
+   "radiusMm": "https://www.gateshousings.com/deep-komodo-x-underwater-housing/",
+   "wallMm": "",
+   "material": "https://www.gateshousings.com/deep-komodo-x-underwater-housing/"
+  },
+  "note": "It is half of the 10 in spherical diameter that Gates lists. Its clear opening is 190 mm."
+ },
+ {
+  "id": "gates-sp110-10",
+  "name": "Gates SP110-10 (10 in glass)",
+  "maker": "Gates",
+  "diaMm": 254,
+  "radiusMm": 127,
+  "material": "glass",
+  "wallMm": null,
+  "status": {
+   "radiusMm": "derived",
+   "wallMm": null
+  },
+  "src": {
+   "radiusMm": "https://www.gateshousings.com/pro-raptor-underwater-housing-gates/",
+   "wallMm": "",
+   "material": "https://www.gateshousings.com/pro-raptor-underwater-housing-gates/"
+  },
+  "note": "It is half of the 10 in spherical diameter that Gates lists. Gates's page for this port repeats the text for the SP80-10, so the number may belong to that port. The size of its opening is not confirmed, so the page does not check whether the lens sees past the edge of this dome."
+ },
+ {
+  "id": "gates-sp110-12",
+  "name": "Gates SP110-12 (12.6 in glass)",
+  "maker": "Gates",
+  "diaMm": 320,
+  "radiusMm": 160,
+  "material": "glass",
+  "wallMm": null,
+  "status": {
+   "radiusMm": "derived",
+   "wallMm": null
+  },
+  "src": {
+   "radiusMm": "https://www.gateshousings.com/pro-raptor-underwater-housing-gates/",
+   "wallMm": "",
+   "material": "https://www.gateshousings.com/pro-raptor-underwater-housing-gates/"
+  },
+  "note": "It is half of the 12.6 in (320 mm) spherical diameter that Gates lists. The size of its opening is not confirmed, so the page does not check whether the lens sees past the edge of this dome."
+ }
+]

@@ -1,0 +1,41 @@
+<script>
+const out=[]; window.onerror=m=>out.push('ERR '+m);
+const click=s=>document.querySelector(s).click(), tiles=()=>[...strip.querySelectorAll('.tile b')].map(b=>b.textContent).join('/');
+try {
+  out.push('start '+tiles());
+  const pick=(k,v)=>{ const s=document.querySelector(`select[data-k="${k}"]`); s.value=v; s.dispatchEvent(new Event('input',{bubbles:true})); if (S[k]!==v) throw new Error('pick '+k+' '+v+' gave '+S[k]); };
+  // Every named camera with its first fitting lens, and every dome: nothing may throw, and the lens's ranges must hold.
+  for (const c of RIGS.cameras) { pick('cam',c.id); const L=RIGS.lenses.find(lensFits); if (!L) throw new Error('no lens fits '+c.id); pick('lensId',L.id);
+    const st=lim('stop'), z=lim(L.type==='rect'?'equiv':'focal'), zv=L.type==='rect'?S.equiv:S.focal;
+    if (S.stop<st[0]||S.stop>st[1]||zv<z[0]-1e-6||zv>z[1]+1e-6||S.mfd!==L.mfd||S.mp!==c.mp) throw new Error('ranges '+c.id+' '+L.id); }
+  for (const L of RIGS.lenses) { const c=RIGS.cameras.find(c=>L.mounts.includes(c.mount)||L.adapted.includes(c.mount)); if (!c) { out.push('nocam '+L.id); continue; } pick('cam',c.id); if (lensFits(L)) pick('lensId',L.id); }
+  for (const d of RIGS.domes) { pick('dome',d.id); if (Math.abs(Optics.evaluate(toSetup()).R*1000-d.radiusMm)>0.01) throw new Error('radius '+d.id); }
+  out.push('rigs '+RIGS.cameras.length+'/'+RIGS.lenses.length+'/'+RIGS.domes.length+' '+tiles());
+  const sd=document.querySelector('input[type=range][data-k="domeIn"]');
+  pick('dome','typ-wide'); sd.value=8; sd.dispatchEvent(new Event('input',{bubbles:true})); out.push('typWide '+S.dome+' R '+S.radiusIn+' hemi '+S.hemi);
+  pick('dome','typ-fisheye'); out.push('typFish hemi '+S.hemi+' R '+(Optics.evaluate(toSetup()).R/0.0254).toFixed(2));
+  pick('dome',RIGS.domes[0].id); sd.value=8; sd.dispatchEvent(new Event('input',{bubbles:true})); out.push('domeCustom '+S.dome);
+  // Focus is shown three ways. Setting the underwater or topside reading refocuses the lens, and the other readings follow.
+  resetB.click(); { const tx=k=>document.querySelector(`input[type=text][data-k="${k}"]`), set=(k,t)=>{ tx(k).value=t; tx(k).dispatchEvent(new Event('change',{bubbles:true})); };
+    const R=()=>Optics.evaluate(toSetup()).R, z=()=>Optics.evaluate(toSetup()).zone, start=tx('focusUnder').value;
+    set('focusUnder','1 m'); const u=z().under.focus-R(), s1=S.focusScale; set('focusTop','5 m'); const t=z().top.focus-R(), past=tx('focusUnder').value;
+    set('focusScale','0.42 m'); const back=tx('focusUnder').value;
+    if (start!=='past ∞'||Math.abs(u-1)>1e-3||Math.abs(t-5)>1e-3||past!=='past ∞'||back==='past ∞') throw new Error('focus readings '+[start,u,t,past,back]);
+    out.push('focus3 '+start+' | under 1 m -> scale '+s1.toFixed(3)+' | top 5 m -> under '+past+' | scale 0.42 -> under '+back+' top '+tx('focusTop').value); }
+  resetB.click(); pick('cam','gopro'); out.push('gopro '+tiles()+' dis '+solveB.disabled+' lens '+S.lens+' dome '+S.dome+' '+S.domeIn+' opts '+document.querySelector('select[data-k="dome"]').options.length);
+  const sel=document.querySelector('select[data-k="projection"]'); out.push('projShown '+!sel.closest('.ctl').hidden);
+  sel.value='stereographic'; sel.dispatchEvent(new Event('input',{bubbles:true})); out.push('stereo '+tiles());
+  const ss=document.querySelector('select[data-k="sensor"]'); ss.value='ff'; ss.dispatchEvent(new Event('input',{bubbles:true})); out.push('back lens '+S.lens+' mfd '+S.mfd);
+  resetB.click(); click('[data-chips="favor"] [data-v="under"]'); solveB.click(); out.push('favU f/'+Optics.STOPS[S.stop]+' '+tiles());
+  resetB.click(); click('[data-chips="cocMode"] [data-v="view"]'); click('[data-chips="viewPreset"] [data-v="Theater"]'); out.push('theater '+(Optics.evaluate(toSetup()).coc*1000).toFixed(1));
+  resetB.click();
+  const tx=document.querySelector('input[type=text][data-k="stop"]'); tx.value='abc'; tx.dispatchEvent(new Event('change',{bubbles:true})); out.push('badstop f/'+Optics.STOPS[S.stop]+' "'+tx.value+'"');
+  const td=document.querySelector('input[type=text][data-k="underSubject"]'); td.value='5 ft'; td.dispatchEvent(new Event('change',{bubbles:true})); out.push('5ft '+S.underSubject.toFixed(3));
+  resetB.click();
+  const h=va.querySelector('circle[data-h="under"]'), r=h.getBoundingClientRect(), ev=(t,x,b)=>new PointerEvent(t,{bubbles:true,clientX:x,clientY:r.y+5,pointerId:1,button:0,buttons:b});
+  h.dispatchEvent(ev('pointerdown',r.x+5,1)); va.dispatchEvent(ev('pointermove',r.x+105,1)); va.dispatchEvent(ev('pointerup',r.x+105,0)); out.push('drag '+S.underSubject.toFixed(2));
+  va.dispatchEvent(ev('pointermove',r.x+205,0)); out.push('after '+S.underSubject.toFixed(2));
+  out.push('labels '+[...controls.querySelectorAll('input:not([type=checkbox]),select')].every(el=>el.getAttribute('aria-label')));
+} catch(e){ out.push('EXC '+e.message+' '+(e.stack||'').split('\n')[1]); }
+document.title=out.join(' | ');
+</script>
