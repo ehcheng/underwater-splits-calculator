@@ -12,7 +12,9 @@ Nothing on the page was measured. It is paraxial thin-lens optics applied to a d
 
 ## Running it
 
-Open `index.html` in a browser. Nothing needs to be installed or served.
+The whole page as one HTML file is attached to each [release](https://github.com/ehcheng/underwater-splits-calculator/releases). The latest is at https://github.com/ehcheng/underwater-splits-calculator/releases/latest/download/underwater-splits-calculator.html. Save it and open it in a browser.
+
+From a copy of this repository, open `index.html` in a browser. Nothing needs to be installed or served.
 
 `./build.sh` runs the tests and writes `index_standalone.html`, which is the same page as a single file with the scripts inlined. It needs Node and Python 3.
 
