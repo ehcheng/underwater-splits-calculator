@@ -45,6 +45,9 @@ try {
   // Each view card says whether diffraction is counted.
   { const dn=()=>[...document.querySelectorAll('.dn')].map(e=>e.textContent); if (dn().length!==4||!dn().every(t=>t.includes('is counted'))) throw new Error('dn '+dn()[0]);
     setKey('diffOn',false); if (!dn().every(t=>t.includes('is not counted'))) throw new Error('dn off'); setKey('diffOn',true); }
+  // Optimize focus: both buttons move the focus and leave the aperture alone.
+  { click('#resetB'); const st=S.stop; click('#focusSubj'); const a=S.focusScale; click('#focusDepth'); const b=S.focusScale;
+    if (S.stop!==st || !(a>0.76&&a<0.80) || !(b<a) ) throw new Error('optimize focus '+a+' '+b); out.push('focus '+a.toFixed(3)+' '+b.toFixed(3)+' '+tiles()); click('#resetB'); }
   out.push('labels '+[...controls.querySelectorAll('input:not([type=checkbox]),select')].every(el=>el.getAttribute('aria-label')));
 } catch(e){ out.push('EXC '+e.message+' '+(e.stack||'').split('\n')[1]); }
 document.title=out.join(' | ');

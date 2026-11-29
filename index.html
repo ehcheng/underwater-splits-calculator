@@ -191,7 +191,7 @@
 <body data-tab="views">
 <header>
   <div class="t"><span>Underwater splits</span><span class="dot"> · </span><span class="sub">Dome port depth of field</span></div>
-  <div class="s">V0.45 · NOV 28, 2026 · <a href="http://echeng.com" target="_blank" style="text-decoration:none">© ERIC CHENG</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" style="text-decoration:none" title="Creative Commons Attribution 4.0 International">CC BY 4.0</a></div>
+  <div class="s">V0.46 · NOV 29, 2026 · <a href="http://echeng.com" target="_blank" style="text-decoration:none">© ERIC CHENG</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" style="text-decoration:none" title="Creative Commons Attribution 4.0 International">CC BY 4.0</a></div>
 </header>
 <main>
   <div id="views">
@@ -306,7 +306,7 @@
         <li><code>units</code>: <code>m</code> (default) or <code>ft</code>.</li>
       </ul>
       <h2>How to run the calculation directly</h2>
-      <p>In the browser console on this page, <code>Optics.evaluate(toSetup())</code> returns the result for what is on screen, and <code>Optics.solve(toSetup(), true)</code> returns the solver's answer for the center and corners (<code>false</code> is center only). You can also copy the <code>Optics</code> script block into any JavaScript runtime, because it has no dependencies. <code>Optics.DEFAULTS</code> lists the fields of a setup and their defaults, which are not the page's defaults. In a setup, <code>N</code> is the f-number and not an index, focus is <code>focusMode:'scale'</code> with <code>focusDist</code> as the focus scale reading from the sensor (or <code>'under'</code> or <code>'top'</code> with <code>focusDist</code> as a subject's distance), and subject distances are from the center of the dome, so add the dome's radius to a distance from its front. <code>sensorW</code> and <code>sensorH</code> give a named camera's sensor size, <code>stopMin</code> and <code>stopMax</code> limit the solver to a lens's aperture range, and <code>fixedFocus</code> sets the distance of a fixed-focus camera.</p>
+      <p>In the browser console on this page, <code>Optics.evaluate(toSetup())</code> returns the result for what is on screen, and <code>Optics.solve(toSetup(), true)</code> returns the solver's answer for the center and corners (<code>false</code> is center only). <code>Optics.optimizeFocus(toSetup())</code> returns the best focus for the two subjects at the aperture on screen, and <code>Optics.optimizeFocus(toSetup(), true)</code> returns the focus with the deepest sharp zone, which puts topside infinity at the far sharp limit, or is the best focus for infinity in both halves when that would leave underwater infinity soft. The two Optimize focus buttons under Focus use them. You can also copy the <code>Optics</code> script block into any JavaScript runtime, because it has no dependencies. <code>Optics.DEFAULTS</code> lists the fields of a setup and their defaults, which are not the page's defaults. In a setup, <code>N</code> is the f-number and not an index, focus is <code>focusMode:'scale'</code> with <code>focusDist</code> as the focus scale reading from the sensor (or <code>'under'</code> or <code>'top'</code> with <code>focusDist</code> as a subject's distance), and subject distances are from the center of the dome, so add the dome's radius to a distance from its front. <code>sensorW</code> and <code>sensorH</code> give a named camera's sensor size, <code>stopMin</code> and <code>stopMax</code> limit the solver to a lens's aperture range, and <code>fixedFocus</code> sets the distance of a fixed-focus camera.</p>
       <p><code>evaluate()</code> returns, among other things: <code>points</code> (four objects with <code>label</code>, <code>D</code>, <code>defocus</code>, <code>blur</code>, <code>level</code>), <code>zone</code> (<code>F</code>, <code>tol</code>, <code>diff</code>, and <code>under</code> and <code>top</code>, each with <code>near</code>, <code>far</code>, <code>focus</code>), <code>coc</code> and <code>f</code> in mm, <code>N</code>, <code>fov</code> (an object with <code>d</code>, <code>h</code>, and <code>v</code> in degrees), <code>corner</code> in radians, and <code>vInf</code> in meters from the center of the dome. <code>solve()</code> returns <code>N</code> (null when no aperture passes), <code>best</code>, <code>F</code>, <code>scaleDist</code>, <code>under</code>, <code>top</code>, and <code>possible</code>.</p>
       <p>These values are for checking a copy of the code. The page defaults are <code>Optics.evaluate({ sensor:'ff', mp:45, lens:'fisheye', focal:15, N:16, domeIn:8, focusMode:'scale', focusDist:0.75, underSubject:0.1016 + 2, topSubject:0.1016 + 10 })</code>. With the page defaults (full frame, 15 mm fisheye, f/16, 8-inch thin hemisphere, ocean, focus scale at 0.75 m, underwater subject 2 m and topside subject 10 m from the dome): the CoC is 0.02884 mm, the lens sees underwater infinity 0.2997 m in front of the dome and the underwater subject 0.2496 m in front of it, the lens is focused at 1.5385 D, the tolerance is 2.0038 D per CoC, diffraction is 0.5465 CoC, and the total blur is 0.85 CoC for the underwater subject and 0.90 CoC for the topside subject. The solver returns f/13 with the focus scale at 0.779 m.</p>
       <h2>The model, step by step</h2>
@@ -556,6 +556,8 @@ const SECTIONS = [
       tip:'This is the underwater distance that the lens is focused at. It reads "past ∞" when the lens is focused farther than underwater infinity. That is normal for a split, because the best focus is usually between what the two halves need. If you set a distance here, the lens is refocused to it.' },
     { kind:'dist', key:'focusTop', label:'Focused at, topside', alias:'from dome', min:0.05, max:30, inf:true, dis:fixedFocus, get:() => focusRead('top'),
       tip:'This is the topside distance that the lens is focused at. If you set a distance here, the lens is refocused to it.' },
+    { kind:'btns', key:'optFocus', label:'Optimize focus', alias:'at this aperture', dis:fixedFocus, btns:[['focusSubj', 'For the subjects'], ['focusDepth', 'For most depth']],
+      tip:'Both buttons refocus the lens and leave the aperture alone. "For the subjects" sets the focus that gives the least blur for the underwater subject and the topside subject. "For most depth" sets the focus that keeps topside infinity sharp and reaches as close as it can from there, which is the hyperfocal setting. If that would leave underwater infinity soft at this aperture, it sets the focus that is best for infinity in both halves. The corners are counted when they can be made sharp, and otherwise only the center is.' },
   ]},
   { title:'Subjects', items:[
     { kind:'dist', key:'underSubject', label:'Underwater subject', alias:'from dome', min:0.05, max:30, inf:true,
@@ -617,6 +619,7 @@ function buildControls() {
     let body;
     if (d.kind === 'num') body = `<div class="row"><input type="range" ${name(d)} data-k="${d.key}" min="${d.min}" max="${d.max}" step="${d.step}"><input type="text" ${name(d)} data-k="${d.key}"></div>`;
     else if (d.kind === 'dist') body = `<div class="row"><input type="range" ${name(d)} data-k="${d.key}" min="0" max="${d.inf ? 1000 : 999}" step="1"><input type="text" ${name(d)} data-k="${d.key}"></div>`;
+    else if (d.kind === 'btns') body = `<div class="btnrow" style="margin:3px 0 0">${d.btns.map(([id, t]) => `<button class="btn" id="${id}">${t}</button>`).join('')}</div>`;
     else if (d.kind === 'chips') body = `<div class="row" role="group" ${name(d)} data-chips="${d.key}"></div>`;
     else if (d.kind === 'sel') body = `<div class="row"><select ${name(d)} data-k="${d.key}"></select></div>`;
     else return `<div class="ctl" data-ctl="${d.key}"><label><input type="checkbox" data-k="${d.key}"> ${esc(d.label)}</label>${q(d)}</div>`;
@@ -669,6 +672,7 @@ controls.addEventListener('click', e => {
   if (e.target.id === 'resetB') { Object.assign(S, DEFAULTS); update(); }
   if (e.target.id === 'solveB') applySolve(true);
   if (e.target.id === 'solveC') applySolve(false);
+  if (e.target.id === 'focusSubj' || e.target.id === 'focusDepth') { S.focusScale = fitDist(O.optimizeFocus(toSetup(), e.target.id === 'focusDepth').scaleDist, DEFS.focusScale); update(); }
 });
 
 function syncControls() {
@@ -678,6 +682,7 @@ function syncControls() {
     const box = controls.querySelector(`[data-ctl="${d.key}"]`), off = d.dis ? d.dis() : false;
     box.hidden = d.show ? !d.show() : false;
     const v = d.get ? d.get() : S[d.key];
+    if (d.kind === 'btns') { for (const b of box.querySelectorAll('.btn')) b.disabled = off; continue; }
     if (d.kind === 'chips') {
       box.querySelector('[data-chips]').innerHTML = d.opts().map(([val, name]) =>
         `<button class="chip${val === v ? ' on' : ''}" aria-pressed="${val === v}" data-v="${val}"${off ? ' disabled' : ''}>${esc(name)}</button>`).join('');

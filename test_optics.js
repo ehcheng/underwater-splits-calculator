@@ -243,4 +243,18 @@ near(O.resolve({ sensor: 'phone18', lens: 'fixed', N: 4 }).N, 4, 1e-12, 'and tak
 near(O.resolve({ sensor: 'phone18', lens: 'fixed', N: 8 }).N, 1.48, 1e-12, 'but not a setting it does not have');
 ok([1.48, 1.8, 2.8, 4].includes(O.solve({ sensor: 'phone18', lens: 'fixed', domeIn: 6, underSubject: 0.0762 + 1.2, topSubject: 0.0762 + 10 }).best.N), 'solver stays on the phone\'s aperture settings');
 
+// Optimize focus at the aperture the setup has.
+{
+  const d = { sensor: 'ff', mp: 45, lens: 'fisheye', focal: 15, N: 16, domeIn: 8, focusMode: 'scale', focusDist: 0.75, underSubject: 0.1016 + 2, topSubject: 0.1016 + 10 };
+  const at = (s, r) => O.evaluate({ ...s, focusDist: r.scaleDist });
+  const subj = at(d, O.optimizeFocus(d));
+  near(subj.points[0].blur, subj.points[2].blur, 1e-3, 'focus for the subjects: equal blur for both subjects');
+  ok(subj.points[0].blur < O.evaluate(d).points[2].blur, 'focus for the subjects: better than the default focus');
+  const deep = O.optimizeFocus(d, true), z = O.zone(O.resolve(d), deep.F);
+  near(z.farD, 0, 1e-6, 'focus for depth: topside infinity is at the far sharp limit');
+  ok(z.nearD > 1 / O.resolve(d).vInf, 'focus for depth: underwater infinity is inside the zone at f/16');
+  const wide = { ...d, N: 5.6 }, w = O.optimizeFocus(wide, true), e = O.evaluate({ ...wide, focusDist: w.scaleDist, underSubject: Infinity, topSubject: Infinity });
+  near(e.points[0].blur, e.points[2].blur, 1e-3, 'focus for depth at f/5.6: infinity is equally blurred in both halves');
+  ok(O.solve(d, true, true).N === 16 || O.solve(d, true, true).best.N === 16, 'keepN tries only the aperture the setup has');
+}
 console.log('ok');

@@ -350,8 +350,9 @@ const STOPS = [1.4, 1.8, 2, 2.2, 2.5, 2.8, 3.2, 3.5, 4, 4.5, 5, 5.6, 6.3, 7.1, 8
  * `Ndefocus` and `Nexact` are the closed-form answers when every point has a limit of 1: the aperture depth of field
  * alone needs, and the smaller root of (Ndefocus/N)² + (N/limitN)² = 1 (null when there is none). They leave out the
  * close-focus factor on diffraction, so they sit a few percent below the search.
+ * With `keepN` the only aperture tried is the one the setup has, so the answer is the best focus at that aperture.
  */
-function solve(setup, corners = true) {
+function solve(setup, corners = true, keepN = false) {
   const m = resolve(setup), S = m.S;
   const pts = [0, ...(corners ? [m.corner] : [])].flatMap(t => [
     { medium: 'under', D: demand(m, 'under', S.underSubject, t) }, { medium: 'top', D: demand(m, 'top', S.topSubject, t) }]);
@@ -369,7 +370,7 @@ function solve(setup, corners = true) {
   const tcK = S.lens === 'fisheye' && S.tc ? 1.4 : 1;          // marked aperture differs from effective with a TC
   const fixedN = S.lens === 'fixed';
   const inRange = STOPS.filter(x => x >= (S.stopMin ?? 0) - 1e-9 && x <= (S.stopMax ?? Infinity) + 1e-9);
-  const stops = fixedN ? (m.sensor.fixed.stops ?? [m.N]) : inRange.length ? inRange : STOPS, eff = x => fixedN ? x : x * tcK;
+  const stops = keepN ? [fixedN ? m.N : S.N] : fixedN ? (m.sensor.fixed.stops ?? [m.N]) : inRange.length ? inRange : STOPS, eff = x => fixedN ? x : x * tcK;
   const tried = stops.map(x => { const F = bestF(eff(x), clamp(lo), clamp(hi)); return { x, F, score: score(F, eff(x)) }; });
   const pass = tried.find(t => t.score <= 1 + EPS) ?? null, bestT = tried.reduce((p, c) => c.score < p.score ? c : p);
   const pick = pass ?? bestT, F = pick.F, bl = blurs(F, eff(pick.x));
@@ -389,8 +390,29 @@ function solve(setup, corners = true) {
            limitedByLens: Math.abs(F - bestF(eff(pick.x), lo, hi)) > 1e-4 };
 }
 
+/**
+ * Best focus at the aperture the setup already has.
+ * With `depth` false it is the focus with the least blur for the two subjects (the solver, held to one aperture).
+ * With `depth` true it is the focus with the deepest sharp zone: topside infinity sits at the far sharp limit, which is
+ * the hyperfocal setting, so the zone reaches as close as it can. If that would leave underwater infinity outside the
+ * zone, the focus is the one that is best for infinity in both halves.
+ * The corners are counted when they can pass, and otherwise only the center is.
+ */
+function optimizeFocus(setup, depth = false) {
+  const s = depth ? { ...setup, underSubject: Infinity, topSubject: Infinity, favor: 'none' } : setup;
+  const all = solve(s, true, true), r = all.possible ? all : solve(s, false, true);
+  const m = resolve(setup), [Fmin, Fmax] = focusRange(m), clamp = F => Math.min(Math.max(F, Fmin), Fmax);
+  let F = r.F;
+  if (depth) {
+    let h = 0;                                                 // the half-width depends a little on the focus, so iterate F = half(F)
+    for (let i = 0; i < 20 && h != null; i++) h = zone(m, clamp(h)).half(1);
+    F = Math.max(F, clamp(h ?? 0));
+  }
+  return { F, scaleDist: zone(m, F).scaleDist };
+}
+
 return { WATER_INDEX, DOME_INDEX, SENSORS, PROJECTIONS, domeImage, domeObject, DEFAULTS, STOPS, IN, diag, cropFactor, virtualDistance, realDistance,
   focalFromEquiv, rectFov, fisheyeFov, fisheyeFocalFromFov, fisheyeCoverage, circleOfConfusion, viewingFraction, dofTolerance, diffraction, totalBlur,
-  resolve, demand, fieldAngle, focusRange, bellows, zone, evaluate, solve };
+  resolve, demand, fieldAngle, focusRange, bellows, zone, evaluate, solve, optimizeFocus };
 })();
 if (typeof module !== 'undefined') module.exports = Optics;
