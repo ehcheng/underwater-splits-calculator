@@ -207,7 +207,7 @@
 <body data-tab="views">
 <header>
   <div class="t"><span>Underwater splits</span><span class="dot"> · </span><span class="sub">Dome port depth of field</span></div>
-  <div class="s">V0.50 · NOV 29, 2026 · <a href="http://echeng.com" target="_blank" style="text-decoration:none">© ERIC CHENG</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" style="text-decoration:none" title="Creative Commons Attribution 4.0 International">CC BY 4.0</a></div>
+  <div class="s">V0.51 · NOV 29, 2026 · <a href="http://echeng.com" target="_blank" style="text-decoration:none">© ERIC CHENG</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" style="text-decoration:none" title="Creative Commons Attribution 4.0 International">CC BY 4.0</a></div>
 </header>
 <main>
   <div id="views">
@@ -1154,19 +1154,19 @@ function renderOptimal(e) {
   const subjects = `subjects at ${fmtDist(S.underSubject)} underwater and ${fmtDist(S.topSubject)} topside`;
   const where = a.corners ? ', at the center and the corners of the frame.' : ' at the center of the frame. No aperture does the same for the corners.';
   const left = `It is the closest, with a blur of ${bx(a.under)}× the circle of confusion underwater and ${bx(a.top)}× topside.`;
-  const ta = one ? (a.possible ? `This camera has one aperture, and this focus gets ${goal} for ${subjects}${where}` : `This camera has one aperture and cannot get ${goal} for ${subjects}. ${left.replace('It is', 'This focus is')}`)
+  const ta = one ? (a.possible ? `This camera has one aperture. With this focus, it gets ${goal} for ${subjects}${where}` : `This camera has one aperture and cannot get ${goal} for ${subjects}. ${left.replace('It is', 'This focus is')}`)
     : a.possible ? `f/${a.N} is the widest aperture that gets ${goal} for ${subjects}${where}` + (a.focusLimited ? ' The lens cannot focus where the best answer needs it to, so this is a smaller aperture than it would otherwise be.' : '')
     : `No aperture gets ${goal} for ${subjects}. ${left.replace('It is', `f/${a.N} is`)}` + (a.focusLimited ? ' It would be possible if the lens could focus where this needs it to.' : '');
   const warn = !S.diffOn && !one && a.diffraction.ratio >= 0.5 ? ` <span class="warn">Diffraction is not counted, and at this aperture it alone blurs by ${a.diffraction.ratio.toFixed(2)}× the circle of confusion.</span>` : '';
   const z = b.zone, last = b.N === Math.max(...O.STOPS.filter(x => x <= (setup.stopMax ?? Infinity) + 1e-9));
   const depth = `${fmtRange(front(z.under.near), front(z.under.far), CAP.under)} underwater and ${fmtRange(front(z.top.near), front(z.top.far), CAP.top)} topside`;
-  const tb = z.empty ? `Nothing is sharp at any aperture with this sharpness standard, and ${one ? 'this focus' : 'f/' + b.N} has the least blur.`
-    : (one ? 'This camera has one aperture, and this focus' : `f/${b.N} with this focus`) + ` has the deepest sharp zone, which is ${depth}.`
-      + (one ? '' : !S.diffOn ? ' Diffraction is not counted, so this is the smallest aperture the lens has.' : last ? '' : ' Smaller apertures add diffraction blur, and the sharp zone gets shallower.');
+  const tb = z.empty ? `Nothing is sharp at any aperture with this sharpness standard. ${one ? 'This focus' : 'f/' + b.N} has the least blur.`
+    : (one ? 'With this camera\'s one aperture, the sharp zone is deepest with this focus' : `The sharp zone is deepest at f/${b.N} with this focus`) + ` (${depth}).`
+      + (one ? '' : !S.diffOn ? ' Diffraction is not counted, so this is the smallest aperture the lens has.' : last ? '' : ' At smaller apertures, diffraction blur makes it shallower.');
   const cur = [one ? '' : 'f/' + curN, fixedFocus() ? '' : 'the focus scale at ' + fmtCap(S.focusScale, CAP.scale)].filter(Boolean).join(' with ');
   const what = { subj:'for your subjects', depth:'for the most depth' }, match = same(a) ? 'subj' : same(b) ? 'depth' : null;
-  const head = AUTO !== 'off' ? `The page is set to the optimal settings ${what[AUTO]}, and views A to D below show them. They update when you change the camera, lens, dome, or subjects. If you set the aperture or the focus yourself, the page keeps your settings and compares them with these.`
-    : `Views A to D below show your own settings, which are ${cur}. ` + (match ? `They match the optimal settings ${what[match]}.` : 'They do not match the optimal settings.') + ' The Use buttons set the page back to optimal.';
+  const head = AUTO !== 'off' ? `Views A to D below show the optimal settings ${what[AUTO]}. These update when you change the camera, lens, dome, or subjects. If you set the aperture or focus yourself, the views show your settings instead.`
+    : `Views A to D below show your own settings (${cur}), which ` + (match ? `match the optimal settings ${what[match]}.` : 'do not match the optimal settings.') + ' Tap "Use this" to go back to optimal.';
   optimal.innerHTML = `<div class="oh"><b>Optimal settings</b><span${AUTO === 'off' && !match ? ' class="off"' : ''}>${esc(head)}</span></div>`
     + `<div class="oc">${card('subj', 'FOR YOUR SUBJECTS', a, !a.possible, esc(ta) + warn)}${card('depth', 'FOR THE MOST DEPTH', b, z.empty, esc(tb))}</div>`;
 }
