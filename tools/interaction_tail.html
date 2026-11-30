@@ -22,11 +22,11 @@ try {
     set('focusScale','0.42 m'); const back=tx('focusUnder').value;
     if (start!=='past ∞'||Math.abs(u-1)>1e-3||Math.abs(t-5)>1e-3||past!=='past ∞'||back==='past ∞') throw new Error('focus readings '+[start,u,t,past,back]);
     out.push('focus3 '+start+' | under 1 m -> scale '+s1.toFixed(3)+' | top 5 m -> under '+past+' | scale 0.42 -> under '+back+' top '+tx('focusTop').value); }
-  resetB.click(); pick('cam','gopro'); out.push('gopro '+tiles()+' dis '+solveB.disabled+' lens '+S.lens+' dome '+S.dome+' '+S.domeIn+' opts '+document.querySelector('select[data-k="dome"]').options.length);
+  resetB.click(); pick('cam','gopro'); out.push('gopro '+tiles()+' dis '+' lens '+S.lens+' dome '+S.dome+' '+S.domeIn+' opts '+document.querySelector('select[data-k="dome"]').options.length);
   const sel=document.querySelector('select[data-k="projection"]'); out.push('projShown '+!sel.closest('.ctl').hidden);
   sel.value='stereographic'; sel.dispatchEvent(new Event('input',{bubbles:true})); out.push('stereo '+tiles());
   const ss=document.querySelector('select[data-k="sensor"]'); ss.value='ff'; ss.dispatchEvent(new Event('input',{bubbles:true})); out.push('back lens '+S.lens+' mfd '+S.mfd);
-  resetB.click(); click('[data-chips="favor"] [data-v="under"]'); solveB.click(); out.push('favU f/'+Optics.STOPS[S.stop]+' '+tiles());
+  resetB.click(); click('[data-chips="favor"] [data-v="under"]'); out.push('favU f/'+Optics.STOPS[S.stop]+' '+tiles());
   resetB.click(); click('[data-chips="cocMode"] [data-v="view"]'); click('[data-chips="viewPreset"] [data-v="Theater"]'); out.push('theater '+(Optics.evaluate(toSetup()).coc*1000).toFixed(1));
   resetB.click();
   const tx=document.querySelector('input[type=text][data-k="stop"]'); tx.value='abc'; tx.dispatchEvent(new Event('change',{bubbles:true})); out.push('badstop f/'+Optics.STOPS[S.stop]+' "'+tx.value+'"');
@@ -46,8 +46,16 @@ try {
   { const dn=()=>[...document.querySelectorAll('.dn')].map(e=>e.textContent); if (dn().length!==4||!dn().every(t=>t.includes('is counted'))) throw new Error('dn '+dn()[0]);
     setKey('diffOn',false); if (!dn().every(t=>t.includes('is not counted'))) throw new Error('dn off'); setKey('diffOn',true); }
   // Optimize focus: both buttons move the focus and leave the aperture alone.
-  { click('#resetB'); const st=S.stop; click('#focusSubj'); const a=S.focusScale; click('#focusDepth'); const b=S.focusScale;
+  { click('#resetB'); setKey('stop',O.STOPS.indexOf(16)); const st=S.stop; click('#focusSubj'); const a=S.focusScale; click('#focusDepth'); const b=S.focusScale;
     if (S.stop!==st || !(a>0.76&&a<0.80) || !(b<a) ) throw new Error('optimize focus '+a+' '+b); out.push('focus '+a.toFixed(3)+' '+b.toFixed(3)+' '+tiles()); click('#resetB'); }
+  // Optimal settings box: two answers, each applied by its Use button, after which it says it is in use.
+  { click('#resetB'); const use=k=>optimal.querySelector('[data-use='+k+']'), txt=()=>optimal.textContent, N=()=>O.STOPS[S.stop];
+    if (AUTO!=='subj'||use('subj')||!use('depth')||N()!==13||!txt().includes('f/20')) throw new Error('optimal '+N()+txt().slice(0,200));
+    use('depth').click(); if (N()!==20||use('depth')||!use('subj')) throw new Error('optimal depth '+N());
+    use('subj').click(); setKey('underSubject',0.5); if (AUTO!=='subj'||N()!==O.optimize(toSetup()).N||N()===13) throw new Error('optimal follow '+N());
+    setKey('stop',O.STOPS.indexOf(8)); if (AUTO!=='off'||N()!==8||!use('subj')||!use('depth')||!txt().includes('do not match')) throw new Error('optimal manual '+txt().slice(0,200));
+    use('subj').click(); if (AUTO!=='subj'||N()===8) throw new Error('optimal back');
+    setKey('sensor','gopro'); out.push('optimal '+optimal.style.display+' '+S.lens); click('#resetB'); }
   out.push('labels '+[...controls.querySelectorAll('input:not([type=checkbox]),select')].every(el=>el.getAttribute('aria-label')));
 } catch(e){ out.push('EXC '+e.message+' '+(e.stack||'').split('\n')[1]); }
 document.title=out.join(' | ');

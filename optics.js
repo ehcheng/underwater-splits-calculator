@@ -369,8 +369,7 @@ function solve(setup, corners = true, keepN = false) {
   };
   const tcK = S.lens === 'fisheye' && S.tc ? 1.4 : 1;          // marked aperture differs from effective with a TC
   const fixedN = S.lens === 'fixed';
-  const inRange = STOPS.filter(x => x >= (S.stopMin ?? 0) - 1e-9 && x <= (S.stopMax ?? Infinity) + 1e-9);
-  const stops = keepN ? [fixedN ? m.N : S.N] : fixedN ? (m.sensor.fixed.stops ?? [m.N]) : inRange.length ? inRange : STOPS, eff = x => fixedN ? x : x * tcK;
+  const stops = keepN ? [fixedN ? m.N : S.N] : stopList(m), eff = x => fixedN ? x : x * tcK;
   const tried = stops.map(x => { const F = bestF(eff(x), clamp(lo), clamp(hi)); return { x, F, score: score(F, eff(x)) }; });
   const pass = tried.find(t => t.score <= 1 + EPS) ?? null, bestT = tried.reduce((p, c) => c.score < p.score ? c : p);
   const pick = pass ?? bestT, F = pick.F, bl = blurs(F, eff(pick.x));
@@ -388,6 +387,14 @@ function solve(setup, corners = true, keepN = false) {
            scaleDist: scale > 1e-9 ? 1 / scale + m.offset : Infinity,
            focusUnder: domeObject(F > 0 ? 1 / F : Infinity, m.dome, m.n), focusTop: domeObject(F > 0 ? 1 / F : Infinity, m.dome, 1),
            limitedByLens: Math.abs(F - bestF(eff(pick.x), lo, hi)) > 1e-4 };
+}
+
+/** The marked apertures a setup can be set to: a built-in lens's own settings, or the marked stops inside a named lens's range. */
+function stopList(m) {
+  const S = m.S;
+  if (S.lens === 'fixed') return m.sensor.fixed.stops ?? [m.N];
+  const inRange = STOPS.filter(x => x >= (S.stopMin ?? 0) - 1e-9 && x <= (S.stopMax ?? Infinity) + 1e-9);
+  return inRange.length ? inRange : STOPS;
 }
 
 /**
@@ -411,8 +418,30 @@ function optimizeFocus(setup, depth = false) {
   return { F, scaleDist: zone(m, F).scaleDist };
 }
 
+/**
+ * Best aperture and focus together.
+ * With `depth` false it is the solver's answer for the two subjects, with the corners counted when an aperture passes with
+ * them and otherwise the center only. `N` is the widest aperture that passes, or the closest one when none does.
+ * With `depth` true it is the marked aperture whose sharp zone is the widest in diopters, focused by `optimizeFocus(…, true)`.
+ * Stopping down widens the zone until diffraction narrows it again (the half-width goes as N·√(1 − (N/limit)²), which peaks
+ * at 0.71 of the aperture where diffraction alone reaches the sharp limit). With diffraction off it is the smallest aperture.
+ */
+function optimize(setup, depth = false) {
+  if (!depth) {
+    const all = solve(setup, true), r = all.possible ? all : solve(setup, false), pick = r.possible ? r : all;
+    return { N: pick.N ?? pick.best.N, F: pick.F, scaleDist: pick.scaleDist, possible: pick.possible, corners: all.possible, under: pick.under, top: pick.top, diffraction: pick.diffraction,
+             focusLimited: pick.possible ? pick.Nfree !== pick.N : pick.Nfree != null };   // the lens's focus range cost an aperture, or the answer
+  }
+  let best = null;
+  for (const N of stopList(resolve(setup))) {
+    const s = { ...setup, N }, F = optimizeFocus(s, true).F, z = zone(resolve(s), F), score = z.half(1) ?? -z.diff;
+    if (!best || score > best.score + EPS) best = { N, F, scaleDist: z.scaleDist, zone: z, score };
+  }
+  return best;
+}
+
 return { WATER_INDEX, DOME_INDEX, SENSORS, PROJECTIONS, domeImage, domeObject, DEFAULTS, STOPS, IN, diag, cropFactor, virtualDistance, realDistance,
   focalFromEquiv, rectFov, fisheyeFov, fisheyeFocalFromFov, fisheyeCoverage, circleOfConfusion, viewingFraction, dofTolerance, diffraction, totalBlur,
-  resolve, demand, fieldAngle, focusRange, bellows, zone, evaluate, solve, optimizeFocus };
+  resolve, demand, fieldAngle, focusRange, bellows, zone, evaluate, solve, optimizeFocus, optimize };
 })();
 if (typeof module !== 'undefined') module.exports = Optics;

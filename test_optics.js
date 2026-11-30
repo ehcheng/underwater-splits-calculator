@@ -257,4 +257,17 @@ ok([1.48, 1.8, 2.8, 4].includes(O.solve({ sensor: 'phone18', lens: 'fixed', dome
   near(e.points[0].blur, e.points[2].blur, 1e-3, 'focus for depth at f/5.6: infinity is equally blurred in both halves');
   ok(O.solve(d, true, true).N === 16 || O.solve(d, true, true).best.N === 16, 'keepN tries only the aperture the setup has');
 }
+// Best aperture and focus together.
+{
+  const d = { sensor: 'ff', mp: 45, lens: 'fisheye', focal: 15, N: 16, domeIn: 8, focusMode: 'scale', focusDist: 0.75, underSubject: 0.1016 + 2, topSubject: 0.1016 + 10 };
+  const subj = O.optimize(d), sol = O.solve(d, true);
+  ok(subj.N === sol.N && subj.possible && subj.corners, 'optimize for the subjects is the solver with corners when that passes');
+  near(subj.scaleDist, sol.scaleDist, 1e-9, 'optimize for the subjects: the solver\'s focus');
+  const deep = O.optimize(d, true), half = N => { const s = { ...d, N }; return O.zone(O.resolve(s), O.optimizeFocus(s, true).F).half(1) ?? -1; };
+  ok(O.STOPS.every(N => half(N) <= half(deep.N) + 1e-6), 'optimize for depth: no marked aperture has a wider sharp zone');
+  const lim = O.diffraction(1, O.resolve(d).coc).limitN;
+  ok(deep.N > lim * 0.55 && deep.N < lim * 0.9, 'optimize for depth: near 0.71 of the diffraction limit');
+  ok(O.optimize({ ...d, diffOn: false, stopMax: 22 }, true).N === 22, 'optimize for depth without diffraction: the smallest aperture of the lens');
+  ok([1.48, 1.8, 2.8, 4].includes(O.optimize({ sensor: 'phone18', lens: 'fixed', domeIn: 6, underSubject: 1.3, topSubject: 10 }, true).N), 'optimize for depth stays on the phone\'s aperture settings');
+}
 console.log('ok');

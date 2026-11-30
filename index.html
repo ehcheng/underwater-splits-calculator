@@ -79,6 +79,21 @@
   #setupbar span { font:10px var(--mono); letter-spacing:.14em; color:var(--faint); white-space:nowrap; }
   #setupbar b { font:500 13.5px/1.35 var(--sans); }
   .tile .q { vertical-align:1px; margin-left:4px; letter-spacing:0; }
+  /* Best settings for the rig, above view A. The views show the current settings, and this box says so. */
+  #optimal { border:1.5px solid var(--line); background:var(--panel); padding:7px 12px 10px; }
+  #optimal .oh { display:flex; flex-wrap:wrap; gap:2px 14px; align-items:baseline; }
+  #optimal .oh b { font:700 10.5px var(--mono); letter-spacing:.18em; text-transform:uppercase; color:var(--line); }
+  #optimal .oh span { font-size:12.5px; color:var(--dim); } #optimal .oh span.off { color:var(--warn); }
+  #optimal .oc { display:grid; grid-template-columns:1fr 1fr; gap:10px 18px; margin-top:8px; }
+  .opt { border:1.5px solid #b9c0c4; border-left:6px solid #9aa3aa; padding:6px 10px 8px 10px; display:grid; grid-template-columns:1fr auto; gap:1px 10px; align-items:center; align-content:start; }
+  /* The answer the page is set to is filled and outlined in green, with a solid badge. The other one is plain, with a button. */
+  .opt.on { border-color:var(--scr); background:#2f7d461c; } .opt.bad { border-color:var(--warn); } .opt.on.bad { background:#b0442f14; }
+  .opt > span { font:10px var(--mono); letter-spacing:.16em; color:var(--dim); }
+  .opt > b { font:700 17px var(--mono); letter-spacing:.04em; color:var(--line); grid-column:1; }
+  .opt > .btn, .opt > i { grid-column:2; grid-row:1 / 3; width:auto; white-space:nowrap; }
+  .opt > i { font:700 11px var(--mono); font-style:normal; letter-spacing:.14em; color:var(--panel); background:var(--scr); padding:6px 10px; } .opt.bad > i { background:var(--warn); }
+  .opt > .btn { background:var(--panel); }
+  .opt > p { grid-column:1 / 3; margin:4px 0 0; font-size:12.5px; line-height:1.4; color:var(--dim); }
   #tabs { display:none; }
   svg { display:block; width:100%; height:auto; }
   #va { touch-action:pan-y; }
@@ -167,11 +182,12 @@
     #strip { position:sticky; top:0; z-index:5; background:var(--paper); padding:6px 0; margin:-6px 0; gap:6px; flex-wrap:nowrap; }
     #topbar { display:contents; } #setupbar { min-width:0; gap:8px 0; }
     #legend > summary { padding:9px 4px; }
+    #optimal .oc { grid-template-columns:1fr; } .opt > .btn { height:44px; padding:0 16px; } .opt > p { font-size:14px; }
     #tabs { display:flex; position:fixed; left:0; right:0; bottom:0; z-index:6; background:var(--paper); border-top:2px solid var(--line); padding-bottom:env(safe-area-inset-bottom); }
     #tabs .btn { border:0; height:44px; padding:0 4px; font-size:14px; } #tabs .btn + .btn { border-left:1px solid var(--line); }
     #tabs .btn.on { background:var(--line); color:var(--paper); }
     main { padding-bottom:calc(60px + env(safe-area-inset-bottom)); }
-    body[data-tab=views] #rail, body[data-tab=controls] :is(#legend, .fig, #setupbar, #metrics), body[data-tab=metrics] :is(#legend, .fig, #controls) { display:none; }
+    body[data-tab=views] #rail, body[data-tab=controls] :is(#legend, #optimal, .fig, #setupbar, #metrics), body[data-tab=metrics] :is(#legend, #optimal, .fig, #controls) { display:none; }
     .tile { flex:1; min-width:0; padding:4px 8px 5px; }
     .tile span { font-size:9px; letter-spacing:.04em; white-space:nowrap; } .tile b { font-size:15px; }
     #rail { order:2; } #aboutcard { order:3; } #agentcard { order:4; }
@@ -191,12 +207,13 @@
 <body data-tab="views">
 <header>
   <div class="t"><span>Underwater splits</span><span class="dot"> · </span><span class="sub">Dome port depth of field</span></div>
-  <div class="s">V0.46 · NOV 29, 2026 · <a href="http://echeng.com" target="_blank" style="text-decoration:none">© ERIC CHENG</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" style="text-decoration:none" title="Creative Commons Attribution 4.0 International">CC BY 4.0</a></div>
+  <div class="s">V0.50 · NOV 29, 2026 · <a href="http://echeng.com" target="_blank" style="text-decoration:none">© ERIC CHENG</a> · <a rel="license" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" style="text-decoration:none" title="Creative Commons Attribution 4.0 International">CC BY 4.0</a></div>
 </header>
 <main>
   <div id="views">
     <div id="topbar" class="wide"><div id="strip"></div><div id="setupbar"></div></div>
     <details id="legend" class="wide"><summary>Blur scale <span>sharper</span><i id="lgmini"></i><span>softer</span></summary><svg id="lg" viewBox="0 0 900 58"></svg></details>
+    <section id="optimal" class="wide"></section>
     <section class="fig wide hero">
       <div class="figh"><b>A</b> Sharp zones along the center and corners <span class="tag">Start here</span></div>
       <p class="figc">Each row is one direction out from the camera (toward the center of the frame or toward a corner), and distances are measured from the front of the dome. Color shows blur, and the outlined box is the sharp zone. You can drag a dot to move a subject, or a focus mark to refocus.</p>
@@ -230,7 +247,7 @@
     <div id="plain">
       <p>Splits (photographs taken with the camera half in the water) are hard to get sharp both above and below the surface. The reason is the dome, which is the curved window in front of the lens. Underwater, a large dome bends light so that everything below the surface looks very close to the camera, within about half a meter (20 inches), even when it is far away. Above the surface the dome changes nothing, so a boat that is 10 m (33 ft) away looks 10 m away.</p>
       <p>A lens can only be focused at one distance, so in a split it has to keep something very close and something far away sharp in the same picture. A bigger dome, a wider lens, and a smaller lens opening all help. A bigger dome makes the underwater half look farther away, which is closer to where the topside half is. A wider lens keeps a deeper range of distances sharp, and a fisheye lens also stays sharp into the corners of the picture behind a dome, where other wide lenses get soft. A smaller lens opening (a higher f-number, such as f/16) keeps a deeper range sharp too, but a very small opening makes the whole picture a little softer, so there is a limit to how far it helps.</p>
-      <p>To use this page, choose your camera, lens, and dome under Rig, and set how far away your underwater subject and your topside subject are under Subjects. The boxes at the top labeled Center and Corners say whether those parts of the picture will be sharp, OK, or soft, and View A shows which distances are sharp above and below the surface. The two Solve buttons find the largest lens opening and the focus distance that keep both halves sharp. Every number here is calculated and none of them come from test photographs, so check the results against your own pictures.</p>
+      <p>To use this page, choose your camera, lens, and dome under Rig, and set how far away your underwater subject and your topside subject are under Subjects. The boxes at the top labeled Center and Corners say whether those parts of the picture will be sharp, OK, or soft, and View A shows which distances are sharp above and below the surface. The Optimal settings box above View A gives the largest lens opening and the focus distance that keep both halves sharp, and the page starts on those settings. Every number here is calculated and none of them come from test photographs, so check the results against your own pictures.</p>
     </div>
     <div class="more"><div class="subh">In more detail</div></div>
     <div id="about">
@@ -292,6 +309,7 @@
         <li><code>equiv</code>: rectilinear focal length as a 35 mm equivalent, 10 to 60, default 16.</li>
         <li><code>focal</code>: fisheye focal length in mm on the chosen sensor, 3.5 to 17, default 15. <code>tc=1</code> adds a 1.4x teleconverter.</li>
         <li><code>projection</code>: <code>equisolid</code> (default), <code>equidistant</code>, <code>stereographic</code>. For the GoPro the default is <code>gopro</code>, which is that lens's own projection and is offered only for that camera. For the DJI the default is <code>stereographic</code>.</li>
+        <li><code>auto</code>: <code>subj</code> (default), <code>depth</code>, or <code>off</code>. With <code>subj</code> or <code>depth</code> the page sets the aperture and the focus to the optimal settings for the subjects or for the most depth, and <code>stop</code>, <code>fixedN</code>, and <code>focusScale</code> in the link are ignored. With <code>off</code> the page uses the link's values. A link that gives <code>stop</code>, <code>fixedN</code>, or <code>focusScale</code> and no <code>auto</code> is read as <code>off</code>.</li>
         <li><code>stop</code>: an index, starting at 0, into this list of f-numbers: 1.4, 1.8, 2, 2.2, 2.5, 2.8, 3.2, 3.5, 4, 4.5, 5, 5.6, 6.3, 7.1, 8, 9, 10, 11, 13, 14, 16, 18, 20, 22, 25, 29, 32. The default is 20, which is f/16.</li>
         <li><code>diopter</code>: 0, 1, 2, or 4.</li>
         <li><code>mfd</code>: the lens's minimum focus distance from the sensor, 0.02 to 1, default 0.25.</li>
@@ -306,9 +324,9 @@
         <li><code>units</code>: <code>m</code> (default) or <code>ft</code>.</li>
       </ul>
       <h2>How to run the calculation directly</h2>
-      <p>In the browser console on this page, <code>Optics.evaluate(toSetup())</code> returns the result for what is on screen, and <code>Optics.solve(toSetup(), true)</code> returns the solver's answer for the center and corners (<code>false</code> is center only). <code>Optics.optimizeFocus(toSetup())</code> returns the best focus for the two subjects at the aperture on screen, and <code>Optics.optimizeFocus(toSetup(), true)</code> returns the focus with the deepest sharp zone, which puts topside infinity at the far sharp limit, or is the best focus for infinity in both halves when that would leave underwater infinity soft. The two Optimize focus buttons under Focus use them. You can also copy the <code>Optics</code> script block into any JavaScript runtime, because it has no dependencies. <code>Optics.DEFAULTS</code> lists the fields of a setup and their defaults, which are not the page's defaults. In a setup, <code>N</code> is the f-number and not an index, focus is <code>focusMode:'scale'</code> with <code>focusDist</code> as the focus scale reading from the sensor (or <code>'under'</code> or <code>'top'</code> with <code>focusDist</code> as a subject's distance), and subject distances are from the center of the dome, so add the dome's radius to a distance from its front. <code>sensorW</code> and <code>sensorH</code> give a named camera's sensor size, <code>stopMin</code> and <code>stopMax</code> limit the solver to a lens's aperture range, and <code>fixedFocus</code> sets the distance of a fixed-focus camera.</p>
+      <p>In the browser console on this page, <code>Optics.evaluate(toSetup())</code> returns the result for what is on screen, and <code>Optics.solve(toSetup(), true)</code> returns the solver's answer for the center and corners (<code>false</code> is center only). <code>Optics.optimizeFocus(toSetup())</code> returns the best focus for the two subjects at the aperture on screen, and <code>Optics.optimizeFocus(toSetup(), true)</code> returns the focus with the deepest sharp zone, which puts topside infinity at the far sharp limit, or is the best focus for infinity in both halves when that would leave underwater infinity soft. The two Optimize focus buttons under Focus use them. <code>Optics.optimize(toSetup())</code> returns the best aperture and focus together for the two subjects (the solver with the corners when an aperture passes with them, and otherwise for the center), and <code>Optics.optimize(toSetup(), true)</code> returns the marked aperture with the widest sharp zone in diopters, focused for the most depth. The Optimal settings box above view A shows both. You can also copy the <code>Optics</code> script block into any JavaScript runtime, because it has no dependencies. <code>Optics.DEFAULTS</code> lists the fields of a setup and their defaults, which are not the page's defaults. In a setup, <code>N</code> is the f-number and not an index, focus is <code>focusMode:'scale'</code> with <code>focusDist</code> as the focus scale reading from the sensor (or <code>'under'</code> or <code>'top'</code> with <code>focusDist</code> as a subject's distance), and subject distances are from the center of the dome, so add the dome's radius to a distance from its front. <code>sensorW</code> and <code>sensorH</code> give a named camera's sensor size, <code>stopMin</code> and <code>stopMax</code> limit the solver to a lens's aperture range, and <code>fixedFocus</code> sets the distance of a fixed-focus camera.</p>
       <p><code>evaluate()</code> returns, among other things: <code>points</code> (four objects with <code>label</code>, <code>D</code>, <code>defocus</code>, <code>blur</code>, <code>level</code>), <code>zone</code> (<code>F</code>, <code>tol</code>, <code>diff</code>, and <code>under</code> and <code>top</code>, each with <code>near</code>, <code>far</code>, <code>focus</code>), <code>coc</code> and <code>f</code> in mm, <code>N</code>, <code>fov</code> (an object with <code>d</code>, <code>h</code>, and <code>v</code> in degrees), <code>corner</code> in radians, and <code>vInf</code> in meters from the center of the dome. <code>solve()</code> returns <code>N</code> (null when no aperture passes), <code>best</code>, <code>F</code>, <code>scaleDist</code>, <code>under</code>, <code>top</code>, and <code>possible</code>.</p>
-      <p>These values are for checking a copy of the code. The page defaults are <code>Optics.evaluate({ sensor:'ff', mp:45, lens:'fisheye', focal:15, N:16, domeIn:8, focusMode:'scale', focusDist:0.75, underSubject:0.1016 + 2, topSubject:0.1016 + 10 })</code>. With the page defaults (full frame, 15 mm fisheye, f/16, 8-inch thin hemisphere, ocean, focus scale at 0.75 m, underwater subject 2 m and topside subject 10 m from the dome): the CoC is 0.02884 mm, the lens sees underwater infinity 0.2997 m in front of the dome and the underwater subject 0.2496 m in front of it, the lens is focused at 1.5385 D, the tolerance is 2.0038 D per CoC, diffraction is 0.5465 CoC, and the total blur is 0.85 CoC for the underwater subject and 0.90 CoC for the topside subject. The solver returns f/13 with the focus scale at 0.779 m.</p>
+      <p>These values are for checking a copy of the code. The page opens on the optimal settings for the subjects, which are f/13 with the focus scale at 0.779 m. The page with <code>auto=off</code> and no other parameter is at f/16 with the focus scale at 0.75 m, which is <code>Optics.evaluate({ sensor:'ff', mp:45, lens:'fisheye', focal:15, N:16, domeIn:8, focusMode:'scale', focusDist:0.75, underSubject:0.1016 + 2, topSubject:0.1016 + 10 })</code>. With those settings (full frame, 15 mm fisheye, f/16, 8-inch thin hemisphere, ocean, focus scale at 0.75 m, underwater subject 2 m and topside subject 10 m from the dome): the CoC is 0.02884 mm, the lens sees underwater infinity 0.2997 m in front of the dome and the underwater subject 0.2496 m in front of it, the lens is focused at 1.5385 D, the tolerance is 2.0038 D per CoC, diffraction is 0.5465 CoC, and the total blur is 0.85 CoC for the underwater subject and 0.90 CoC for the topside subject. The solver returns f/13 with the focus scale at 0.779 m.</p>
       <h2>The model, step by step</h2>
       <ol>
         <li>Dome. The dome is a section of a sphere with outer radius R (half the diameter for a hemisphere), wall thickness t, and wall index 1.491 (acrylic) or 1.517 (glass). The water index n is 1.339 (ocean) or 1.333 (fresh). Each surface refracts paraxially: n1/u + n2/s = (n2 − n1)/r. With t = 0 and an object u meters in front of the dome underwater, the virtual image is s meters in front of the dome, where 1/s = (n − 1)/R + n/u. Underwater infinity is at R/(n − 1). In air, a dome with t = 0 does nothing. See <code>domeImage</code> and its inverse <code>domeObject</code>.</li>
@@ -377,6 +395,9 @@ const DEFAULTS = { cam:'custom', lensId:'custom', dome:'typ-fisheye', sensor:'ff
   diopter:0, mfd:0.25, domeIn:8, hemi:true, radiusIn:5, wallMm:0, material:'acrylic', water:'ocean',
   focusScale:0.75, underSubject:2, topSubject:10, favor:'none', okLevel:1.5, cocMode:'classic', viewPx:4406, viewIn:27, viewDist:0.6, acuity:1, diffOn:true, diffMode:'mtf', pupilMm:null, fixedN:null, units:'m' };
 const S = { ...DEFAULTS };
+// Which optimal settings the aperture and focus follow: 'subj' (for the subjects), 'depth' (for the most depth), or 'off'
+// once the reader sets the aperture or the focus by hand. It is kept out of S because no control sets it.
+let AUTO = 'subj';
 
 const radiusM = () => (S.hemi ? S.domeIn / 2 : S.radiusIn) * O.IN;
 const builtIn = () => S.lens === 'fixed' ? sensorOf(S.sensor).fixed : null;
@@ -625,7 +646,7 @@ function buildControls() {
     else return `<div class="ctl" data-ctl="${d.key}"><label><input type="checkbox" data-k="${d.key}"> ${esc(d.label)}</label>${q(d)}</div>`;
     return `<div class="ctl" data-ctl="${d.key}">${lab(d)}${body}</div>`;
   };
-  controls.innerHTML = `<div class="btnrow"><button class="btn" id="solveC" title="Find the widest aperture and the focus for the center of the frame">Solve center</button><button class="btn" id="solveB" title="Find the widest aperture and the focus for the center and the corners of the frame">Solve + corners</button><button class="btn" id="resetB" style="flex:0 0 70px">Reset</button></div>`
+  controls.innerHTML = `<div class="btnrow"><button class="btn" id="resetB" style="flex:0 0 70px">Reset</button></div>`
     + SECTIONS.map(s => s.details
       ? `<details class="sec"><summary class="sech">${s.title}</summary><div class="secb">${s.items.map(item).join('')}</div></details>`
       : `<div class="sec"><div class="sech">${s.title}</div><div class="secb">${s.items.map(item).join('')}</div></div>`).join('');
@@ -638,6 +659,7 @@ function setKey(k, v) {
   if (d.kind === 'num') { if (!isFinite(v)) return; v = snap(v, d); }
   for (const id in OWNS) if (OWNS[id].includes(k) && !(k === 'domeIn' && TYPICAL[S.dome])) S[id] = 'custom';   // a control that a named entry set was changed by hand (a typical dome keeps its diameter control)
   if (d.kind === 'dist') { if (Number.isNaN(v)) return; v = v === Infinity ? (d.inf ? Infinity : d.max) : Math.min(Math.max(v, d.min), d.max); }
+  if (['stop', 'fixedN', 'focusUnder', 'focusTop'].includes(k) || (k === 'focusScale' && !fixedFocus())) AUTO = 'off';   // set by hand, so stop following the optimal settings
   if (k === 'focusUnder' || k === 'focusTop') { if (!fixedFocus()) S.focusScale = focusFor(k === 'focusUnder' ? 'under' : 'top', v); return update(); }   // a reading of the focus: setting it refocuses the lens
   S[k] = v;
   if (k === 'dome' && TYPICAL_IN[v]) S.domeIn = TYPICAL_IN[v];
@@ -646,7 +668,7 @@ function setKey(k, v) {
   if (k === 'hemi' && !v) S.radiusIn = S.domeIn / 2;
   if (!S.hemi) S.radiusIn = Math.max(S.radiusIn, S.domeIn / 2);   // a dome cannot be wider than its sphere
   applyRig();
-  if (k in OWNS && v !== 'custom') applySolve(true); else update();   // a newly picked camera, lens or dome is solved for, as a starting point
+  update();
 }
 
 controls.addEventListener('input', e => {
@@ -669,15 +691,13 @@ controls.addEventListener('change', e => {
 controls.addEventListener('click', e => {
   const chip = e.target.closest('.chip');
   if (chip) { const k = chip.parentNode.dataset.chips, raw = chip.dataset.v; setKey(k, typeof DEFAULTS[k] === 'number' || k === 'fixedN' ? +raw : raw); }
-  if (e.target.id === 'resetB') { Object.assign(S, DEFAULTS); update(); }
-  if (e.target.id === 'solveB') applySolve(true);
-  if (e.target.id === 'solveC') applySolve(false);
+  if (e.target.id === 'resetB') { Object.assign(S, DEFAULTS); AUTO = 'subj'; update(); }
+  if (e.target.id === 'focusSubj' || e.target.id === 'focusDepth') AUTO = 'off';
   if (e.target.id === 'focusSubj' || e.target.id === 'focusDepth') { S.focusScale = fitDist(O.optimizeFocus(toSetup(), e.target.id === 'focusDepth').scaleDist, DEFS.focusScale); update(); }
 });
 
 function syncControls() {
   const act = document.activeElement, actKey = act?.closest?.('[data-chips]')?.dataset.chips, actV = act?.dataset?.v;   // chips are rebuilt, so keep keyboard focus
-  solveB.disabled = solveC.disabled = fixedFocus();     // nothing to solve: aperture and focus are both fixed
   for (const d of Object.values(DEFS)) {
     const box = controls.querySelector(`[data-ctl="${d.key}"]`), off = d.dis ? d.dis() : false;
     box.hidden = d.show ? !d.show() : false;
@@ -702,13 +722,13 @@ function syncControls() {
   }
 }
 
-function applySolve(corners) {
-  const r = O.solve(toSetup(), corners);
-  if (builtIn()?.stops) S.fixedN = r.N ?? r.best.N;
-  if (S.lens !== 'fixed') S.stop = O.STOPS.indexOf(r.N ?? r.best.N);   // no aperture passes: take the one with the least blur
-  if (!fixedFocus()) { S.focusScale = r.scaleDist > DEFS.focusScale.max ? Infinity : Math.max(r.scaleDist, DEFS.focusScale.min); }   // past the end of the focus scale is ∞
-  update();
+const fitScale = d => d > DEFS.focusScale.max ? Infinity : Math.max(d, DEFS.focusScale.min);   // past the end of the focus scale is ∞
+function applyOpt(N, scaleDist) {
+  if (builtIn()?.stops) S.fixedN = N;
+  if (S.lens !== 'fixed') S.stop = O.STOPS.indexOf(N);
+  if (!fixedFocus()) S.focusScale = fitScale(scaleDist);
 }
+optimal.onclick = e => { if (e.target.dataset.use) { AUTO = e.target.dataset.use; update(); } };
 
 // Tooltips.
 function showTip(e) {
@@ -1114,6 +1134,43 @@ function renderStatus(e) {
     + it('FOCUS SCALE', fmtCap(e.zone.scaleDist, CAP.scale)) + it('SUBJECTS', `${fmtDist(S.underSubject)} underwater, ${fmtDist(S.topSubject)} topside`);
 }
 
+/**
+ * Best aperture and focus for the rig, for the two subjects and for the most depth. The views show the current settings, and
+ * the first line of the box says which those are. Each answer has a Use button, or says that it is in use.
+ */
+function renderOptimal(e) {
+  const one = S.lens === 'fixed' && !builtIn().stops;       // a camera with one aperture
+  optimal.style.display = one && fixedFocus() ? 'none' : '';   // neither can be set, so there is nothing to recommend
+  if (one && fixedFocus()) return;
+  const setup = toSetup(), R = e.R, front = d => d === Infinity ? Infinity : Math.max(d - R, 0);
+  const curN = S.lens === 'fixed' ? e.N : O.STOPS[S.stop];
+  const focusOf = d => (NARROW.matches ? 'focus ' : 'focus scale ') + fmtCap(fitScale(d), CAP.scale);
+  const value = o => [one ? '' : 'f/' + o.N, fixedFocus() ? '' : focusOf(o.scaleDist)].filter(Boolean).join(', ');
+  const same = o => o.N === curN && (fixedFocus() || fitScale(o.scaleDist) === S.focusScale || Math.abs(fitScale(o.scaleDist) - S.focusScale) < 0.005);
+  const card = (k, name, o, bad, text) => `<div class="opt${AUTO === k ? ' on' : ''}${bad ? ' bad' : ''}"><span>${name}</span><b>${esc(value(o))}</b>`
+    + (AUTO === k ? '<i>IN USE</i>' : `<button class="btn" data-use="${k}">Use this</button>`) + `<p>${text}</p></div>`;
+  const a = O.optimize(setup), b = O.optimize(setup, true);
+  const goal = { none:'both halves sharp', under:'underwater sharp and topside OK', top:'topside sharp and underwater OK' }[S.favor];
+  const subjects = `subjects at ${fmtDist(S.underSubject)} underwater and ${fmtDist(S.topSubject)} topside`;
+  const where = a.corners ? ', at the center and the corners of the frame.' : ' at the center of the frame. No aperture does the same for the corners.';
+  const left = `It is the closest, with a blur of ${bx(a.under)}× the circle of confusion underwater and ${bx(a.top)}× topside.`;
+  const ta = one ? (a.possible ? `This camera has one aperture, and this focus gets ${goal} for ${subjects}${where}` : `This camera has one aperture and cannot get ${goal} for ${subjects}. ${left.replace('It is', 'This focus is')}`)
+    : a.possible ? `f/${a.N} is the widest aperture that gets ${goal} for ${subjects}${where}` + (a.focusLimited ? ' The lens cannot focus where the best answer needs it to, so this is a smaller aperture than it would otherwise be.' : '')
+    : `No aperture gets ${goal} for ${subjects}. ${left.replace('It is', `f/${a.N} is`)}` + (a.focusLimited ? ' It would be possible if the lens could focus where this needs it to.' : '');
+  const warn = !S.diffOn && !one && a.diffraction.ratio >= 0.5 ? ` <span class="warn">Diffraction is not counted, and at this aperture it alone blurs by ${a.diffraction.ratio.toFixed(2)}× the circle of confusion.</span>` : '';
+  const z = b.zone, last = b.N === Math.max(...O.STOPS.filter(x => x <= (setup.stopMax ?? Infinity) + 1e-9));
+  const depth = `${fmtRange(front(z.under.near), front(z.under.far), CAP.under)} underwater and ${fmtRange(front(z.top.near), front(z.top.far), CAP.top)} topside`;
+  const tb = z.empty ? `Nothing is sharp at any aperture with this sharpness standard, and ${one ? 'this focus' : 'f/' + b.N} has the least blur.`
+    : (one ? 'This camera has one aperture, and this focus' : `f/${b.N} with this focus`) + ` has the deepest sharp zone, which is ${depth}.`
+      + (one ? '' : !S.diffOn ? ' Diffraction is not counted, so this is the smallest aperture the lens has.' : last ? '' : ' Smaller apertures add diffraction blur, and the sharp zone gets shallower.');
+  const cur = [one ? '' : 'f/' + curN, fixedFocus() ? '' : 'the focus scale at ' + fmtCap(S.focusScale, CAP.scale)].filter(Boolean).join(' with ');
+  const what = { subj:'for your subjects', depth:'for the most depth' }, match = same(a) ? 'subj' : same(b) ? 'depth' : null;
+  const head = AUTO !== 'off' ? `The page is set to the optimal settings ${what[AUTO]}, and views A to D below show them. They update when you change the camera, lens, dome, or subjects. If you set the aperture or the focus yourself, the page keeps your settings and compares them with these.`
+    : `Views A to D below show your own settings, which are ${cur}. ` + (match ? `They match the optimal settings ${what[match]}.` : 'They do not match the optimal settings.') + ' The Use buttons set the page back to optimal.';
+  optimal.innerHTML = `<div class="oh"><b>Optimal settings</b><span${AUTO === 'off' && !match ? ' class="off"' : ''}>${esc(head)}</span></div>`
+    + `<div class="oc">${card('subj', 'FOR YOUR SUBJECTS', a, !a.possible, esc(ta) + warn)}${card('depth', 'FOR THE MOST DEPTH', b, z.empty, esc(tb))}</div>`;
+}
+
 /** Half-angle of the dome as seen from its center: 90° for a hemisphere, less for a shallower section. */
 const domeHalfAngle = e => S.hemi ? Math.PI / 2 : Math.asin(Math.min(1, S.domeIn / 2 * O.IN / e.R));
 
@@ -1158,25 +1215,6 @@ function renderMetrics(e) {
   else if (S.dome === 'typ-wide') info.push('The dome is a typical wide-angle dome, with a radius of curvature of 1.2 times half its diameter. That is an assumption. Of the wide-angle domes with a known radius and opening, five are 1.04 to 1.10 times and four are 1.22 to 1.34 times, and 1.2 is a round number between the two groups. If your dome is in the Dome menu, choose it there. The wall is taken as thin.');
   else if (!S.hemi) info.push('The radius of curvature is the number you entered. Wall thickness and material are under Advanced.');
   else info.push('The dome is assumed to be a full hemisphere, which is the smallest radius of curvature a dome of this diameter can have, so a shallower dome will do better than this. For the eleven domes in the Dome menu whose radius and opening are both known (Nauticam, Zen, and Gates), the radius is between 0.99 and 1.34 times half the diameter. The two fisheye ports are hemispheres, five wide-angle domes are 4% to 10% over, and four are 22% to 34% over. If you know the radius, uncheck "Dome is a full hemisphere" under Dome and enter it.');
-  // Solver: one answer for the center alone, one for center and corners.
-  const goal = { none:'both halves sharp', under:'underwater sharp and topside OK', top:'topside sharp and underwater OK' }[S.favor];
-  const solveText = corners => {
-    const r = O.solve(toSetup(), corners), halves = `underwater ${bx(r.under)}×, topside ${bx(r.top)}×`, at = fmtCap(r.scaleDist, CAP.scale);
-    const txt = S.lens === 'fixed' && !builtIn().stops
-      ? (r.possible ? `This camera gets ${goal}${fixedFocus() ? '' : ' when it is focused at ' + at} (${halves}).`
-                    : `This camera cannot get ${goal}. Its lens is f/${e.N}, and the result is ${halves}.`)
-      : r.N ? `The widest aperture that gets ${goal} is f/${r.N}, with the lens focused at ${at} (${halves}).`
-              + (r.Nfree !== r.N ? ' The lens cannot focus where the best answer needs it to, so this is a smaller aperture than it would otherwise be.' : '')
-            : `No ${S.diffOn ? '' : 'marked '}aperture gets ${goal}. The closest is f/${r.best.N} with the lens focused at ${at}, which leaves ${halves}.`
-              + (r.Nfree != null ? ' It would be possible if the lens could focus where this needs it to.' : '');
-    const warn = !S.diffOn && S.lens !== 'fixed' && r.diffraction.ratio >= 0.5 ? ` <span class="warn">Diffraction is not counted, and at this aperture it alone blurs by ${r.diffraction.ratio.toFixed(2)}× the circle of confusion.</span>` : '';
-    return [esc(txt) + warn, r];
-  };
-  const fav = { none:'', under:', FAVORING UNDERWATER', top:', FAVORING TOPSIDE' }[S.favor];
-  const [sc, rc] = solveText(false), [sb, rb] = solveText(true);
-  const same = rc.N === rb.N && Math.abs(rc.F - rb.F) < 1e-9;
-  const solverHtml = same ? `<p class="note"><b>SOLVER, CENTER AND CORNERS${fav}</b> (the same answer for this lens): ${sb}</p>`
-    : `<p class="note"><b>SOLVER, CENTER ONLY${fav}:</b> ${sc}</p><p class="note"><b>SOLVER, CENTER AND CORNERS${fav}:</b> ${sb}</p>`;
   const pairs = [
     ['Lens', e.lensName ?? (e.projection === 'rect' ? 'Rectilinear' : 'Fisheye, ' + e.coverage)],
     ['Actual focal length', e.f.toFixed(e.f < 10 ? 2 : 1) + ' mm'],
@@ -1197,7 +1235,7 @@ function renderMetrics(e) {
   metrics.innerHTML = `<h3>Verdict · ${verdict}</h3>`
     + `<table class="mt"><thead><tr><th></th><th>FOCUS (D)</th><th>DEFOCUS</th><th>TOTAL</th><th></th></tr></thead><tbody>${rowsHtml}</tbody></table>`
     + notes.map(n => `<p class="note warn">${esc(n)}</p>`).join('')
-    + solverHtml + info.map(n => `<p class="note">${esc(n)}</p>`).join('')
+    + info.map(n => `<p class="note">${esc(n)}</p>`).join('')
     + `<h3>Derived</h3><div class="tblock">${pairs.map(([a, b]) => `<span>${esc(a)}</span><span>${esc(b)}</span>`).join('')}</div>`
     + `<p class="note">D is diopters, which is 1 divided by the distance in meters as the lens sees it. Defocus and total blur are multiples of the circle of confusion (sharp up to 1×, OK up to ${S.okLevel}×), and total ${S.diffOn ? 'includes diffraction' : 'is the same as defocus because diffraction is not counted'}. The lens is focused at ${z.F.toFixed(2)} D and ${z.empty ? 'nothing is sharp' : 'holds ±' + z.half(1).toFixed(2) + ' D sharp'}.</p>`;
 }
@@ -1211,6 +1249,9 @@ function readHash() {
     S[k] = kind === 'chk' ? raw === '1' : kind === 'dist' && raw === 'inf' ? Infinity : typeof d === 'number' || d === null ? +raw : raw;
     seen.add(k);
   }
+  // A link that gives an aperture or a focus and no `auto` is from before v0.48 or was written by hand, and it keeps its values.
+  const auto = link.get('auto');
+  AUTO = ['subj', 'depth', 'off'].includes(auto) ? auto : ['stop', 'fixedN', 'focusScale', 'focusMode'].some(k => link.has(k)) ? 'off' : 'subj';
   sanitize(seen);
   // A link from before v0.35 could say "focused on a subject at this distance". Turn it into a focus scale reading.
   const mode = link.get('focusMode'), subj = link.get('focusSubj') === 'inf' ? Infinity : parseFloat(link.get('focusSubj'));
@@ -1249,7 +1290,9 @@ function writeHash() {
   clearTimeout(hashTimer);
   hashTimer = setTimeout(() => {
     const p = new URLSearchParams();
-    for (const k in DEFAULTS) if (S[k] !== defaultOf(k)) p.set(k, S[k] === Infinity ? 'inf' : typeof S[k] === 'boolean' ? +S[k] : typeof S[k] === 'number' ? +S[k].toFixed(5) : S[k]);
+    if (AUTO !== 'subj') p.set('auto', AUTO);
+    const follows = k => AUTO !== 'off' && (k === 'stop' || k === 'fixedN' || (k === 'focusScale' && !fixedFocus()));   // set by the page, so the link leaves them out
+    for (const k in DEFAULTS) if (S[k] !== defaultOf(k) && !follows(k)) p.set(k, S[k] === Infinity ? 'inf' : typeof S[k] === 'boolean' ? +S[k] : typeof S[k] === 'number' ? +S[k].toFixed(5) : S[k]);
     const q = p.toString();
     try { history.replaceState(null, '', q ? '#' + q : location.pathname + location.search); } catch {}
   }, 200);
@@ -1262,11 +1305,14 @@ function render() {
     el.textContent = S.diffOn ? `Diffraction is counted in the blur shown here (alone it is ${at}).` : `Diffraction is not counted in the blur shown here (alone it is ${at}).`;
     el.classList.toggle('warn', !S.diffOn && df.ratio >= 0.5);
   }
-  syncControls(); renderStatus(e); renderLegend(e); renderA(e); renderFrame(e); renderLens(e); renderSide(e); renderMetrics(e); writeHash();
+  syncControls(); renderStatus(e); renderOptimal(e); renderLegend(e); renderA(e); renderFrame(e); renderLens(e); renderSide(e); renderMetrics(e); writeHash();
 }
 function update() {
-  try { render(); }
-  catch (err) { console.error(err); Object.assign(S, DEFAULTS); render(); }   // a state that cannot be drawn: start over, do not leave a blank page
+  try {
+    if (AUTO !== 'off') { const o = O.optimize(toSetup(), AUTO === 'depth'); applyOpt(o.N, o.scaleDist); }   // the aperture and focus follow the optimal settings until they are set by hand
+    render();
+  }
+  catch (err) { console.error(err); Object.assign(S, DEFAULTS); AUTO = 'subj'; render(); }   // a state that cannot be drawn: start over, do not leave a blank page
 }
 buildControls();
 readHash();
