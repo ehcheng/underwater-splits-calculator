@@ -245,5 +245,24 @@
    "material": "https://www.gateshousings.com/pro-raptor-underwater-housing-gates/"
   },
   "note": "It is half of the 12.6 in (320 mm) spherical diameter that Gates lists. The size of its opening is not confirmed, so the page does not check whether the lens sees past the edge of this dome."
+ },
+ {
+  "id": "aquatica-megadome",
+  "name": "Aquatica Megadome (9.25 in glass)",
+  "maker": "Aquatica",
+  "diaMm": 235,
+  "radiusMm": 117.5,
+  "material": "glass",
+  "wallMm": null,
+  "status": {
+   "radiusMm": "assumed",
+   "wallMm": null
+  },
+  "src": {
+   "radiusMm": "https://www.backscatter.com/Aquatica-Megadome-9-25inch-Glass-Dome-Port",
+   "wallMm": "",
+   "material": "https://www.backscatter.com/Aquatica-Megadome-9-25inch-Glass-Dome-Port"
+  },
+  "note": "The assumed radius is half of the dome's listed diameter of 9.25 in (235 mm), which is the smallest radius that a dome 235 mm across can have. Aquatica does not publish a radius. The Nauticam and Zen 230 mm domes have a radius of 120 mm. The size of the Megadome's opening is not published, so the page does not check whether the lens sees past the edge of this dome."
  }
 ]
